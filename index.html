@@ -103,23 +103,58 @@
       </div>
     </section>
 
-    <section class="practice-section section-wrap">
-      <div class="section-heading compact-heading"><div><div class="eyebrow">TRY A QUICK ACTIVITY</div><h2>Your first <span class="gradient-text">practice session.</span></h2></div><p>Try this small web coding exercise. You can edit the code and run it right here.</p></div>
-      <div class="playground" id="coding">
-        <div class="editor-side"><div class="editor-title"><span class="editor-dot"></span> index.html <span class="editor-lang">HTML</span></div><textarea id="codeInput" spellcheck="false" aria-label="HTML code editor"><!doctype html>
-<html>
-  <body>
-    <h1>Hello, TechSpace!</h1>
-    <p>I am learning to build for the web.</p>
-    <button onclick="document.querySelector('p').textContent='I made this work!'">
-      Click me
-    </button>
-  </body>
-</html></textarea><div class="editor-actions"><span>HTML · Try changing the heading</span><button class="run-button" id="runCode">▶ Run code</button></div></div>
-        <div class="preview-side"><div class="preview-title"><span>LIVE PREVIEW</span><span class="preview-status"><i></i> Ready</span></div><iframe id="codePreview" title="Your code preview" sandbox="allow-scripts"></iframe></div>
+<section class="practice-section section-wrap">
+  <div class="section-heading compact-heading">
+    <div>
+      <div class="eyebrow">HAWASSA TECHSPACE CODING LAB</div>
+      <h2>Build. Code. <span class="gradient-text">Create.</span></h2>
+    </div>
+    <p>Practise four programming languages in one place.</p>
+  </div>
+
+  <div class="playground" id="coding">
+    <div class="editor-side">
+      <div class="editor-title">
+        <span class="editor-dot"></span>
+        Code Editor
+        <span class="editor-lang">BEGINNER</span>
       </div>
-      <p class="small-note">This starter playground runs HTML in a safe preview frame. Python execution and a full professional editor are planned for the next development stages.</p>
-    </section>
+
+      <label for="codingLanguage">Choose a language</label>
+      <select id="codingLanguage">
+        <option value="html">HTML</option>
+        <option value="css">CSS</option>
+        <option value="javascript">JavaScript</option>
+        <option value="python">Python</option>
+      </select>
+
+      <textarea id="codeInput" spellcheck="false"
+        aria-label="Code editor"><h1>Hello, TechSpace!</h1>
+<p>I am learning HTML.</p></textarea>
+
+      <div class="editor-actions">
+        <span id="languageStatus">HTML editor</span>
+        <button class="run-button" id="runCode">▶ Run code</button>
+      </div>
+    </div>
+
+    <div class="preview-side">
+      <div class="preview-title">
+        <span>OUTPUT</span>
+        <span class="preview-status"><i></i> Ready</span>
+      </div>
+      <iframe id="codePreview"
+        title="Coding output"
+        sandbox="allow-scripts"></iframe>
+      <pre id="pythonOutput" hidden></pre>
+    </div>
+  </div>
+
+  <p class="small-note">
+    HTML, CSS and JavaScript run in your browser. Python uses an online
+    Python runtime and requires an internet connection.
+  </p>
+</section>
 
     <section class="mini-labs section-wrap">
       <article class="mini-lab" id="design"><div class="mini-copy"><div class="eyebrow">3D DESIGN · FIRST LOOK</div><h3>Think in three dimensions.</h3><p>Explore a simple 3D object preview. This is an introduction to 3D space, not yet a full CAD editor.</p><div class="mini-actions"><button class="outline-button" id="rotateShape">Rotate object ↻</button><span class="small-note">Interactive preview</span></div></div><div class="mini-3d"><div class="cube-3d" id="cube3d"><span></span><span></span><span></span><span></span><span></span><span></span></div></div></article>
