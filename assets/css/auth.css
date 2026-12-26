@@ -1,0 +1,166 @@
+
+/* HAWASSA TECHSPACE AUTHENTICATION */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  background: #ffffff;
+  color: #17233c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  overflow-x: hidden;
+}
+
+.auth-wrapper {
+  width: 100%;
+  max-width: 470px;
+  text-align: center;
+  position: relative;
+}
+
+.auth-circle {
+  position: relative;
+  background: #ffffff;
+  border: 7px solid transparent;
+  border-radius: 50%;
+  padding: 55px 45px;
+  box-shadow:
+    0 0 0 3px #d6b35c,
+    0 0 0 9px #fff5d9,
+    0 20px 60px rgba(169, 130, 43, 0.15);
+  background-clip: padding-box;
+}
+
+.auth-logo {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    135deg,
+    #fff1b8,
+    #d4a83e,
+    #f8e4a0
+  );
+  color: #17233c;
+  font-size: 27px;
+  font-weight: 800;
+  box-shadow: 0 5px 20px #d9bd76;
+}
+
+.auth-brand {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.auth-tagline {
+  color: #b28b35;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 7px;
+}
+
+.auth-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 30px;
+  margin: 35px 0 8px;
+}
+
+.auth-description {
+  color: #858585;
+  font-size: 13px;
+  margin-bottom: 27px;
+}
+
+.auth-form {
+  text-align: left;
+}
+
+.auth-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin: 15px 0 8px;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #e4d2a5;
+  border-radius: 30px;
+  outline: none;
+  font-size: 14px;
+  background: #fffefa;
+}
+
+.auth-form input:focus {
+  border-color: #c59a36;
+  box-shadow: 0 0 0 3px #f8edcf;
+}
+
+.auth-button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 35px;
+  background: linear-gradient(
+    110deg,
+    #f5e3a6,
+    #c79a36,
+    #efd78b
+  );
+  color: #17233c;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 7px 20px #e8d5a5;
+}
+
+.auth-button:hover {
+  transform: translateY(-2px);
+}
+
+.auth-links {
+  margin-top: 22px;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.auth-links a {
+  color: #b28b35;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.auth-message {
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+@media (max-width: 520px) {
+  .auth-circle {
+    padding: 45px 30px;
+  }
+
+  .auth-title {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 370px) {
+  .auth-circle {
+    padding: 40px 22px;
+  }
+}
