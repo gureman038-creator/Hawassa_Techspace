@@ -1,16 +1,17 @@
 
-/* HAWASSA TECHSPACE AUTHENTICATION */
+/* HAWASSA TECHSPACE - WHITE & WATER GOLD */
 
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
   min-height: 100vh;
   font-family: 'DM Sans', sans-serif;
   background: #ffffff;
-  color: #17233c;
+  color: #263247;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -21,146 +22,156 @@ body {
 .auth-wrapper {
   width: 100%;
   max-width: 470px;
-  text-align: center;
   position: relative;
 }
 
 .auth-circle {
   position: relative;
-  background: #ffffff;
-  border: 7px solid transparent;
-  border-radius: 50%;
-  padding: 55px 45px;
+  background: linear-gradient(145deg, #ffffff, #fffdf8);
+  border: 1px solid #ead9a9;
+  border-radius: 42px;
+  padding: 45px 35px;
+  text-align: center;
   box-shadow:
-    0 0 0 3px #d6b35c,
-    0 0 0 9px #fff5d9,
-    0 20px 60px rgba(169, 130, 43, 0.15);
-  background-clip: padding-box;
+    0 20px 60px rgba(184, 148, 65, 0.12),
+    0 0 35px rgba(218, 190, 120, 0.10);
 }
 
 .auth-logo {
-  width: 70px;
-  height: 70px;
-  margin: 0 auto 15px;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 18px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(
-    135deg,
-    #fff1b8,
-    #d4a83e,
-    #f8e4a0
-  );
-  color: #17233c;
-  font-size: 27px;
+  background: linear-gradient(135deg, #fff9e8, #d9bd78);
+  color: #ffffff;
+  font-size: 25px;
   font-weight: 800;
-  box-shadow: 0 5px 20px #d9bd76;
+  box-shadow: 0 8px 25px rgba(184, 148, 65, 0.2);
 }
 
 .auth-brand {
-  font-size: 18px;
+  color: #b18a36;
+  font-size: 16px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 .auth-tagline {
-  color: #b28b35;
+  color: #a89a7b;
   font-size: 10px;
-  letter-spacing: 3px;
-  margin-top: 7px;
+  letter-spacing: 2px;
+  margin-top: 8px;
 }
 
 .auth-title {
-  font-family: 'Manrope', sans-serif;
-  font-size: 30px;
-  margin: 35px 0 8px;
+  font-size: 29px;
+  font-weight: 800;
+  color: #25334a;
+  margin-top: 35px;
 }
 
-.auth-description {
-  color: #858585;
+.auth-subtitle {
   font-size: 13px;
-  margin-bottom: 27px;
+  color: #89909c;
+  margin-top: 10px;
+  margin-bottom: 28px;
 }
 
-.auth-form {
+.form-group {
   text-align: left;
+  margin-bottom: 20px;
 }
 
-.auth-form label {
+.form-group label {
   display: block;
   font-size: 13px;
   font-weight: 700;
-  margin: 15px 0 8px;
+  margin-bottom: 9px;
+  color: #39445a;
 }
 
-.auth-form input {
+.form-group input {
   width: 100%;
-  padding: 15px;
-  border: 1px solid #e4d2a5;
-  border-radius: 30px;
+  padding: 16px;
+  border: 1px solid #eee4cc;
+  border-radius: 15px;
+  background: #fffefa;
   outline: none;
   font-size: 14px;
-  background: #fffefa;
+  color: #263247;
+  transition: 0.3s;
 }
 
-.auth-form input:focus {
-  border-color: #c59a36;
-  box-shadow: 0 0 0 3px #f8edcf;
+.form-group input:focus {
+  border-color: #c6a451;
+  box-shadow: 0 0 0 4px rgba(198, 164, 81, 0.12);
+}
+
+.auth-options {
+  text-align: right;
+  margin: 5px 0 25px;
+}
+
+.auth-options a,
+.auth-footer a {
+  color: #b18a36;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.auth-options a {
+  font-size: 12px;
 }
 
 .auth-button {
   width: 100%;
   padding: 16px;
-  margin-top: 25px;
   border: none;
-  border-radius: 35px;
-  background: linear-gradient(
-    110deg,
-    #f5e3a6,
-    #c79a36,
-    #efd78b
-  );
-  color: #17233c;
+  border-radius: 30px;
+  background: linear-gradient(110deg, #d6bd7d, #b28b3c);
+  color: white;
   font-size: 15px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 7px 20px #e8d5a5;
+  box-shadow: 0 9px 22px rgba(178, 139, 60, 0.2);
+  transition: 0.3s;
 }
 
 .auth-button:hover {
   transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(178, 139, 60, 0.3);
 }
 
-.auth-links {
-  margin-top: 22px;
-  font-size: 13px;
-  line-height: 2;
-}
-
-.auth-links a {
-  color: #b28b35;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.auth-message {
+#authMessage {
   font-size: 13px;
   margin-top: 15px;
 }
 
-@media (max-width: 520px) {
+.auth-footer {
+  font-size: 12px;
+  color: #89909c;
+  margin-top: 28px;
+}
+
+.back-home {
+  display: inline-block;
+  margin-top: 25px;
+  color: #a58a50;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
   .auth-circle {
-    padding: 45px 30px;
+    padding: 35px 23px;
+    border-radius: 35px;
   }
 
   .auth-title {
-    font-size: 25px;
-  }
-}
-
-@media (max-width: 370px) {
-  .auth-circle {
-    padding: 40px 22px;
+    font-size: 26px;
   }
 }
