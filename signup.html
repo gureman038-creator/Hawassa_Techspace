@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account | Hawassa TechSpace</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #f8f7f3;
+  font-family: Arial, sans-serif;
+}
+
+.signup-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 35px 28px;
+  background: white;
+  border: 1px solid #e9d9b5;
+  border-radius: 28px;
+  box-shadow: 0 12px 40px rgba(160,130,70,.12);
+  text-align: center;
+}
+
+.logo {
+  width: 68px;
+  height: 68px;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #f4e8cc;
+  color: #a47b35;
+  font-size: 30px;
+}
+
+h1 {
+  color: #25334a;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 9px 0;
+  border: 1px solid #e5dfd2;
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #c5a15b;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#c7a45e,#ead7a9);
+  color: #26334a;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: #a47b35;
+  text-decoration: none;
+}
+
+.footer {
+  margin-top: 24px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+<div class="signup-card">
+
+  <div class="logo">✦</div>
+
+  <h1>Create Account</h1>
+  <p class="subtitle">Join Hawassa TechSpace</p>
+
+  <form id="signupForm">
+
+    <input
+      type="text"
+      id="fullName"
+      placeholder="Full Name"
+      required
+    >
+
+    <input
+      type="email"
+      id="email"
+      placeholder="Email Address"
+      required
+    >
+
+    <input
+      type="password"
+      id="password"
+      placeholder="Create Password (minimum 6 characters)"
+      minlength="6"
+      required
+    >
+
+    <button type="submit">Create Account</button>
+
+  </form>
+
+  <p id="message" role="status"></p>
+
+  <div class="footer">
+    Already have an account?
+    <a href="login.html">Sign In</a>
+    <br><br>
+    <a href="index.html">← Back to Home</a>
+  </div>
+
+</div>
+
+<script type="module">
+import { createClient } from
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+// Replace these with your existing Supabase project details.
+const SUPABASE_URL = 'https://xgpqbxgpitlzyudmvoqx.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_2mfKYXmjpEZMzuvQa0SSyg_3OaeRdCZ';
+
+const supabase = createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+document.getElementById('signupForm')
+.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const message = document.getElementById('message');
+  const button = event.target.querySelector('button');
+
+  const fullName = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+
+  message.textContent = 'Creating your account...';
+  button.disabled = true;
+
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email,
+      password,
+      options: {
+        data: {
+          full_name: fullName
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    message.textContent = data.session
+      ? 'Account created successfully! You can now sign in.'
+      : 'Account created! Please check your email to confirm your account.';
+
+    event.target.reset();
+
+  } catch (error) {
+    message.textContent = error.message;
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
