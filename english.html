@@ -6,79 +6,169 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#081426">
 <title>English Academy | Hawassa TechSpace</title>
+
 <style>
-:root {
-  --bg:#071323;--panel:#101f34;--panel2:#152943;
-  --blue:#2684ff;--gold:#e9bd65;--text:#edf4ff;
-  --muted:#9aacc4;--border:#263b56;--green:#45d6a0;
+:root{
+  --bg:#071323;
+  --panel:#101f34;
+  --panel2:#152943;
+  --blue:#2684ff;
+  --gold:#e9bd65;
+  --text:#edf4ff;
+  --muted:#9aacc4;
+  --border:#263b56;
+  --green:#45d6a0;
+  --red:#ff7777;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-font-family:Inter,Arial,sans-serif;line-height:1.6}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif;line-height:1.65
+}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
-header{padding:18px 5%;background:#0b1b30;border-bottom:1px solid var(--border);
-display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header{
+  padding:15px 5%;background:#0b1b30;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;position:sticky;top:0;z-index:20
+}
 .brand{display:flex;align-items:center;gap:12px}
-.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#2684ff,#e9bd65);
-display:grid;place-items:center;color:#071323;font-size:22px;font-weight:900}
+.logo{
+  width:45px;height:45px;border-radius:14px;
+  background:linear-gradient(135deg,var(--blue),var(--gold));
+  display:grid;place-items:center;color:#071323;
+  font-size:23px;font-weight:900
+}
 .brand h1{font-size:18px;margin:0}
 .brand small{color:var(--muted)}
-.back{color:var(--gold);text-decoration:none;font-weight:700}
-.hero{padding:45px 6% 35px;background:radial-gradient(ellipse at top right,#163b66,#071323 65%)}
-.hero h2{font-size:clamp(27px,5vw,44px);line-height:1.15;margin:8px 0}
-.hero p{max-width:700px;color:#b7c7dd}
-.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px}
-.wrap{max-width:1250px;margin:auto;padding:25px 5% 60px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:25px}
-.stat,.card,.workspace{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
-.stat strong{display:block;font-size:25px;color:var(--gold)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nav a{
+  text-decoration:none;color:var(--gold);
+  font-weight:700;font-size:13px
+}
+.hero{
+  padding:55px 6% 45px;
+  background:radial-gradient(ellipse at top right,#163b66,#071323 68%);
+  border-bottom:1px solid var(--border)
+}
+.hero h2{
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.15;margin:10px 0
+}
+.hero p{max-width:720px;color:#b7c7dd}
+.eyebrow{
+  color:var(--gold);font-size:12px;
+  font-weight:800;letter-spacing:2px
+}
+.wrap{max-width:1250px;margin:auto;padding:28px 5% 65px}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:13px;margin-bottom:25px
+}
+.stat,.card,.workspace{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;padding:19px
+}
+.stat strong{display:block;font-size:26px;color:var(--gold)}
 .stat span{font-size:12px;color:var(--muted)}
-.progress-track{height:8px;background:#263950;border-radius:20px;overflow:hidden;margin-top:12px}
-.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:.3s}
-.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:28px 0 15px}
+.progress-track{
+  height:9px;background:#263950;border-radius:20px;
+  overflow:hidden;margin-top:12px
+}
+.progress-fill{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--blue),var(--green));
+  transition:.3s
+}
+.section-title{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;flex-wrap:wrap;
+  margin:28px 0 15px
+}
 .section-title h3{margin:0;font-size:21px}
 .muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{transition:.2s;cursor:pointer}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:15px
+}
+.card{transition:.2s}
 .card:hover{transform:translateY(-3px);border-color:var(--blue)}
-.card .symbol{font-size:28px}
+.card .symbol{font-size:31px}
 .card h3{margin:8px 0 4px;font-size:17px}
-.card p{font-size:13px;color:var(--muted);margin:0 0 14px}
-.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--blue);
-color:white;font-weight:700}
-.btn:hover{filter:brightness(1.12)}
+.card p{font-size:13px;color:var(--muted);margin:0 0 15px}
+.btn{
+  border:0;border-radius:9px;padding:10px 15px;
+  background:var(--blue);color:white;font-weight:700
+}
+.btn:hover{filter:brightness(1.13)}
 .btn.gold{background:var(--gold);color:#172235}
-.btn.secondary{background:#243b58;color:var(--text);border:1px solid var(--border)}
+.btn.secondary{
+  background:#243b58;color:var(--text);
+  border:1px solid var(--border)
+}
+.btn.danger{background:#6b2934;color:white}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .actions{display:flex;gap:9px;flex-wrap:wrap}
 .view{display:none}
 .view.active{display:block}
 .workspace{margin-top:15px}
 .workspace h2{margin-top:0}
-.lesson{background:#142943;border-left:3px solid var(--gold);padding:14px;
-border-radius:8px;margin:12px 0}
-.question{padding:15px;background:#142943;border-radius:12px;margin:14px 0}
-.option{display:block;width:100%;text-align:left;background:#203752;color:var(--text);
-border:1px solid #36506e;border-radius:8px;padding:11px;margin:8px 0}
+.lesson{
+  background:#142943;border-left:3px solid var(--gold);
+  padding:15px;border-radius:9px;margin:13px 0
+}
+.question{
+  padding:15px;background:#142943;
+  border-radius:12px;margin:14px 0
+}
+.option{
+  display:block;width:100%;text-align:left;
+  background:#203752;color:var(--text);
+  border:1px solid #36506e;border-radius:8px;
+  padding:11px;margin:8px 0
+}
 .option:hover{border-color:var(--blue)}
 .option.correct{border-color:var(--green);background:#123b35}
-.option.wrong{border-color:#ef7777;background:#44252d}
+.option.wrong{border-color:var(--red);background:#44252d}
+.option:disabled{cursor:default;opacity:1}
 .feedback{font-weight:700;margin-top:10px}
-input,textarea,select{width:100%;background:#09182a;color:var(--text);
-border:1px solid var(--border);border-radius:9px;padding:12px;margin:7px 0}
+input,textarea,select{
+  width:100%;background:#09182a;color:var(--text);
+  border:1px solid var(--border);border-radius:9px;
+  padding:12px;margin:7px 0
+}
 textarea{min-height:150px;resize:vertical}
-.word{font-size:32px;color:var(--gold);font-weight:800}
+.word{
+  font-size:clamp(28px,5vw,38px);
+  color:var(--gold);font-weight:800
+}
 .big-number{font-size:38px;color:var(--gold);font-weight:900}
-footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid var(--border)}
+.tag{
+  display:inline-block;background:#203752;
+  color:var(--gold);padding:4px 10px;
+  border-radius:20px;font-size:11px;font-weight:800
+}
+.tip{color:var(--green);font-size:13px}
+footer{
+  text-align:center;padding:27px;color:var(--muted);
+  border-top:1px solid var(--border)
+}
 .hidden{display:none!important}
+hr{border:0;border-top:1px solid var(--border);margin:22px 0}
 @media(max-width:600px){
- .stats{grid-template-columns:repeat(3,1fr);gap:7px}
- .stat{padding:12px 8px}.stat strong{font-size:20px}
- .hero{padding:32px 5%}.wrap{padding:20px 4%}
+  header{padding:12px 4%}
+  .stats{gap:7px}
+  .stat{padding:12px 8px}
+  .stat strong{font-size:20px}
+  .stat span{font-size:10px}
+  .hero{padding:35px 5%}
+  .wrap{padding:20px 4%}
+  .nav{width:100%;justify-content:space-between}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -89,240 +179,465 @@ footer{text-align:center;padding:25px;color:var(--muted);border-top:1px solid va
       <small>Hawassa TechSpace Learning Centre</small>
     </div>
   </div>
-  <a class="back" href="learn.html">← Learning Dashboard</a>
+  <nav class="nav">
+    <a href="index.html">⌂ Home</a>
+    <a href="#dashboard" onclick="showView('dashboard')">Academy</a>
+  </nav>
 </header>
 
 <section class="hero">
   <div class="eyebrow">LANGUAGE • COMMUNICATION • CONFIDENCE</div>
   <h2>Build your English.<br><span style="color:var(--gold)">Unlock your potential.</span></h2>
-  <p>Develop your English step by step through practical lessons, vocabulary challenges, reading activities, writing practice, listening exercises and speaking challenges.</p>
+  <p>
+    Develop your English step by step through practical lessons,
+    vocabulary challenges, reading activities, writing practice,
+    listening exercises and speaking challenges.
+  </p>
   <div class="actions">
-    <button class="btn gold" onclick="showView('grammar')">Start learning</button>
+    <button class="btn gold" onclick="showView('grammar')">Start learning →</button>
     <button class="btn secondary" onclick="showView('assessment')">Take a level test</button>
   </div>
 </section>
 
 <main class="wrap">
-  <section id="dashboard" class="view active">
-    <div class="stats">
-      <div class="stat"><strong id="completedCount">0</strong><span>Activities completed</span></div>
-      <div class="stat"><strong id="scoreCount">0</strong><span>Quiz points</span></div>
-      <div class="stat"><strong id="streakCount">0%</strong><span>Learning progress</span></div>
-    </div>
-    <div class="section-title">
-      <h3>Your learning progress</h3>
-      <span class="muted" id="progressLabel">0% completed</span>
-    </div>
-    <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
 
-    <div class="section-title"><h3>Explore the Academy</h3><span class="muted">Choose your learning area</span></div>
-    <div class="grid">
-      <div class="card" onclick="showView('grammar')"><div class="symbol">📘</div><h3>Grammar Academy</h3><p>Understand grammar, sentence structures and English tenses.</p><button class="btn">Explore grammar →</button></div>
-      <div class="card" onclick="showView('vocabulary')"><div class="symbol">📚</div><h3>Vocabulary Builder</h3><p>Discover useful words, meanings and practical expressions.</p><button class="btn">Build vocabulary →</button></div>
-      <div class="card" onclick="showView('reading')"><div class="symbol">📖</div><h3>Reading Centre</h3><p>Read passages and improve comprehension skills.</p><button class="btn">Start reading →</button></div>
-      <div class="card" onclick="showView('writing')"><div class="symbol">✍️</div><h3>Writing Studio</h3><p>Practice paragraphs, essays and everyday writing.</p><button class="btn">Start writing →</button></div>
-      <div class="card" onclick="showView('listening')"><div class="symbol">🎧</div><h3>Listening Lab</h3><p>Listen to spoken English and answer questions.</p><button class="btn">Start listening →</button></div>
-      <div class="card" onclick="showView('speaking')"><div class="symbol">🎙️</div><h3>Speaking & Fluency</h3><p>Practice conversations and pronunciation.</p><button class="btn">Practice speaking →</button></div>
-      <div class="card" onclick="showView('assessment')"><div class="symbol">🏆</div><h3>English Assessment</h3><p>Test your knowledge and measure your learning.</p><button class="btn">Take assessment →</button></div>
+<!-- DASHBOARD -->
+<section id="dashboard" class="view active">
+  <div class="stats">
+    <div class="stat">
+      <strong id="completedCount">0</strong>
+      <span>Activities completed</span>
     </div>
-  </section>
-
-  <section id="grammar" class="view">
-    <div class="section-title"><h3>📘 Grammar Academy</h3><button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button></div>
-    <div class="workspace">
-      <h2>Lesson 1: The Present Simple</h2>
-      <p class="muted">Beginner • Grammar foundations</p>
-      <div class="lesson">
-        <h3>When do we use it?</h3>
-        We use the present simple to describe habits, routines, facts and things that are generally true.
-        <p><b>Structure:</b> Subject + base verb (+ s/es for he, she, it).</p>
-        <p><b>Examples:</b></p>
-        <ul>
-          <li>I study English every day.</li>
-          <li>She reads books.</li>
-          <li>The sun rises in the east.</li>
-        </ul>
-      </div>
-      <div class="lesson">
-        <h3>Negative sentences</h3>
-        Use <b>do not (don't)</b> or <b>does not (doesn't)</b> + base verb.
-        <p>I don't play football. / He doesn't play football.</p>
-      </div>
-      <div class="lesson">
-        <h3>Questions</h3>
-        Use <b>Do</b> or <b>Does</b> before the subject.
-        <p>Do you speak English? / Does she speak English?</p>
-      </div>
-      <h3>Practice</h3>
-      <div id="grammarQuiz"></div>
-      <button class="btn gold" onclick="complete('grammar')">Mark lesson complete</button>
+    <div class="stat">
+      <strong id="scoreCount">0</strong>
+      <span>Quiz points</span>
     </div>
-  </section>
-
-  <section id="vocabulary" class="view">
-    <div class="section-title"><h3>📚 Vocabulary Builder</h3><button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button></div>
-    <div class="workspace">
-      <p class="muted">Learn useful English words. Try to remember the meaning before revealing it.</p>
-      <div style="text-align:center;padding:25px">
-        <div class="muted" id="wordIndex">Word 1 of 8</div>
-        <div class="word" id="wordDisplay">Curious</div>
-        <p id="wordMeaning" class="muted">Tap the button to reveal the meaning.</p>
-        <div class="actions" style="justify-content:center">
-          <button class="btn gold" onclick="revealWord()">Reveal meaning</button>
-          <button class="btn secondary" onclick="nextWord()">Next word →</button>
-        </div>
-      </div>
-      <div class="lesson"><b>Learning tip:</b> Write a new sentence with every word you learn. Using a word is one of the best ways to remember it.</div>
-      <button class="btn" onclick="complete('vocabulary')">Complete vocabulary practice</button>
+    <div class="stat">
+      <strong id="streakCount">0%</strong>
+      <span>Learning progress</span>
     </div>
-  </section>
+  </div>
 
-  <section id="reading" class="view">
-    <div class="section-title"><h3>📖 Reading Centre</h3><button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button></div>
-    <div class="workspace">
-      <p class="muted">Reading practice • Intermediate</p>
-      <h2>The Power of Education</h2>
-      <div class="lesson">
-        Education is one of the most powerful tools for improving people's lives. It helps individuals develop knowledge, skills and confidence. Through education, young people can discover their talents, solve problems and contribute to their communities.
-        <p>However, learning does not happen only inside a classroom. People can also learn through books, technology, conversations and practical experiences. A curious learner continues asking questions and looking for better ways to understand the world.</p>
-        <p>Education becomes even more powerful when people use their knowledge to help others. A student who shares skills with friends can create opportunities for an entire community.</p>
-      </div>
-      <h3>Comprehension questions</h3>
-      <div id="readingQuiz"></div>
-      <button class="btn gold" onclick="complete('reading')">Mark reading complete</button>
+  <div class="section-title">
+    <h3>Your learning progress</h3>
+    <span class="muted" id="progressLabel">0% completed</span>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressBar"></div>
+  </div>
+
+  <div class="section-title">
+    <h3>Explore the Academy</h3>
+    <span class="muted">Choose your learning area</span>
+  </div>
+
+  <div class="grid">
+    <div class="card" onclick="showView('grammar')">
+      <div class="symbol">📘</div>
+      <h3>Grammar Academy</h3>
+      <p>Learn grammar rules, sentence structures and English tenses.</p>
+      <button class="btn">Explore grammar →</button>
     </div>
-  </section>
 
-  <section id="writing" class="view">
-    <div class="section-title"><h3>✍️ Writing Studio</h3><button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button></div>
-    <div class="workspace">
-      <h2>Your writing workspace</h2>
-      <p class="muted">Write a paragraph about the topic below. Organize your ideas clearly.</p>
-      <div class="lesson"><b>Writing challenge:</b> Why is education important for young people?</div>
-      <textarea id="writingArea" placeholder="Start writing your paragraph here..."></textarea>
-      <p class="muted">Word count: <b id="wordCount">0</b></p>
-      <div class="actions">
-        <button class="btn" onclick="saveWriting()">Save my writing</button>
-        <button class="btn secondary" onclick="clearWriting()">Clear</button>
-      </div>
-      <p id="writingMessage" class="feedback"></p>
-      <div class="lesson">Writing checklist:
-        <ul><li>Does your paragraph have a clear main idea?</li><li>Did you use correct punctuation?</li><li>Are your sentences connected logically?</li><li>Did you check spelling and grammar?</li></ul>
-      </div>
-      <button class="btn gold" onclick="complete('writing')">Complete writing practice</button>
+    <div class="card" onclick="showView('vocabulary')">
+      <div class="symbol">📚</div>
+      <h3>Vocabulary Builder</h3>
+      <p>Discover useful words, meanings and practical expressions.</p>
+      <button class="btn">Build vocabulary →</button>
     </div>
-  </section>
 
-  <section id="listening" class="view">
-    <div class="section-title"><h3>🎧 Listening Lab</h3><button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button></div>
-    <div class="workspace">
-      <h2>Listening exercise: A student's daily routine</h2>
-      <p class="muted">Listen to the passage using your device's available speech voice.</p>
-      <div class="lesson" id="listeningText">Hello! My name is Daniel. I am a student. I wake up early every morning. I prepare for school, attend my classes and study with my friends. In the evening, I read books and practice English. I believe that learning every day helps me achieve my goals.</div>
-      <div class="actions">
-        <button class="btn gold" onclick="speakText()">▶ Play audio</button>
-        <button class="btn secondary" onclick="stopSpeech()">■ Stop</button>
-      </div>
-      <h3>Listening questions</h3>
-      <div id="listeningQuiz"></div>
-      <button class="btn gold" onclick="complete('listening')">Complete listening practice</button>
-      <p class="muted">Note: Audio depends on the speech voices supported by your browser and device.</p>
+    <div class="card" onclick="showView('reading')">
+      <div class="symbol">📖</div>
+      <h3>Reading Centre</h3>
+      <p>Read passages and improve comprehension skills.</p>
+      <button class="btn">Start reading →</button>
     </div>
-  </section>
 
-  <section id="speaking" class="view">
-    <div class="section-title"><h3>🎙️ Speaking & Fluency</h3><button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button></div>
-    <div class="workspace">
-      <h2>Speak with confidence</h2>
-      <p>Read the prompt aloud. Speak clearly, organize your ideas and try to answer in complete sentences.</p>
-      <div class="lesson">
-        <h3>Challenge 1: Introduce yourself</h3>
-        Tell someone:
-        <ul><li>Your name</li><li>Where you are from</li><li>What you are studying</li><li>Your interests and future goals</li></ul>
-      </div>
-      <div class="lesson">
-        <h3>Challenge 2: Express your opinion</h3>
-        <p>Do you think technology makes education better? Explain your answer and give an example.</p>
-      </div>
-      <h3>Optional speech recognition</h3>
-      <p class="muted">If your browser supports speech recognition, you can try speaking below. Recognition availability varies by browser and device.</p>
-      <div class="actions">
-        <button class="btn gold" onclick="startRecognition()">🎙 Start speaking</button>
-        <button class="btn secondary" onclick="stopRecognition()">Stop</button>
-      </div>
-      <textarea id="speechResult" placeholder="Your recognized speech may appear here. You can also type your answer." ></textarea>
-      <p id="speechStatus" class="muted">Ready to practice.</p>
-      <button class="btn gold" onclick="complete('speaking')">Complete speaking practice</button>
+    <div class="card" onclick="showView('writing')">
+      <div class="symbol">✍️</div>
+      <h3>Writing Studio</h3>
+      <p>Practice paragraphs, essays and everyday writing.</p>
+      <button class="btn">Start writing →</button>
     </div>
-  </section>
 
-  <section id="assessment" class="view">
-    <div class="section-title"><h3>🏆 English Assessment</h3><button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button></div>
-    <div class="workspace">
-      <h2>English knowledge test</h2>
-      <p class="muted">Answer all questions and check your score.</p>
-      <div id="assessmentQuiz"></div>
+    <div class="card" onclick="showView('listening')">
+      <div class="symbol">🎧</div>
+      <h3>Listening Lab</h3>
+      <p>Listen to spoken English and answer questions.</p>
+      <button class="btn">Start listening →</button>
+    </div>
+
+    <div class="card" onclick="showView('speaking')">
+      <div class="symbol">🎙️</div>
+      <h3>Speaking & Fluency</h3>
+      <p>Practice conversations and pronunciation.</p>
+      <button class="btn">Practice speaking →</button>
+    </div>
+
+    <div class="card" onclick="showView('assessment')">
+      <div class="symbol">🏆</div>
+      <h3>English Assessment</h3>
+      <p>Test your knowledge and measure your progress.</p>
+      <button class="btn">Take assessment →</button>
+    </div>
+  </div>
+</section>
+
+<!-- GRAMMAR -->
+<section id="grammar" class="view">
+  <div class="section-title">
+    <h3>📘 Grammar Academy</h3>
+    <button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button>
+  </div>
+
+  <div class="workspace">
+    <span class="tag">BEGINNER</span>
+    <h2>Lesson 1: The Present Simple</h2>
+    <p class="muted">Grammar foundations</p>
+
+    <div class="lesson">
+      <h3>When do we use it?</h3>
+      We use the present simple to describe habits, routines, facts
+      and things that are generally true.
+      <p><b>Structure:</b> Subject + base verb (+ s/es for he, she, it).</p>
+      <b>Examples:</b>
+      <ul>
+        <li>I study English every day.</li>
+        <li>She reads books.</li>
+        <li>The sun rises in the east.</li>
+      </ul>
+    </div>
+
+    <div class="lesson">
+      <h3>Negative sentences</h3>
+      Use <b>do not (don't)</b> or <b>does not (doesn't)</b>
+      followed by the base verb.
+      <p>I don't play football.</p>
+      <p>He doesn't play football.</p>
+    </div>
+
+    <div class="lesson">
+      <h3>Questions</h3>
+      Use <b>Do</b> or <b>Does</b> before the subject.
+      <p>Do you speak English?</p>
+      <p>Does she speak English?</p>
+    </div>
+
+    <h3>Practice your knowledge</h3>
+    <div id="grammarQuiz"></div>
+    <button class="btn gold" onclick="complete('grammar')">Mark lesson complete ✓</button>
+  </div>
+</section>
+
+<!-- VOCABULARY -->
+<section id="vocabulary" class="view">
+  <div class="section-title">
+    <h3>📚 Vocabulary Builder</h3>
+    <button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button>
+  </div>
+
+  <div class="workspace">
+    <span class="tag">WORD TRAINING</span>
+    <h2>Discover new words</h2>
+    <p class="muted">Think about the meaning before revealing it.</p>
+
+    <div style="text-align:center;padding:25px 10px">
+      <div class="muted" id="wordIndex">Word 1 of 12</div>
+      <div class="word" id="wordDisplay">Curious</div>
+      <p id="wordMeaning" class="muted">Tap the button to reveal the meaning.</p>
+      <div class="actions" style="justify-content:center">
+        <button class="btn gold" onclick="revealWord()">Reveal meaning</button>
+        <button class="btn secondary" onclick="nextWord()">Next word →</button>
+      </div>
+    </div>
+
+    <div class="lesson">
+      <b>Learning challenge:</b>
+      Create your own sentence using each new word.
+      Practice using words in real conversations.
+    </div>
+    <button class="btn" onclick="complete('vocabulary')">Complete vocabulary practice ✓</button>
+  </div>
+</section>
+
+<!-- READING -->
+<section id="reading" class="view">
+  <div class="section-title">
+    <h3>📖 Reading Centre</h3>
+    <button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button>
+  </div>
+
+  <div class="workspace">
+    <span class="tag">INTERMEDIATE READING</span>
+    <h2>The Power of Education</h2>
+
+    <div class="lesson">
+      Education is one of the most powerful tools for improving
+      people's lives. It helps individuals develop knowledge,
+      skills and confidence. Through education, young people can
+      discover their talents, solve problems and contribute to
+      their communities.
+
+      <p>
+      However, learning does not happen only inside a classroom.
+      People can also learn through books, technology, conversations
+      and practical experiences. A curious learner continues asking
+      questions and looking for better ways to understand the world.
+      </p>
+
+      <p>
+      Education becomes even more powerful when people use their
+      knowledge to help others. A student who shares skills with
+      friends can create opportunities for an entire community.
+      </p>
+    </div>
+
+    <h3>Comprehension questions</h3>
+    <div id="readingQuiz"></div>
+    <button class="btn gold" onclick="complete('reading')">Mark reading complete ✓</button>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section id="writing" class="view">
+  <div class="section-title">
+    <h3>✍️ Writing Studio</h3>
+    <button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button>
+  </div>
+
+  <div class="workspace">
+    <h2>Your writing workspace</h2>
+    <p class="muted">Write a paragraph and organize your ideas clearly.</p>
+
+    <div class="lesson">
+      <b>Writing challenge:</b>
+      Why is education important for young people?
+    </div>
+
+    <textarea id="writingArea" placeholder="Start writing your paragraph here..."></textarea>
+    <p class="muted">Word count: <b id="wordCount">0</b></p>
+
+    <div class="actions">
+      <button class="btn" onclick="saveWriting()">Save my writing</button>
+      <button class="btn secondary" onclick="downloadWriting()">Download writing</button>
+      <button class="btn danger" onclick="clearWriting()">Clear</button>
+    </div>
+
+    <p id="writingMessage" class="feedback"></p>
+
+    <div class="lesson">
+      <b>Writing checklist:</b>
+      <ul>
+        <li>Does your paragraph have a clear main idea?</li>
+        <li>Did you use correct punctuation?</li>
+        <li>Are your sentences connected logically?</li>
+        <li>Did you check spelling and grammar?</li>
+      </ul>
+    </div>
+
+    <button class="btn gold" onclick="complete('writing')">Complete writing practice ✓</button>
+  </div>
+</section>
+
+<!-- LISTENING -->
+<section id="listening" class="view">
+  <div class="section-title">
+    <h3>🎧 Listening Lab</h3>
+    <button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button>
+  </div>
+
+  <div class="workspace">
+    <span class="tag">LISTENING PRACTICE</span>
+    <h2>A Student's Daily Routine</h2>
+    <p class="muted">Listen carefully and answer the questions.</p>
+
+    <div class="lesson" id="listeningText">
+      Hello! My name is Daniel. I am a student. I wake up early
+      every morning. I prepare for school, attend my classes and
+      study with my friends. In the evening, I read books and
+      practice English. I believe that learning every day helps
+      me achieve my goals.
+    </div>
+
+    <div class="actions">
+      <button class="btn gold" onclick="speakText()">▶ Play audio</button>
+      <button class="btn secondary" onclick="stopSpeech()">■ Stop</button>
+    </div>
+
+    <h3>Listening questions</h3>
+    <div id="listeningQuiz"></div>
+
+    <button class="btn gold" onclick="complete('listening')">Complete listening practice ✓</button>
+
+    <p class="muted">
+      Audio uses your device's available speech voices.
+      Voice availability depends on your browser and device.
+    </p>
+  </div>
+</section>
+
+<!-- SPEAKING -->
+<section id="speaking" class="view">
+  <div class="section-title">
+    <h3>🎙️ Speaking & Fluency</h3>
+    <button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button>
+  </div>
+
+  <div class="workspace">
+    <h2>Speak with confidence</h2>
+    <p>Practice speaking in complete sentences. Do not worry about making mistakes. Learning takes practice.</p>
+
+    <div class="lesson">
+      <h3>Challenge 1: Introduce yourself</h3>
+      Tell someone:
+      <ul>
+        <li>Your name</li>
+        <li>Where you are from</li>
+        <li>What you are studying</li>
+        <li>Your interests and future goals</li>
+      </ul>
+    </div>
+
+    <div class="lesson">
+      <h3>Challenge 2: Express your opinion</h3>
+      Do you think technology makes education better?
+      Explain your answer and give an example.
+    </div>
+
+    <div class="lesson">
+      <h3>Challenge 3: Think critically</h3>
+      If you could solve one problem in your community,
+      what would it be and how would you solve it?
+    </div>
+
+    <h3>Speech recognition practice</h3>
+    <p class="muted">
+      If your browser supports speech recognition, your spoken
+      words can appear below.
+    </p>
+
+    <div class="actions">
+      <button class="btn gold" onclick="startRecognition()">🎙 Start speaking</button>
+      <button class="btn secondary" onclick="stopRecognition()">Stop</button>
+    </div>
+
+    <textarea id="speechResult" placeholder="Your recognized speech may appear here. You can also type your answer."></textarea>
+    <p id="speechStatus" class="muted">Ready to practice.</p>
+
+    <button class="btn gold" onclick="complete('speaking')">Complete speaking practice ✓</button>
+  </div>
+</section>
+
+<!-- ASSESSMENT -->
+<section id="assessment" class="view">
+  <div class="section-title">
+    <h3>🏆 English Assessment</h3>
+    <button class="btn secondary" onclick="showView('dashboard')">← Dashboard</button>
+  </div>
+
+  <div class="workspace">
+    <span class="tag">KNOWLEDGE TEST</span>
+    <h2>English Level Assessment</h2>
+    <p class="muted">
+      Answer all questions. Your score will help you understand
+      which areas you should practice more.
+    </p>
+
+    <div id="assessmentQuiz"></div>
+
+    <div class="actions">
       <button class="btn gold" onclick="gradeAssessment()">Submit assessment</button>
-      <div id="assessmentResult" class="lesson hidden"></div>
+      <button class="btn secondary" onclick="resetAssessment()">Try again</button>
     </div>
-  </section>
+
+    <div id="assessmentResult" class="lesson hidden"></div>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <b>Hawassa TechSpace</b><br>
-  English Academy • Learn today. Lead tomorrow.
+  English Academy • Learn Today. Lead Tomorrow.
+  <p><a href="index.html" style="color:var(--gold);text-decoration:none">← Return to Home</a></p>
 </footer>
 
 <script>
-const storageKey = "htsEnglishAcademyProgress";
-let progress = {};
-try { progress = JSON.parse(localStorage.getItem(storageKey)) || {}; }
-catch(e) { progress = {}; }
+const storageKey="htsEnglishAcademyProgress";
+let progress={};
+
+try{
+  progress=JSON.parse(localStorage.getItem(storageKey))||{};
+}catch(e){
+  progress={};
+}
 
 function saveProgress(){
-  try { localStorage.setItem(storageKey, JSON.stringify(progress)); }
-  catch(e) {}
+  try{
+    localStorage.setItem(storageKey,JSON.stringify(progress));
+  }catch(e){}
   updateDashboard();
 }
+
 function showView(id){
   document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
   const target=document.getElementById(id);
   if(target) target.classList.add("active");
   window.scrollTo({top:0,behavior:"smooth"});
 }
+
 function complete(id){
+  if(progress[id]){
+    alert("You have already completed this activity. Keep practicing!");
+    return;
+  }
   progress[id]=true;
   saveProgress();
   alert("Well done! Your activity has been marked complete.");
 }
+
 function updateDashboard(){
-  const activities=["grammar","vocabulary","reading","writing","listening","speaking","assessment"];
+  const activities=[
+    "grammar","vocabulary","reading","writing",
+    "listening","speaking","assessment"
+  ];
   const count=activities.filter(x=>progress[x]).length;
+  const percent=Math.round(count/activities.length*100);
+
   document.getElementById("completedCount").textContent=count;
   document.getElementById("scoreCount").textContent=progress.points||0;
-  const percent=Math.round(count/activities.length*100);
   document.getElementById("streakCount").textContent=percent+"%";
   document.getElementById("progressLabel").textContent=percent+"% completed";
   document.getElementById("progressBar").style.width=percent+"%";
 }
+
 function makeQuiz(target,questions){
   const root=document.getElementById(target);
   root.innerHTML="";
+
   questions.forEach((q,i)=>{
     const div=document.createElement("div");
     div.className="question";
+
     const title=document.createElement("b");
     title.textContent=(i+1)+". "+q.q;
     div.appendChild(title);
+
     const feedback=document.createElement("div");
     feedback.className="feedback";
+
     q.options.forEach((option,j)=>{
       const btn=document.createElement("button");
       btn.className="option";
       btn.textContent=option;
+
       btn.onclick=()=>{
         if(div.dataset.answered) return;
         div.dataset.answered="yes";
+        div.dataset.correct=j===q.answer?"yes":"no";
+
+        div.querySelectorAll(".option").forEach(b=>b.disabled=true);
+
         if(j===q.answer){
           btn.classList.add("correct");
           feedback.textContent="Correct! Well done.";
@@ -331,33 +646,41 @@ function makeQuiz(target,questions){
           saveProgress();
         }else{
           btn.classList.add("wrong");
-          div.children[q.answer+1].classList.add("correct");
-          feedback.textContent="Not quite. The correct answer is: "+q.options[q.answer];
-          feedback.style.color="#ffaaaa";
+          div.querySelectorAll(".option")[q.answer].classList.add("correct");
+          feedback.textContent="Not quite. Correct answer: "+q.options[q.answer];
+          feedback.style.color="var(--red)";
         }
       };
+
       div.appendChild(btn);
     });
+
     div.appendChild(feedback);
     root.appendChild(div);
   });
 }
+
 makeQuiz("grammarQuiz",[
  {q:"She _____ to school every day.",options:["go","goes","going"],answer:1},
  {q:"They _____ football on Sundays.",options:["plays","playing","play"],answer:2},
- {q:"_____ you speak English?",options:["Do","Does","Are"],answer:0}
+ {q:"_____ you speak English?",options:["Do","Does","Are"],answer:0},
+ {q:"He _____ like coffee.",options:["don't","doesn't","isn't"],answer:1},
+ {q:"My brother _____ English books.",options:["read","reads","reading"],answer:1}
 ]);
+
 makeQuiz("readingQuiz",[
  {q:"What does education help individuals develop?",options:["Only money","Knowledge, skills and confidence","Only entertainment"],answer:1},
  {q:"Where can people learn besides classrooms?",options:["Only at school","Only from teachers","Books, technology and experiences"],answer:2},
  {q:"How can students help their communities?",options:["By sharing knowledge and skills","By avoiding others","By stopping learning"],answer:0}
 ]);
+
 makeQuiz("listeningQuiz",[
  {q:"What is the student's name?",options:["Daniel","David","Michael"],answer:0},
  {q:"What does he do in the evening?",options:["Plays all day","Reads books and practices English","Goes to work"],answer:1},
  {q:"What does he believe?",options:["Learning every day helps him reach goals","School is unnecessary","English is impossible"],answer:0}
 ]);
-makeQuiz("assessmentQuiz",[
+
+const assessmentQuestions=[
  {q:"Choose the correct sentence.",options:["She go to school.","She goes to school.","She going school."],answer:1},
  {q:"What is the opposite of 'ancient'?",options:["Old","Modern","Historic"],answer:1},
  {q:"Which word is a noun?",options:["Beautiful","Quickly","Education"],answer:2},
@@ -365,28 +688,65 @@ makeQuiz("assessmentQuiz",[
  {q:"What does 'curious' mean?",options:["Eager to learn or know","Always angry","Very tired"],answer:0},
  {q:"Which sentence is a question?",options:["I am a student.","Are you ready?","She is happy."],answer:1},
  {q:"Choose the correct article: _____ apple.",options:["A","An","The a"],answer:1},
- {q:"What is the main idea of a paragraph?",options:["The central point","The last punctuation mark","A random word"],answer:0}
-]);
+ {q:"What is the main idea of a paragraph?",options:["The central point","The last punctuation mark","A random word"],answer:0},
+ {q:"Which word is an adjective?",options:["Quickly","Beautiful","Run"],answer:1},
+ {q:"Choose the correct sentence.",options:["I have finished my work.","I has finished my work.","I finishing my work."],answer:0}
+];
+
+function buildAssessment(){
+  makeQuiz("assessmentQuiz",assessmentQuestions);
+  document.getElementById("assessmentResult").classList.add("hidden");
+}
+
 function gradeAssessment(){
   const boxes=document.querySelectorAll("#assessmentQuiz .question");
-  let answered=0,correct=0;
-  boxes.forEach((box,i)=>{
+  let answered=0;
+  let correct=0;
+
+  boxes.forEach(box=>{
     if(box.dataset.answered){
       answered++;
-      if(box.querySelector(".correct") && !box.querySelector(".wrong")) correct++;
+      if(box.dataset.correct==="yes") correct++;
     }
   });
+
   const result=document.getElementById("assessmentResult");
   result.classList.remove("hidden");
+
   if(answered!==boxes.length){
-    result.textContent="Please answer all "+boxes.length+" questions before submitting. You have answered "+answered+".";
+    result.textContent="Please answer all "+boxes.length+
+      " questions. You have answered "+answered+".";
     return;
   }
-  result.innerHTML="<h3>Assessment completed!</h3><p class='big-number'>"+correct+"/"+boxes.length+"</p><p>You scored "+Math.round(correct/boxes.length*100)+"%.</p><p>"+(correct>=6?"Excellent work! Keep developing your English.":"Good effort. Review the lessons and try again.")+"</p>";
-  progress.assessment=true;
-  progress.points=(progress.points||0)+correct;
-  saveProgress();
+
+  const percent=Math.round(correct/boxes.length*100);
+
+  if(!progress.assessment){
+    progress.assessment=true;
+    progress.points=(progress.points||0)+correct;
+    saveProgress();
+  }
+
+  let level="Beginner";
+  if(percent>=80) level="Upper intermediate";
+  else if(percent>=60) level="Intermediate";
+  else if(percent>=40) level="Elementary";
+
+  result.innerHTML=
+    "<h3>Assessment completed!</h3>"+
+    "<p class='big-number'>"+correct+"/"+boxes.length+"</p>"+
+    "<p>You scored "+percent+"%.</p>"+
+    "<p><b>Suggested practice level: "+level+"</b></p>"+
+    "<p>"+(percent>=80?
+      "Excellent work! Continue challenging yourself.":
+      "Good effort! Review your lessons and keep practicing.")+
+    "</p>";
 }
+
+function resetAssessment(){
+  buildAssessment();
+}
+
 const words=[
  ["Curious","Eager to learn, discover or know something."],
  ["Confident","Believing in your own abilities."],
@@ -395,76 +755,159 @@ const words=[
  ["Creative","Able to produce original ideas."],
  ["Reliable","Someone or something that can be trusted."],
  ["Communicate","To share information, thoughts or feelings."],
- ["Achieve","To successfully reach a goal."]
+ ["Achieve","To successfully reach a goal."],
+ ["Determined","Having a strong decision to achieve something."],
+ ["Knowledge","Information and understanding gained through learning."],
+ ["Challenge","A difficult task that tests your abilities."],
+ ["Independent","Able to think or act without depending on others."]
 ];
+
 let wordPosition=0;
+
 function displayWord(){
- document.getElementById("wordIndex").textContent="Word "+(wordPosition+1)+" of "+words.length;
- document.getElementById("wordDisplay").textContent=words[wordPosition][0];
- document.getElementById("wordMeaning").textContent="Tap the button to reveal the meaning.";
+  document.getElementById("wordIndex").textContent=
+    "Word "+(wordPosition+1)+" of "+words.length;
+  document.getElementById("wordDisplay").textContent=
+    words[wordPosition][0];
+  document.getElementById("wordMeaning").textContent=
+    "Tap the button to reveal the meaning.";
 }
-function revealWord(){document.getElementById("wordMeaning").textContent=words[wordPosition][1];}
-function nextWord(){wordPosition=(wordPosition+1)%words.length;displayWord();}
+
+function revealWord(){
+  document.getElementById("wordMeaning").textContent=
+    words[wordPosition][1];
+}
+
+function nextWord(){
+  wordPosition=(wordPosition+1)%words.length;
+  displayWord();
+}
+
 const writingArea=document.getElementById("writingArea");
-writingArea.value=localStorage.getItem("htsEnglishWriting")||"";
+
+try{
+  writingArea.value=localStorage.getItem("htsEnglishWriting")||"";
+}catch(e){}
+
 writingArea.addEventListener("input",()=>{
- const count=writingArea.value.trim()?writingArea.value.trim().split(/\s+/).length:0;
- document.getElementById("wordCount").textContent=count;
+  const count=writingArea.value.trim()
+    ?writingArea.value.trim().split(/\s+/).length:0;
+  document.getElementById("wordCount").textContent=count;
 });
+
 function saveWriting(){
- try{localStorage.setItem("htsEnglishWriting",writingArea.value);}
- catch(e){}
- document.getElementById("writingMessage").textContent="Your writing has been saved on this device.";
+  try{
+    localStorage.setItem("htsEnglishWriting",writingArea.value);
+    document.getElementById("writingMessage").textContent=
+      "Your writing has been saved on this device.";
+  }catch(e){
+    document.getElementById("writingMessage").textContent=
+      "Could not save. Check your browser storage.";
+  }
 }
+
+function downloadWriting(){
+  const content=writingArea.value;
+  if(!content.trim()){
+    alert("Write something before downloading.");
+    return;
+  }
+
+  const blob=new Blob([content],{type:"text/plain"});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download="my-english-writing.txt";
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
 function clearWriting(){
- if(confirm("Clear your writing?")){
- writingArea.value="";
- writingArea.dispatchEvent(new Event("input"));
- document.getElementById("writingMessage").textContent="";
- }
+  if(confirm("Are you sure you want to clear your writing?")){
+    writingArea.value="";
+    writingArea.dispatchEvent(new Event("input"));
+    document.getElementById("writingMessage").textContent="";
+    try{localStorage.removeItem("htsEnglishWriting");}catch(e){}
+  }
 }
+
 function speakText(){
- if(!("speechSynthesis" in window)){
-  alert("Speech playback is not supported in this browser.");
-  return;
- }
- stopSpeech();
- const msg=new SpeechSynthesisUtterance(document.getElementById("listeningText").textContent);
- msg.lang="en-US";msg.rate=0.85;
- speechSynthesis.speak(msg);
+  if(!("speechSynthesis" in window)){
+    alert("Speech playback is not supported in this browser.");
+    return;
+  }
+
+  stopSpeech();
+  const msg=new SpeechSynthesisUtterance(
+    document.getElementById("listeningText").textContent
+  );
+  msg.lang="en-US";
+  msg.rate=0.85;
+  speechSynthesis.speak(msg);
 }
-function stopSpeech(){if("speechSynthesis" in window)speechSynthesis.cancel();}
+
+function stopSpeech(){
+  if("speechSynthesis" in window){
+    speechSynthesis.cancel();
+  }
+}
+
 let recognition=null;
+
 function startRecognition(){
- const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SpeechRecognition){
-  document.getElementById("speechStatus").textContent="Speech recognition is not supported here. Please practice aloud and type your response instead.";
-  return;
- }
- recognition=new SpeechRecognition();
- recognition.lang="en-US";
- recognition.interimResults=true;
- recognition.continuous=true;
- recognition.onresult=(event)=>{
-  let textResult="";
-  for(let i=0;i<event.results.length;i++) textResult+=event.results[i][0].transcript+" ";
-  document.getElementById("speechResult").value=textResult;
- };
- recognition.onerror=()=>document.getElementById("speechStatus").textContent="Recognition stopped or unavailable. You can still type your answer.";
- recognition.onend=()=>document.getElementById("speechStatus").textContent="Speech practice ended.";
- try{
-  recognition.start();
-  document.getElementById("speechStatus").textContent="Listening... Start speaking.";
- }catch(e){
-  document.getElementById("speechStatus").textContent="Could not start recognition. Try again.";
- }
+  const SpeechRecognition=
+    window.SpeechRecognition||window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+    document.getElementById("speechStatus").textContent=
+      "Speech recognition is not supported here. Practice aloud and type your answer instead.";
+    return;
+  }
+
+  recognition=new SpeechRecognition();
+  recognition.lang="en-US";
+  recognition.interimResults=true;
+  recognition.continuous=true;
+
+  recognition.onresult=(event)=>{
+    let textResult="";
+    for(let i=0;i<event.results.length;i++){
+      textResult+=event.results[i][0].transcript+" ";
+    }
+    document.getElementById("speechResult").value=textResult;
+  };
+
+  recognition.onerror=()=>{
+    document.getElementById("speechStatus").textContent=
+      "Recognition stopped or unavailable. You can still type your answer.";
+  };
+
+  recognition.onend=()=>{
+    document.getElementById("speechStatus").textContent=
+      "Speech practice ended.";
+  };
+
+  try{
+    recognition.start();
+    document.getElementById("speechStatus").textContent=
+      "Listening... Start speaking.";
+  }catch(e){
+    document.getElementById("speechStatus").textContent=
+      "Could not start recognition. Try again.";
+  }
 }
+
 function stopRecognition(){
- if(recognition){try{recognition.stop();}catch(e){}}
+  if(recognition){
+    try{recognition.stop();}catch(e){}
+  }
 }
-writingArea.dispatchEvent(new Event("input"));
+
+buildAssessment();
 displayWord();
+writingArea.dispatchEvent(new Event("input"));
 updateDashboard();
 </script>
+
 </body>
 </html>
