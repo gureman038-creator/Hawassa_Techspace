@@ -7,6 +7,7 @@
 <title>Robotics Studio | Hawassa TechSpace</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/TransformControls.js"></script>
 
 <style>
 :root{
@@ -329,6 +330,36 @@ fill.position.set(-6,4,-5);
 scene.add(fill);
 
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
+ // COMPONENT MOVEMENT AND ROTATION
+const transformControls = new THREE.TransformControls(
+  camera,
+  renderer.domElement
+);
+
+transformControls.setMode("translate");
+scene.add(transformControls);
+
+transformControls.addEventListener("dragging-changed", function(event) {
+  controls.enabled = !event.value;
+});
+
+function enableMove() {
+  if (selectedObject) {
+    transformControls.attach(selectedObject);
+    transformControls.setMode("translate");
+  }
+}
+
+function enableRotate() {
+  if (selectedObject) {
+    transformControls.attach(selectedObject);
+    transformControls.setMode("rotate");
+  }
+}
+
+function detachTransform() {
+  transformControls.detach();
+     }
 controls.enableDamping=true;
 controls.dampingFactor=.07;
 controls.minDistance=4;
