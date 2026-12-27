@@ -945,12 +945,35 @@ document.addEventListener("keydown",event=>{
  }
 });
 
+
 function start(){
- loadProject();
- initEditor();
- renderFiles();
- openFile(activeFile);
- runProject();
+  loadProject();
+
+  // Restore starter files if the saved HTML file is empty.
+  if(!project.files["index.html"] ||
+     !project.files["index.html"].trim()){
+    project.files["index.html"] = starter["index.html"];
+  }
+
+  if(!project.files["style.css"]){
+    project.files["style.css"] = starter["style.css"];
+  }
+
+  if(!project.files["script.js"]){
+    project.files["script.js"] = starter["script.js"];
+  }
+
+  if(!project.files["main.py"]){
+    project.files["main.py"] = starter["main.py"];
+  }
+
+  initEditor();
+
+  // Load the selected file BEFORE opening it.
+  editor.setValue(project.files[activeFile] || "");
+
+  renderFiles();
+  runProject();
 }
 
 start();
