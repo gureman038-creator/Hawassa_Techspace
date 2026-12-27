@@ -166,6 +166,44 @@ input[type=range]{accent-color:var(--blue);width:130px}
  .labtag{font-size:9px}
  .panels{grid-template-columns:1fr 1fr}
 }
+/* PREMIUM BLUE-BLACK-GOLD THEME */
+:root {
+  --blue: #1769d2;
+  --navy: #071426;
+  --gold: #d4af37;
+  --ink: #f0f4ff;
+}
+
+body {
+  background: #071426 !important;
+  color: #f0f4ff !important;
+}
+
+header, .topbar {
+  background: linear-gradient(135deg, #030914, #102b4c) !important;
+  border-bottom: 2px solid #d4af37 !important;
+}
+
+.panel, .sidebar, .component-panel {
+  background: #10213a !important;
+  border: 1px solid #b58b27 !important;
+  color: #f0f4ff !important;
+}
+
+button {
+  background: linear-gradient(135deg, #1769d2, #0b2850) !important;
+  color: white !important;
+  border: 1px solid #d4af37 !important;
+}
+
+button:hover {
+  background: #d4af37 !important;
+  color: #071426 !important;
+}
+
+h1, h2, h3, strong {
+  color: #e5bd55;
+ }
 </style>
 </head>
 
@@ -585,6 +623,7 @@ function animate(){
  renderer.render(scene,camera);
 }
 animate();
+
 </script>
 </body>
 </html>
