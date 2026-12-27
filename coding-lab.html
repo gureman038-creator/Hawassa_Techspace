@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1220">
 <title>Coding Studio | Hawassa TechSpace</title>
 
@@ -12,90 +12,244 @@
 
 <style>
 :root{
- --bg:#0b1220;--panel:#111c2e;--panel2:#17243a;
- --border:#26364e;--text:#e8effb;--muted:#91a3bc;
- --blue:#398bff;--gold:#e9bd65;--green:#48d6a0;--red:#ff7272;
+ --bg:#0b1220;
+ --panel:#111c2e;
+ --panel2:#17243a;
+ --border:#26364e;
+ --text:#e8effb;
+ --muted:#91a3bc;
+ --blue:#398bff;
+ --gold:#e9bd65;
+ --green:#48d6a0;
+ --red:#ff7272;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,Arial,sans-serif}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+}
 button,input{font:inherit}
 button{cursor:pointer}
-.topbar{height:65px;background:#101b2d;border-bottom:1px solid var(--border);
- display:flex;align-items:center;justify-content:space-between;padding:0 17px;gap:12px}
+.topbar{
+ min-height:65px;
+ background:#101b2d;
+ border-bottom:1px solid var(--border);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:9px 17px;
+ gap:12px;
+}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800}
-.logo{background:linear-gradient(135deg,var(--blue),var(--gold));
- color:#071323;border-radius:10px;padding:9px 12px;font-weight:900}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+.logo{
+ background:linear-gradient(135deg,var(--blue),var(--gold));
+ color:#071323;
+ border-radius:10px;
+ padding:9px 12px;
+ font-weight:900;
+}
+.brand small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ letter-spacing:1px;
+}
 .top-actions{display:flex;gap:7px;flex-wrap:wrap}
-.btn{background:#233650;color:var(--text);border:1px solid var(--border);
- border-radius:7px;padding:8px 12px;font-size:12px;font-weight:700}
+.btn{
+ background:#233650;
+ color:var(--text);
+ border:1px solid var(--border);
+ border-radius:7px;
+ padding:8px 12px;
+ font-size:12px;
+ font-weight:700;
+}
 .btn:hover{border-color:var(--blue)}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:white}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#172235}
 .btn.danger{color:#ffaaaa}
-.layout{height:calc(100vh - 65px);display:grid;
- grid-template-columns:225px minmax(0,1fr)}
-.sidebar{background:#0e1929;border-right:1px solid var(--border);
- padding:16px;overflow:auto}
-.side-label{font-size:10px;letter-spacing:1.5px;color:var(--muted);
- font-weight:800;margin:8px 0 12px}
+.layout{
+ height:calc(100vh - 65px);
+ min-height:500px;
+ display:grid;
+ grid-template-columns:225px minmax(0,1fr);
+}
+.sidebar{
+ background:#0e1929;
+ border-right:1px solid var(--border);
+ padding:16px;
+ overflow:auto;
+}
+.side-label{
+ font-size:10px;
+ letter-spacing:1.5px;
+ color:var(--muted);
+ font-weight:800;
+ margin:8px 0 12px;
+}
 .project-name{font-size:14px;font-weight:800;margin-bottom:5px}
 .project-sub{font-size:11px;color:var(--muted);margin-bottom:18px}
-.file-row{display:flex;align-items:center;gap:8px;padding:10px 8px;
- border-radius:7px;font-size:13px;cursor:pointer;color:#c4d2e5}
+.file-row{
+ display:flex;
+ align-items:center;
+ gap:8px;
+ padding:10px 8px;
+ border-radius:7px;
+ font-size:13px;
+ cursor:pointer;
+ color:#c4d2e5;
+ overflow-wrap:anywhere;
+}
 .file-row:hover,.file-row.active{background:#1b304b;color:white}
 .file-row.active{border-left:3px solid var(--blue)}
-.file-icon{color:var(--gold);width:17px}
+.file-icon{color:var(--gold);width:22px;flex-shrink:0}
 .file-tools{display:flex;gap:5px;margin:10px 0 18px}
 .file-tools button{flex:1;padding:8px 3px}
-.side-info{font-size:11px;color:var(--muted);line-height:1.6;
- border-top:1px solid var(--border);padding-top:14px;margin-top:20px}
-.main{min-width:0;display:flex;flex-direction:column;overflow:hidden}
-.toolbar{background:var(--panel);border-bottom:1px solid var(--border);
- padding:9px 13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.toolbar .spacer{flex:1}
+.side-info{
+ font-size:11px;
+ color:var(--muted);
+ line-height:1.7;
+ border-top:1px solid var(--border);
+ padding-top:14px;
+ margin-top:20px;
+}
+.main{
+ min-width:0;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+}
+.toolbar{
+ background:var(--panel);
+ border-bottom:1px solid var(--border);
+ padding:9px 13px;
+ display:flex;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+}
+.spacer{flex:1}
 .status{font-size:11px;color:var(--green);margin-left:5px}
-.tabs{display:flex;align-items:center;gap:3px;background:#0d1726;
- border-bottom:1px solid var(--border);overflow-x:auto}
-.tab{padding:12px 17px;font-size:12px;color:var(--muted);
- cursor:pointer;border-right:1px solid var(--border);white-space:nowrap}
-.tab.active{background:#18273d;color:white;border-bottom:2px solid var(--blue)}
+.tabs{
+ display:flex;
+ align-items:center;
+ gap:3px;
+ background:#0d1726;
+ border-bottom:1px solid var(--border);
+ overflow-x:auto;
+}
+.tab{
+ padding:12px 17px;
+ font-size:12px;
+ color:var(--muted);
+ cursor:pointer;
+ border-right:1px solid var(--border);
+ white-space:nowrap;
+}
+.tab.active{
+ background:#18273d;
+ color:white;
+ border-bottom:2px solid var(--blue);
+}
 .editor-area{flex:1;min-height:150px;position:relative}
-.CodeMirror{height:100%;font-size:14px;line-height:1.65;
- font-family:Consolas,Monaco,monospace}
-.work-bottom{height:42%;min-height:180px;border-top:1px solid var(--border);
- display:flex;flex-direction:column;background:#0c1523}
-.bottom-tabs{display:flex;align-items:center;gap:20px;padding:10px 14px;
- border-bottom:1px solid var(--border);font-size:11px;font-weight:800}
+.CodeMirror{
+ height:100%;
+ font-size:14px;
+ line-height:1.65;
+ font-family:Consolas,Monaco,monospace;
+}
+#codeEditor{
+ width:100%;
+ height:100%;
+ resize:none;
+ background:#111c2e;
+ color:#e8effb;
+ border:0;
+ outline:0;
+ padding:15px;
+ font:14px/1.6 monospace;
+}
+.work-bottom{
+ height:42%;
+ min-height:180px;
+ border-top:1px solid var(--border);
+ display:flex;
+ flex-direction:column;
+ background:#0c1523;
+}
+.bottom-tabs{
+ display:flex;
+ align-items:center;
+ gap:20px;
+ padding:10px 14px;
+ border-bottom:1px solid var(--border);
+ font-size:11px;
+ font-weight:800;
+}
 .bottom-tabs span{cursor:pointer;color:var(--muted)}
 .bottom-tabs span.active{color:var(--gold)}
 .bottom-content{flex:1;min-height:0;position:relative}
 .bottom-pane{display:none;height:100%;overflow:auto}
 .bottom-pane.active{display:block}
 iframe{width:100%;height:100%;border:0;background:white}
-.console{padding:10px 14px;font:12px/1.7 monospace;white-space:pre-wrap;color:#c8d6e8}
+.console{
+ padding:10px 14px;
+ font:12px/1.7 monospace;
+ white-space:pre-wrap;
+ color:#c8d6e8;
+}
 .console-line{border-bottom:1px solid #202e43;padding:4px 0}
 .console-error{color:#ff9292}
 .console-success{color:var(--green)}
-.empty{padding:20px;color:var(--muted);font-size:12px}
-.modal-back{display:none;position:fixed;inset:0;background:#000b;
- align-items:center;justify-content:center;padding:20px;z-index:10}
+.empty{padding:20px;color:var(--muted);font-size:12px;line-height:1.7}
+.empty h3{color:var(--gold)}
+.modal-back{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000b;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ z-index:10;
+}
 .modal-back.open{display:flex}
-.modal{width:min(420px,100%);background:var(--panel2);
- border:1px solid var(--border);border-radius:14px;padding:20px}
+.modal{
+ width:min(420px,100%);
+ background:var(--panel2);
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:20px;
+}
 .modal h3{margin-top:0}
-.modal input{width:100%;padding:11px;background:#0b1728;
- border:1px solid var(--border);border-radius:7px;color:white;margin:10px 0}
+.modal input{
+ width:100%;
+ padding:11px;
+ background:#0b1728;
+ border:1px solid var(--border);
+ border-radius:7px;
+ color:white;
+ margin:10px 0;
+}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
 .mobile-menu{display:none}
+
 @media(max-width:760px){
  .layout{grid-template-columns:1fr}
- .sidebar{display:none;position:absolute;z-index:5;top:65px;bottom:0;width:250px;
- box-shadow:10px 0 30px #0008}
+ .sidebar{
+  display:none;
+  position:absolute;
+  z-index:5;
+  top:65px;
+  bottom:0;
+  width:250px;
+  box-shadow:10px 0 30px #0008;
+ }
  .sidebar.open{display:block}
  .mobile-menu{display:inline-block}
- .topbar{padding:0 9px}
+ .topbar{padding:9px}
  .brand{font-size:13px}
  .top-actions .hide-mobile{display:none}
  .work-bottom{height:42%;min-height:170px}
@@ -109,6 +263,7 @@ iframe{width:100%;height:100%;border:0;background:white}
 }
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
@@ -117,6 +272,7 @@ iframe{width:100%;height:100%;border:0;background:white}
   <span class="logo">HT</span>
   <span>CODING STUDIO<small>HAWASSA TECHSPACE</small></span>
  </div>
+
  <div class="top-actions">
   <button class="btn hide-mobile" onclick="newProject()">New project</button>
   <button class="btn" onclick="saveProject()">Save</button>
@@ -126,16 +282,20 @@ iframe{width:100%;height:100%;border:0;background:white}
 </header>
 
 <div class="layout">
+
  <aside class="sidebar" id="sidebar">
   <div class="side-label">EXPLORER</div>
   <div class="project-name" id="projectName">My First Project</div>
   <div class="project-sub">WORKSPACE / PROJECT</div>
+
   <div class="file-tools">
    <button class="btn" onclick="createFile()">＋ File</button>
    <button class="btn" onclick="renameFile()">Rename</button>
    <button class="btn danger" onclick="deleteFile()">×</button>
   </div>
+
   <div id="fileList"></div>
+
   <div class="side-info">
    <b>Keyboard shortcuts</b><br>
    Ctrl + S : Save project<br>
@@ -145,6 +305,7 @@ iframe{width:100%;height:100%;border:0;background:white}
  </aside>
 
  <main class="main">
+
   <div class="toolbar">
    <button class="btn" onclick="runProject()">▶ Run</button>
    <button class="btn" onclick="formatCode()">Format</button>
@@ -156,8 +317,8 @@ iframe{width:100%;height:100%;border:0;background:white}
 
   <div class="tabs" id="tabs"></div>
 
-  <div class="editor-area" id="editorArea">
-   <textarea id="codeEditor"></textarea>
+  <div class="editor-area">
+   <textarea id="codeEditor" spellcheck="false"></textarea>
   </div>
 
   <section class="work-bottom">
@@ -168,25 +329,31 @@ iframe{width:100%;height:100%;border:0;background:white}
     <span class="spacer"></span>
     <span onclick="clearConsole()">CLEAR</span>
    </div>
+
    <div class="bottom-content">
+
     <div class="bottom-pane active" id="pane-preview">
      <iframe id="preview" title="Live project preview" sandbox="allow-scripts"></iframe>
     </div>
+
     <div class="bottom-pane" id="pane-console">
-     <div class="console" id="consoleOutput">Console is ready. Run your project to see messages.</div>
+     <div class="console" id="consoleOutput">
+      Console is ready. Run your project to see messages.
+     </div>
     </div>
+
     <div class="bottom-pane" id="pane-help">
      <div class="empty">
-      <h3 style="color:var(--gold)">Welcome to Coding Studio</h3>
+      <h3>Welcome to Coding Studio</h3>
       <p><b>HTML</b> creates the structure of a webpage.</p>
       <p><b>CSS</b> controls its appearance and layout.</p>
       <p><b>JavaScript</b> adds interactions and functionality.</p>
       <p><b>Python</b> is used for automation, data, AI and more.</p>
-      <p>Start by editing index.html, then style.css and script.js.
-      Press Run to see your website.</p>
-      <p>Python execution requires an internet connection to load its runtime.</p>
+      <p>Edit your HTML, CSS and JavaScript files, then press Run.</p>
+      <p>Python execution requires a separate Python runtime.</p>
      </div>
     </div>
+
    </div>
   </section>
  </main>
@@ -213,9 +380,12 @@ iframe{width:100%;height:100%;border:0;background:white}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
 <script>
-const STORAGE="hts_coding_studio_v1";
-const starter={
- "index.html":`<!DOCTYPE html>
+"use strict";
+
+const STORAGE = "hts_coding_studio_v2";
+
+const starter = {
+ "index.html": `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -232,237 +402,549 @@ const starter={
  <script src="script.js"><\/script>
 </body>
 </html>`,
- "style.css":`body {
-  background: #101b32;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 50px 20px;
+
+ "style.css": `body {
+ background: #101b32;
+ color: white;
+ font-family: Arial, sans-serif;
+ text-align: center;
+ padding: 50px 20px;
 }
 .container {
-  max-width: 600px;
-  margin: auto;
-  padding: 35px;
-  border-radius: 16px;
-  background: #1b2d49;
+ max-width: 600px;
+ margin: auto;
+ padding: 35px;
+ border-radius: 16px;
+ background: #1b2d49;
 }
 h1 { color: #55d6be; }
 button {
-  padding: 12px 20px;
-  background: #398bff;
-  color: white;
-  border: 0;
-  border-radius: 8px;
+ padding: 12px 20px;
+ background: #398bff;
+ color: white;
+ border: 0;
+ border-radius: 8px;
 }`,
- "script.js":`document.getElementById("helloButton").addEventListener("click", () => {
-  alert("Welcome to Hawassa TechSpace!");
+
+ "script.js": `document.getElementById("helloButton").addEventListener("click", () => {
+ alert("Welcome to Hawassa TechSpace!");
 });`,
- "main.py":`name = "TechSpace"
+
+ "main.py": `name = "TechSpace"
 print("Hello, " + name + "!")
 print("Welcome to Python learning.")`
 };
 
-let project={name:"My First Project",files:{...starter}};
-let activeFile="index.html";
-let editor=null;
-let autoSaveTimer=null;
+let project = {
+ name:"My First Project",
+ files:{...starter}
+};
+
+let activeFile = "index.html";
+let editor = null;
+let autoSaveTimer = null;
+let fallbackEditor = false;
 
 function loadProject(){
  try{
-  const saved=JSON.parse(localStorage.getItem(STORAGE));
+  const saved = JSON.parse(localStorage.getItem(STORAGE));
   if(saved && saved.files && Object.keys(saved.files).length){
-   project=saved;
+   project = saved;
   }
- }catch(e){}
+ }catch(e){
+  console.warn("Could not load saved project",e);
+ }
 }
+
 function persist(){
  try{
   localStorage.setItem(STORAGE,JSON.stringify(project));
-  document.getElementById("saveStatus").textContent="Saved on this device";
+  document.getElementById("saveStatus").textContent = "Saved on this device";
  }catch(e){
-  document.getElementById("saveStatus").textContent="Storage full — download a backup";
+  document.getElementById("saveStatus").textContent = "Storage full — download a backup";
  }
 }
-function saveProject(){persist();}
+
+function saveProject(){
+ captureEditor();
+ persist();
+}
+
 function scheduleSave(){
- document.getElementById("saveStatus").textContent="Unsaved changes";
+ document.getElementById("saveStatus").textContent = "Unsaved changes";
  clearTimeout(autoSaveTimer);
- autoSaveTimer=setTimeout(persist,700);
+ autoSaveTimer = setTimeout(persist,700);
 }
+
+function captureEditor(){
+ if(editor && activeFile){
+  project.files[activeFile] = editor.getValue();
+ }
+}
+
 function languageFor(file){
- const ext=file.split(".").pop().toLowerCase();
- return ({html:"htmlmixed",htm:"htmlmixed",css:"css",js:"javascript",py:"python",json:"javascript",txt:"text"})[ext]||"text";
+ const ext = file.split(".").pop().toLowerCase();
+ return ({
+  html:"htmlmixed",
+  htm:"htmlmixed",
+  css:"css",
+  js:"javascript",
+  py:"python",
+  json:"javascript",
+  txt:"text"
+ })[ext] || "text";
 }
+
 function initEditor(){
- editor=CodeMirror.fromTextArea(document.getElementById("codeEditor"),{
-  theme:"material-darker",lineNumbers:true,indentUnit:2,tabSize:2,
-  lineWrapping:true,mode:"htmlmixed",matchBrackets:true,
-  extraKeys:{"Ctrl-S":saveProject,"Cmd-S":saveProject,
-  "Ctrl-Enter":runProject,"Cmd-Enter":runProject}
- });
- editor.on("change",()=>{
-  project.files[activeFile]=editor.getValue();
-  scheduleSave();
- });
+ const textarea = document.getElementById("codeEditor");
+
+ if(typeof CodeMirror !== "undefined"){
+  editor = CodeMirror.fromTextArea(textarea,{
+   theme:"material-darker",
+   lineNumbers:true,
+   indentUnit:2,
+   tabSize:2,
+   lineWrapping:true,
+   mode:"htmlmixed",
+   matchBrackets:true,
+   extraKeys:{
+    "Ctrl-S":saveProject,
+    "Cmd-S":saveProject,
+    "Ctrl-Enter":runProject,
+    "Cmd-Enter":runProject
+   }
+  });
+
+  editor.on("change",()=>{
+   captureEditor();
+   scheduleSave();
+  });
+
+ }else{
+  fallbackEditor = true;
+  textarea.addEventListener("input",()=>{
+   captureEditor();
+   scheduleSave();
+  });
+
+  editor = {
+   getValue:()=>textarea.value,
+   setValue:value=>{textarea.value=value},
+   setOption:()=>{},
+   refresh:()=>{}
+  };
+ }
 }
+
 function renderFiles(){
- document.getElementById("projectName").textContent=project.name;
- const list=document.getElementById("fileList");
- list.innerHTML="";
+ document.getElementById("projectName").textContent = project.name;
+
+ const list = document.getElementById("fileList");
+ list.innerHTML = "";
+
  Object.keys(project.files).forEach(file=>{
-  const row=document.createElement("div");
-  row.className="file-row"+(file===activeFile?" active":"");
-  const icon=document.createElement("span");
-  icon.className="file-icon";
-  icon.textContent=file.endsWith(".html")?"🌐":file.endsWith(".css")?"🎨":file.endsWith(".js")?"JS":file.endsWith(".py")?"🐍":"📄";
-  const name=document.createElement("span");
-  name.textContent=file;
+  const row = document.createElement("div");
+  row.className = "file-row" + (file===activeFile ? " active" : "");
+
+  const icon = document.createElement("span");
+  icon.className = "file-icon";
+
+  icon.textContent = file.endsWith(".html") ? "🌐" :
+   file.endsWith(".css") ? "🎨" :
+   file.endsWith(".js") ? "JS" :
+   file.endsWith(".py") ? "🐍" : "📄";
+
+  const name = document.createElement("span");
+  name.textContent = file;
+
   row.append(icon,name);
-  row.onclick=()=>openFile(file);
+  row.onclick = ()=>openFile(file);
   list.appendChild(row);
  });
+
  renderTabs();
 }
+
 function renderTabs(){
- const tabs=document.getElementById("tabs");
- tabs.innerHTML="";
+ const tabs = document.getElementById("tabs");
+ tabs.innerHTML = "";
+
  Object.keys(project.files).forEach(file=>{
-  const tab=document.createElement("div");
-  tab.className="tab"+(file===activeFile?" active":"");
-  tab.textContent=file;
-  tab.onclick=()=>openFile(file);
+  const tab = document.createElement("div");
+  tab.className = "tab" + (file===activeFile ? " active" : "");
+  tab.textContent = file;
+  tab.onclick = ()=>openFile(file);
   tabs.appendChild(tab);
  });
 }
+
 function openFile(file){
  if(!(file in project.files))return;
- activeFile=file;
+
+ captureEditor();
+ activeFile = file;
+
  editor.setValue(project.files[file]);
  editor.setOption("mode",languageFor(file));
+
  renderFiles();
- if(innerWidth<=760)document.getElementById("sidebar").classList.remove("open");
+
+ if(innerWidth<=760){
+  document.getElementById("sidebar").classList.remove("open");
+ }
 }
+
 function toggleSidebar(){
  document.getElementById("sidebar").classList.toggle("open");
 }
+
 function showPane(name,tab){
- document.querySelectorAll(".bottom-pane").forEach(p=>p.classList.remove("active"));
- document.querySelectorAll(".bottom-tabs span[data-pane]").forEach(t=>t.classList.remove("active"));
- document.getElementById("pane-"+name).classList.add("active");
- if(tab)tab.classList.add("active");
- if(name==="preview")setTimeout(()=>editor.refresh(),50);
+ document.querySelectorAll(".bottom-pane").forEach(p=>{
+  p.classList.remove("active");
+ });
+
+ document.querySelectorAll(".bottom-tabs span[data-pane]").forEach(t=>{
+  t.classList.remove("active");
+ });
+
+ const pane = document.getElementById("pane-"+name);
+ if(pane)pane.classList.add("active");
+
+ const selected = tab || document.querySelector('[data-pane="'+name+'"]');
+ if(selected)selected.classList.add("active");
+
+ if(name==="preview"){
+  setTimeout(()=>editor.refresh(),50);
+ }
 }
+
 function consoleMessage(message,type="normal"){
- const output=document.getElementById("consoleOutput");
- if(output.textContent.startsWith("Console is ready"))output.textContent="";
- const line=document.createElement("div");
- line.className="console-line "+(type==="error"?"console-error":type==="success"?"console-success":"");
- line.textContent=message;
+ const output = document.getElementById("consoleOutput");
+
+ if(output.textContent.startsWith("Console is ready") ||
+    output.textContent==="Console cleared."){
+  output.innerHTML="";
+ }
+
+ const line = document.createElement("div");
+ line.className = "console-line " +
+  (type==="error" ? "console-error" :
+   type==="success" ? "console-success" : "");
+
+ line.textContent = message;
  output.appendChild(line);
- output.scrollTop=output.scrollHeight;
+ output.scrollTop = output.scrollHeight;
 }
+
 function clearConsole(){
- document.getElementById("consoleOutput").textContent="Console cleared.";
+ document.getElementById("consoleOutput").textContent = "Console cleared.";
 }
+
+/* MAIN RUN ENGINE */
 function runProject(){
- const files=project.files;
- const html=files["index.html"]||"<h1>No index.html file found.</h1>";
- const css=files["style.css"]||"";
- const js=files["script.js"]||"";
- const frame=document.getElementById("preview");
- const combined=html.replace(/<link[^>]+href=["']style\.css["'][^>]*>/i,"")
- .replace(/<script[^>]+src=["']script\.js["'][^>]*><\/script>/i,"");
- const safeJs=js.replace(/<\/script/gi,"<\\/script");
- const safeCss=css.replace(/<\/style/gi,"<\\/style");
- const injection="<style>"+safeCss+"</style><script>"+
- "(()=>{const send=(type,args)=>parent.postMessage({htsConsole:true,type,args:Array.from(args).map(x=>{try{return typeof x==='object'?JSON.stringify(x):String(x)}catch(e){return String(x)}})},'*');"+
- "['log','info','warn','error'].forEach(k=>{const old=console[k];console[k]=(...a)=>{send(k,a);old.apply(console,a)}});"+
- "window.addEventListener('error',e=>send('error',[e.message+' (line '+e.lineno+')']));})();"+
- safeJs+"<\/script>";
- const output=combined.replace(/<\/body>/i,injection+"</body>");
- frame.srcdoc=output===combined?combined+injection:output;
- document.getElementById("saveStatus").textContent="Preview updated";
- showPane("preview",document.querySelector('[data-pane="preview"]'));
- consoleMessage("Preview refreshed.","success");
+ // Save the exact current editor content before running.
+ captureEditor();
+
+ const files = project.files;
+ const frame = document.getElementById("preview");
+
+ // Python needs a separate execution runtime.
+ if(activeFile.endsWith(".py")){
+  consoleMessage(
+   "Python execution is not enabled in this browser editor yet. Use the Python lesson or an external Python runtime.",
+   "error"
+  );
+  showPane("console");
+  return;
+ }
+
+ // If editing HTML, run that HTML file.
+ // If editing CSS or JS, run index.html using the latest assets.
+ let htmlFile;
+
+ if(activeFile.endsWith(".html") || activeFile.endsWith(".htm")){
+  htmlFile = activeFile;
+ }else{
+  htmlFile = "index.html";
+ }
+
+ let html = files[htmlFile];
+
+ if(html === undefined){
+  html = "<!DOCTYPE html><html><body><h2>No HTML file found. Create an HTML file first.</h2></body></html>";
+ }
+
+ // Collect project styles and scripts.
+ const css = Object.keys(files)
+  .filter(name=>name.toLowerCase().endsWith(".css"))
+  .map(name=>files[name])
+  .join("\n");
+
+ const js = Object.keys(files)
+  .filter(name=>name.toLowerCase().endsWith(".js"))
+  .map(name=>files[name])
+  .join("\n");
+
+ // Remove local CSS and JS references so they are not loaded twice.
+ html = html.replace(
+  /<link\b(?=[^>]*\bhref\s*=\s*["'][^"']+\.css(?:\?[^"']*)?["'])[^>]*>/gi,
+  ""
+ );
+
+ html = html.replace(
+  /<script\b(?=[^>]*\bsrc\s*=\s*["'][^"']+\.js(?:\?[^"']*)?["'])[^>]*>\s*<\/script>/gi,
+  ""
+ );
+
+ const safeCss = css.replace(/<\/style/gi,"<\\/style");
+ const safeJs = js.replace(/<\/script/gi,"<\\/script");
+
+ const monitor = `
+<script>
+(function(){
+ const send = function(type,args){
+  parent.postMessage({
+   htsConsole:true,
+   type:type,
+   args:Array.from(args).map(function(x){
+    try{
+     return typeof x==="object" ? JSON.stringify(x) : String(x);
+    }catch(e){
+     return String(x);
+    }
+   })
+  },"*");
+ };
+
+ ["log","info","warn","error"].forEach(function(type){
+  const original = console[type];
+  console[type] = function(){
+   send(type,arguments);
+   original.apply(console,arguments);
+  };
+ });
+
+ window.addEventListener("error",function(e){
+  send("error",[e.message+" (line "+e.lineno+")"]);
+ });
+})();
+<\/script>`;
+
+ const styles = "<style>" + safeCss + "</style>";
+ const scripts = "<script>" + safeJs + "<\/script>";
+
+ // Insert CSS into the head.
+ if(/<\/head>/i.test(html)){
+  html = html.replace(/<\/head>/i,styles+"</head>");
+ }else{
+  html = styles + html;
+ }
+
+ // Insert JavaScript before the closing body.
+ const injection = monitor + scripts;
+
+ if(/<\/body>/i.test(html)){
+  html = html.replace(/<\/body>/i,injection+"</body>");
+ }else{
+  html += injection;
+ }
+
+ // Update preview from the newly built document.
+ frame.srcdoc = html;
+
+ persist();
+ showPane("preview");
+
+ consoleMessage("Executed latest code from "+htmlFile,"success");
 }
+
 window.addEventListener("message",event=>{
  if(event.data && event.data.htsConsole){
-  const args=event.data.args.join(" ");
-  consoleMessage(event.data.type+": "+args,event.data.type==="error"?"error":"normal");
+  const args = event.data.args.join(" ");
+  consoleMessage(
+   event.data.type+": "+args,
+   event.data.type==="error" ? "error" : "normal"
+  );
  }
 });
+
 function createFile(){
  modalPrompt("Create new file","Enter a filename such as notes.html",name=>{
   if(!name)return;
+
   if(!/^[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(name)){
-   alert("Use a filename such as index.html, style.css or app.js.");return;
+   alert("Use a filename such as index.html, style.css or app.js.");
+   return;
   }
-  if(project.files[name]!==undefined){alert("That file already exists.");return;}
-  project.files[name]="";
-  openFile(name);persist();
+
+  if(project.files[name]!==undefined){
+   alert("That file already exists.");
+   return;
+  }
+
+  captureEditor();
+  project.files[name] = "";
+  persist();
+  openFile(name);
  });
 }
+
 function renameFile(){
  modalPrompt("Rename file","Enter the new filename",name=>{
-  if(!name||name===activeFile)return;
-  if(!/^[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(name)){alert("Please enter a valid filename.");return;}
-  if(project.files[name]!==undefined){alert("A file with that name already exists.");return;}
-  project.files[name]=project.files[activeFile];
+  if(!name || name===activeFile)return;
+
+  if(!/^[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(name)){
+   alert("Please enter a valid filename.");
+   return;
+  }
+
+  if(project.files[name]!==undefined){
+   alert("A file with that name already exists.");
+   return;
+  }
+
+  captureEditor();
+  project.files[name] = project.files[activeFile];
   delete project.files[activeFile];
-  activeFile=name;persist();renderFiles();openFile(name);
+  activeFile = name;
+
+  persist();
+  renderFiles();
+  openFile(name);
  });
 }
+
 function deleteFile(){
- if(Object.keys(project.files).length<=1){alert("A project must contain at least one file.");return;}
+ if(Object.keys(project.files).length<=1){
+  alert("A project must contain at least one file.");
+  return;
+ }
+
  if(!confirm("Delete "+activeFile+"? This cannot be undone."))return;
+
+ captureEditor();
  delete project.files[activeFile];
- activeFile=Object.keys(project.files)[0];
- persist();renderFiles();openFile(activeFile);
+ activeFile = Object.keys(project.files)[0];
+
+ persist();
+ openFile(activeFile);
 }
+
 function modalPrompt(title,description,callback){
- const modal=document.getElementById("modal");
- const input=document.getElementById("modalInput");
- document.getElementById("modalTitle").textContent=title;
- document.getElementById("modalDescription").textContent=description;
- input.value="";
+ const modal = document.getElementById("modal");
+ const input = document.getElementById("modalInput");
+
+ document.getElementById("modalTitle").textContent = title;
+ document.getElementById("modalDescription").textContent = description;
+
+ input.value = "";
  modal.classList.add("open");
  input.focus();
- document.getElementById("modalConfirm").onclick=()=>{
-  const value=input.value.trim();modal.classList.remove("open");callback(value);
+
+ document.getElementById("modalConfirm").onclick = ()=>{
+  const value = input.value.trim();
+  modal.classList.remove("open");
+  callback(value);
  };
 }
-function closeModal(){document.getElementById("modal").classList.remove("open");}
+
+function closeModal(){
+ document.getElementById("modal").classList.remove("open");
+}
+
 function newProject(){
  if(!confirm("Create a new project? Download your current work first if you need a backup."))return;
- project={name:"New Project",files:{...starter}};
- activeFile="index.html";persist();renderFiles();openFile(activeFile);runProject();
+
+ project = {
+  name:"New Project",
+  files:{...starter}
+ };
+
+ activeFile = "index.html";
+ persist();
+ renderFiles();
+ openFile(activeFile);
+ runProject();
 }
+
 function downloadBlob(name,content,type){
- const blob=new Blob([content],{type});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download=name;a.click();
+ const blob = new Blob([content],{type:type});
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+
+ a.href = url;
+ a.download = name;
+ a.click();
+
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+
 function downloadCurrent(){
- downloadBlob(activeFile,project.files[activeFile],"text/plain;charset=utf-8");
+ captureEditor();
+ downloadBlob(
+  activeFile,
+  project.files[activeFile],
+  "text/plain;charset=utf-8"
+ );
 }
+
 async function exportProject(){
- if(typeof JSZip==="undefined"){alert("Project export library did not load. Check your internet connection.");return;}
- const zip=new JSZip();
- Object.entries(project.files).forEach(([name,content])=>zip.file(name,content));
- zip.file("README.txt","Hawassa TechSpace project: "+project.name+"\nOpen index.html in a browser to preview your website.");
- const blob=await zip.generateAsync({type:"blob"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");a.href=url;
- a.download=project.name.replace(/[^a-z0-9_-]/gi,"_")+".zip";a.click();
+ captureEditor();
+
+ if(typeof JSZip==="undefined"){
+  alert("Project export library did not load. Check your internet connection.");
+  return;
+ }
+
+ const zip = new JSZip();
+
+ Object.entries(project.files).forEach(([name,content])=>{
+  zip.file(name,content);
+ });
+
+ zip.file(
+  "README.txt",
+  "Hawassa TechSpace project: "+project.name+
+  "\nOpen index.html in a browser to preview your website."
+ );
+
+ const blob = await zip.generateAsync({type:"blob"});
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+
+ a.href = url;
+ a.download = project.name.replace(/[^a-z0-9_-]/gi,"_")+".zip";
+ a.click();
+
  setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
+
 function formatCode(){
- const value=editor.getValue();
- const formatted=value.split("\n").map(line=>line.replace(/[ \t]+$/,"")).join("\n").trim();
+ const value = editor.getValue();
+
+ const formatted = value
+  .split("\n")
+  .map(line=>line.replace(/[ \t]+$/,""))
+  .join("\n")
+  .trim();
+
  editor.setValue(formatted+"\n");
+ captureEditor();
+ scheduleSave();
 }
+
+document.addEventListener("keydown",event=>{
+ if((event.ctrlKey || event.metaKey) && event.key.toLowerCase()==="s"){
+  event.preventDefault();
+  saveProject();
+ }
+
+ if((event.ctrlKey || event.metaKey) && event.key==="Enter"){
+  event.preventDefault();
+  runProject();
+ }
+});
+
 function start(){
  loadProject();
  initEditor();
@@ -470,15 +952,9 @@ function start(){
  openFile(activeFile);
  runProject();
 }
-document.addEventListener("keydown",event=>{
- if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="s"){
-  event.preventDefault();saveProject();
- }
- if((event.ctrlKey||event.metaKey)&&event.key==="Enter"){
-  event.preventDefault();runProject();
- }
-});
+
 start();
 </script>
+
 </body>
 </html>
