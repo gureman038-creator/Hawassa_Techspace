@@ -3,211 +3,221 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>3D Design Academy | Hawassa TechSpace</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Engineering Lab | Hawassa TechSpace</title>
 <style>
-:root{--navy:#101b32;--gold:#d6ad62;--white:#fff;--muted:#aab5c8}
 *{box-sizing:border-box}
-body{margin:0;background:#f4f6fa;color:var(--navy);font-family:Arial,sans-serif}
-header{background:var(--navy);color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
-.logo{font-weight:800;letter-spacing:1px}
-header a{color:#f0cc83;text-decoration:none}
-.hero{background:linear-gradient(120deg,#101b32,#243d60);color:white;padding:55px 7%}
-.hero h1{font-size:clamp(30px,5vw,48px);margin:10px 0}
-.hero p{color:#d3dbea;max-width:650px;line-height:1.7}
-.tag{color:#f0cc83;font-weight:bold;letter-spacing:2px}
-main{max-width:1100px;margin:30px auto;padding:0 18px}
-.section-title{margin:35px 0 15px}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.panel,.lesson,.project{background:white;border-radius:16px;padding:22px;box-shadow:0 5px 22px #14213a0c}
-.viewer{background:#101b32;border-radius:14px;min-height:270px;display:grid;place-items:center;overflow:hidden;perspective:700px}
-.scene{width:130px;height:130px;position:relative;transform-style:preserve-3d;transition:transform .2s}
-.cube-face{position:absolute;width:130px;height:130px;border:2px solid #f5d48d;background:#d6ad6280;display:grid;place-items:center;font-size:28px;color:white;font-weight:bold}
-.front{transform:translateZ(65px)}
-.back{transform:rotateY(180deg) translateZ(65px)}
-.right{transform:rotateY(90deg) translateZ(65px)}
-.left{transform:rotateY(-90deg) translateZ(65px)}
-.top{transform:rotateX(90deg) translateZ(65px)}
-.bottom{transform:rotateX(-90deg) translateZ(65px)}
-.controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
-button{border:0;border-radius:9px;background:var(--navy);color:white;padding:11px 16px;font-weight:bold;cursor:pointer}
-button:hover{background:#304b70}
-input[type=range]{width:100%;accent-color:#b58a3d}
-label{display:block;margin:14px 0 5px;font-size:14px;font-weight:bold}
+body{margin:0;background:#f1f4f9;color:#14213a;font-family:Arial,sans-serif}
+header{background:#101b32;color:white;padding:20px 6%;display:flex;justify-content:space-between}
+header a{color:#e8c77e;text-decoration:none}
+.hero{background:linear-gradient(120deg,#101b32,#304b70);color:white;padding:45px 7%}
+.hero h1{font-size:clamp(30px,5vw,46px)}
+.hero p{line-height:1.7;color:#d7e0ef;max-width:650px}
+main{max-width:1150px;margin:30px auto;padding:0 18px}
+.panel{background:white;border-radius:16px;padding:22px;margin-bottom:25px;box-shadow:0 5px 20px #101b3210}
+.lab{display:grid;grid-template-columns:1.2fr 1fr;gap:22px}
+.viewer{height:390px;position:relative;background:#101b32;border-radius:14px;overflow:hidden;display:grid;place-items:center;perspective:850px}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(#8399b522 1px,transparent 1px),linear-gradient(90deg,#8399b522 1px,transparent 1px);background-size:25px 25px;transform:perspective(400px) rotateX(12deg) scale(1.3)}
+.ring{position:absolute;width:290px;height:290px;border:1px solid #d6ad6288;border-radius:50%}
+.ring:before{content:"";position:absolute;inset:30px;border:1px dashed #d6ad6266;border-radius:50%}
+.ring:after{content:"";position:absolute;left:50%;top:0;height:100%;border-left:1px dashed #d6ad6266}
+.mark{position:absolute;color:#f2d69b;font-size:10px;font-weight:bold}
+.m0{left:calc(50% + 145px);top:calc(50% - 6px)}
+.m30{left:calc(50% + 126px);top:calc(50% - 83px)}
+.m60{left:calc(50% + 70px);top:calc(50% - 135px)}
+.m90{left:calc(50% - 12px);top:calc(50% - 160px)}
+.m120{left:calc(50% - 95px);top:calc(50% - 137px)}
+.m150{left:calc(50% - 151px);top:calc(50% - 83px)}
+.m180{left:calc(50% - 180px);top:calc(50% - 6px)}
+.m210{left:calc(50% - 151px);top:calc(50% + 75px)}
+.m240{left:calc(50% - 95px);top:calc(50% + 130px)}
+.m270{left:calc(50% - 12px);top:calc(50% + 150px)}
+.m300{left:calc(50% + 70px);top:calc(50% + 130px)}
+.m330{left:calc(50% + 126px);top:calc(50% + 75px)}
+.object{width:110px;height:110px;position:relative;transform-style:preserve-3d;z-index:2;transition:transform .12s}
+.shape{position:absolute;inset:0;background:linear-gradient(135deg,#f1d493,#a87932);border:2px solid #fff0c8;box-shadow:inset -10px -10px 20px #60431c55}
+.cube .front{transform:translateZ(55px)}
+.cube .back{transform:rotateY(180deg) translateZ(55px)}
+.cube .right{transform:rotateY(90deg) translateZ(55px)}
+.cube .left{transform:rotateY(-90deg) translateZ(55px)}
+.cube .top{transform:rotateX(90deg) translateZ(55px)}
+.cube .bottom{transform:rotateX(-90deg) translateZ(55px)}
+.cube .shape{display:block}
+.sphere .shape{border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff4d5,#d6ad62 45%,#79531e)}
+.cylinder .shape{border-radius:50% / 13%;background:linear-gradient(90deg,#79531e,#edcc83 35%,#a87932 75%,#65451b)}
+.cone .shape{clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(90deg,#79531e,#f1d493 50%,#9d7132)}
+.pyramid .shape{clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(110deg,#8b622b,#f0d18e 50%,#b4873e)}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+button{border:0;border-radius:8px;padding:11px 14px;background:#101b32;color:white;font-weight:bold;cursor:pointer}
+button:hover,button.active{background:#d6ad62;color:#101b32}
+label{display:block;font-weight:bold;margin:15px 0 6px}
+input[type=range]{width:100%;accent-color:#bd9147}
+.reading{display:flex;justify-content:space-between;background:#edf1f7;padding:10px;border-radius:8px;margin:8px 0;font-weight:bold}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.lesson h3,.project h3{margin-top:0}
-.lesson p,.project p,.panel p{line-height:1.6;color:#596579}
-.number{color:#b58a3d;font-weight:bold}
-.quiz-option{display:block;width:100%;text-align:left;margin:9px 0;background:#edf1f7;color:var(--navy)}
+.lesson{padding:18px;background:#f5f7fb;border-radius:12px}
+.lesson p{color:#596579;line-height:1.6}
+.option{display:block;width:100%;text-align:left;background:#edf1f7;color:#14213a;margin:8px 0}
 #feedback{font-weight:bold;margin-top:12px}
-footer{text-align:center;padding:30px;color:#7c8798}
-@media(max-width:700px){.layout,.grid{grid-template-columns:1fr}header{padding:18px;flex-wrap:wrap}.hero{padding:40px 22px}}
+footer{text-align:center;padding:30px;color:#778398}
+@media(max-width:750px){.lab,.grid{grid-template-columns:1fr}.viewer{height:350px}header{gap:12px;flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <header>
- <div class="logo">HAWASSA TECHSPACE</div>
- <a href="learn.html">← Learning Dashboard</a>
+<strong>HAWASSA TECHSPACE</strong>
+<a href="learn.html">← Learning Dashboard</a>
 </header>
 
 <section class="hero">
- <div class="tag">DESIGN • CREATE • INNOVATE</div>
- <h1>3D Design Academy</h1>
- <p>Discover the world of three-dimensional design. Learn how digital objects are created, explore 3D shapes, and prepare your own projects for 3D printing.</p>
+<p>ENGINEERING • GEOMETRY • CREATIVITY</p>
+<h1>3D Engineering Laboratory</h1>
+<p>Explore three-dimensional objects with an interactive engineering grid and a 360-degree measurement guide. Learn by rotating, measuring, and designing.</p>
 </section>
 
 <main>
- <h2 class="section-title">Your Interactive 3D Laboratory</h2>
- <div class="layout">
-  <section class="panel">
-   <h3>Explore a 3D object</h3>
-   <p>Drag the sliders to rotate the cube. Try changing its shape and understand how 3D objects look from different directions.</p>
-   <div class="viewer">
-    <div class="scene" id="cube">
-     <div class="cube-face front">3D</div>
-     <div class="cube-face back">BACK</div>
-     <div class="cube-face right">RIGHT</div>
-     <div class="cube-face left">LEFT</div>
-     <div class="cube-face top">TOP</div>
-     <div class="cube-face bottom">BOTTOM</div>
-    </div>
-   </div>
-   <label for="rotateX">Rotate vertically</label>
-   <input id="rotateX" type="range" min="0" max="360" value="25">
-   <label for="rotateY">Rotate horizontally</label>
-   <input id="rotateY" type="range" min="0" max="360" value="35">
-   <div class="controls">
-    <button onclick="resetCube()">Reset view</button>
-    <button onclick="spinCube()">Auto rotate</button>
-   </div>
-  </section>
+<section class="panel">
+<h2>Professional 3D Shape Explorer</h2>
+<p>Select an object. Rotate it and observe its angle measurements.</p>
 
-  <section class="panel">
-   <h3>What is 3D design?</h3>
-   <p>3D design is the process of creating digital objects with three dimensions:</p>
-   <ul>
-    <li><b>Width:</b> how wide an object is.</li>
-    <li><b>Height:</b> how tall an object is.</li>
-    <li><b>Depth:</b> how far an object extends.</li>
-   </ul>
-   <p>3D design is used in architecture, engineering, animation, product design, medicine, and 3D printing.</p>
-   <h3>Learning goals</h3>
-   <ul>
-    <li>Understand 3D coordinates and shapes.</li>
-    <li>Explore digital modelling.</li>
-    <li>Design useful objects.</li>
-    <li>Understand 3D printing preparation.</li>
-   </ul>
-  </section>
- </div>
+<div class="buttons" id="shapeButtons">
+<button class="active" onclick="chooseShape('cube',this)">Cube</button>
+<button onclick="chooseShape('sphere',this)">Sphere</button>
+<button onclick="chooseShape('cylinder',this)">Cylinder</button>
+<button onclick="chooseShape('cone',this)">Cone</button>
+<button onclick="chooseShape('pyramid',this)">Pyramid</button>
+</div>
 
- <h2 class="section-title">Learning Path</h2>
- <div class="grid">
-  <article class="lesson">
-   <div class="number">LESSON 01</div>
-   <h3>Introduction to 3D</h3>
-   <p>Understand 2D versus 3D, dimensions, coordinates, and basic geometric objects.</p>
-   <p><b>Activity:</b> Identify the width, height, and depth of objects around you.</p>
-  </article>
-  <article class="lesson">
-   <div class="number">LESSON 02</div>
-   <h3>3D Shapes and Geometry</h3>
-   <p>Learn about cubes, spheres, cylinders, cones, vertices, edges, and faces.</p>
-   <p><b>Activity:</b> Find five real objects and identify their 3D shapes.</p>
-  </article>
-  <article class="lesson">
-   <div class="number">LESSON 03</div>
-   <h3>Digital Modelling</h3>
-   <p>Learn how designers combine, resize, move, and rotate objects to create models.</p>
-   <p><b>Activity:</b> Sketch a simple desk organizer.</p>
-  </article>
-  <article class="lesson">
-   <div class="number">LESSON 04</div>
-   <h3>Materials and Printing</h3>
-   <p>Discover 3D printers, materials, slicing, layers, and basic printing preparation.</p>
-   <p><b>Activity:</b> Research how a 3D printer builds an object layer by layer.</p>
-  </article>
-  <article class="lesson">
-   <div class="number">LESSON 05</div>
-   <h3>Design Thinking</h3>
-   <p>Identify a problem, plan a solution, sketch a model, and improve your design.</p>
-   <p><b>Activity:</b> Design a useful object for your classroom.</p>
-  </article>
-  <article class="lesson">
-   <div class="number">LESSON 06</div>
-   <h3>Final Design Challenge</h3>
-   <p>Combine your knowledge to plan and present an original 3D product.</p>
-   <p><b>Activity:</b> Present your design and explain its purpose.</p>
-  </article>
- </div>
+<div class="lab">
+<div class="viewer">
+<div class="grid-bg"></div>
+<div class="ring"></div>
+<span class="mark m0">0° / 360°</span>
+<span class="mark m30">30°</span>
+<span class="mark m60">60°</span>
+<span class="mark m90">90°</span>
+<span class="mark m120">120°</span>
+<span class="mark m150">150°</span>
+<span class="mark m180">180°</span>
+<span class="mark m210">210°</span>
+<span class="mark m240">240°</span>
+<span class="mark m270">270°</span>
+<span class="mark m300">300°</span>
+<span class="mark m330">330°</span>
 
- <h2 class="section-title">Practical Projects</h2>
- <div class="grid">
-  <article class="project">
-   <h3>01. Nameplate</h3>
-   <p>Plan a 3D nameplate. Choose its dimensions, shape, and text layout.</p>
-  </article>
-  <article class="project">
-   <h3>02. Phone Stand</h3>
-   <p>Design a stable phone stand. Think about its angle, base, and support.</p>
-  </article>
-  <article class="project">
-   <h3>03. Classroom Model</h3>
-   <p>Plan a miniature classroom using basic 3D shapes and measurements.</p>
-  </article>
- </div>
+<div class="object cube" id="object">
+<div class="shape front"></div>
+<div class="shape back"></div>
+<div class="shape right"></div>
+<div class="shape left"></div>
+<div class="shape top"></div>
+<div class="shape bottom"></div>
+</div>
+</div>
 
- <h2 class="section-title">Knowledge Check</h2>
- <section class="panel">
-  <h3>Which three dimensions describe a 3D object?</h3>
-  <button class="quiz-option" onclick="answer(false)">A. Length and colour</button>
-  <button class="quiz-option" onclick="answer(true)">B. Width, height, and depth</button>
-  <button class="quiz-option" onclick="answer(false)">C. Shape and texture</button>
-  <div id="feedback" aria-live="polite"></div>
- </section>
+<div>
+<h3 id="shapeName">Cube</h3>
+<p id="shapeDescription">Six equal square faces, twelve edges, and eight vertices.</p>
+
+<label for="rotateX">X-axis rotation</label>
+<input id="rotateX" type="range" min="0" max="360" value="25">
+<div class="reading"><span>X angle</span><span id="xValue">25°</span></div>
+
+<label for="rotateY">Y-axis rotation</label>
+<input id="rotateY" type="range" min="0" max="360" value="35">
+<div class="reading"><span>Y angle</span><span id="yValue">35°</span></div>
+
+<div class="buttons">
+<button onclick="resetShape()">Reset angles</button>
+<button onclick="toggleSpin()" id="spinButton">Auto rotate</button>
+</div>
+<p><small>Measurements show rotation angles, not the physical dimensions of the object.</small></p>
+</div>
+</div>
+</section>
+
+<h2>Learning Path</h2>
+<div class="grid">
+<article class="lesson"><b>01 — Introduction to 3D</b><p>Understand dimensions, coordinates, and the difference between 2D and 3D.</p></article>
+<article class="lesson"><b>02 — Geometry</b><p>Study cubes, spheres, cylinders, cones, pyramids, edges, faces, and vertices.</p></article>
+<article class="lesson"><b>03 — Digital Modelling</b><p>Learn to move, rotate, resize, and combine digital objects.</p></article>
+<article class="lesson"><b>04 — 3D Printing</b><p>Discover printers, materials, slicing, and layer-by-layer production.</p></article>
+<article class="lesson"><b>05 — Design Thinking</b><p>Identify a problem, plan a solution, sketch a model, and improve your design.</p></article>
+<article class="lesson"><b>06 — Final Challenge</b><p>Plan and present an original 3D product.</p></article>
+</div>
+
+<h2 style="margin-top:35px">Practical Design Projects</h2>
+<div class="grid">
+<article class="lesson"><b>Phone Stand</b><p>Plan a stable stand. Consider its angle, base, and support.</p></article>
+<article class="lesson"><b>3D Nameplate</b><p>Design a nameplate with dimensions and a text layout.</p></article>
+<article class="lesson"><b>Classroom Model</b><p>Plan a miniature classroom using basic geometric shapes.</p></article>
+</div>
+
+<section class="panel" style="margin-top:30px">
+<h2>Engineering Knowledge Check</h2>
+<p>What does a 90° rotation represent?</p>
+<button class="option" onclick="answer(false)">A. A complete turn</button>
+<button class="option" onclick="answer(true)">B. A quarter turn</button>
+<button class="option" onclick="answer(false)">C. Half a turn</button>
+<div id="feedback"></div>
+</section>
 </main>
 
 <footer>Hawassa TechSpace • Learn by creating, improve by experimenting.</footer>
 
 <script>
-const cube=document.getElementById("cube");
+const object=document.getElementById("object");
 const rx=document.getElementById("rotateX");
 const ry=document.getElementById("rotateY");
-let spinning=false;
-let spinTimer=null;
+let spin=null;
 
-function updateCube(){
- cube.style.transform=`rotateX(${rx.value}deg) rotateY(${ry.value}deg)`;
-}
-rx.addEventListener("input",updateCube);
-ry.addEventListener("input",updateCube);
+const descriptions={
+cube:"Six equal square faces, twelve edges, and eight vertices.",
+sphere:"A round solid with a curved surface and no edges or vertices.",
+cylinder:"Two circular faces and one curved surface.",
+cone:"One circular base, one curved surface, and one vertex.",
+pyramid:"A polygon base with triangular faces meeting at an apex."
+};
 
-function resetCube(){
- stopSpin();
- rx.value=25;
- ry.value=35;
- updateCube();
+function update(){
+object.style.transform=`rotateX(${rx.value}deg) rotateY(${ry.value}deg)`;
+document.getElementById("xValue").textContent=rx.value+"°";
+document.getElementById("yValue").textContent=ry.value+"°";
 }
-function spinCube(){
- if(spinning){stopSpin();return;}
- spinning=true;
- spinTimer=setInterval(()=>{
-  ry.value=(Number(ry.value)+2)%360;
-  updateCube();
- },30);
+rx.addEventListener("input",update);
+ry.addEventListener("input",update);
+
+function chooseShape(shape,button){
+stopSpin();
+object.className="object "+shape;
+document.querySelectorAll("#shapeButtons button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+document.getElementById("shapeName").textContent=shape.charAt(0).toUpperCase()+shape.slice(1);
+document.getElementById("shapeDescription").textContent=descriptions[shape];
+resetShape();
+}
+function resetShape(){
+rx.value=25;ry.value=35;update();
+}
+function toggleSpin(){
+if(spin){stopSpin();return;}
+spin=setInterval(()=>{
+ry.value=(Number(ry.value)+2)%361;
+if(Number(ry.value)>360)ry.value=0;
+update();
+},35);
+document.getElementById("spinButton").textContent="Stop rotation";
 }
 function stopSpin(){
- spinning=false;
- if(spinTimer)clearInterval(spinTimer);
- spinTimer=null;
+if(spin)clearInterval(spin);
+spin=null;
+document.getElementById("spinButton").textContent="Auto rotate";
 }
 function answer(correct){
- document.getElementById("feedback").textContent=correct
- ? "Correct! A 3D object has width, height, and depth. Excellent work!"
- : "Not quite. Think about the three dimensions of a physical object and try again.";
- document.getElementById("feedback").style.color=correct?"#16834a":"#b34a35";
+const f=document.getElementById("feedback");
+f.textContent=correct?"Correct! 90° is one-quarter of a full 360° turn.":"Try again! A full turn is 360°. What is one-quarter of it?";
+f.style.color=correct?"green":"#b34a35";
 }
-updateCube();
+update();
 </script>
 </body>
 </html>
