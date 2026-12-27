@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Dashboard | Hawassa TechSpace</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#17243b}
+header{background:#101b32;color:white;padding:22px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;letter-spacing:1px;color:#f0d28b}
+header a{color:white;text-decoration:none;font-size:14px}
+main{max-width:1100px;margin:auto;padding:65px 22px}
+.tag{color:#a47c32;font-weight:bold;font-size:12px;letter-spacing:2px}
+h1{font-size:clamp(32px,5vw,48px);margin:12px 0}
+.intro{color:#68758a;max-width:600px;line-height:1.7}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:38px}
+.card{background:white;border:1px solid #e5eaf1;border-radius:18px;padding:27px;text-decoration:none;color:inherit;transition:.2s;box-shadow:0 8px 25px #17243b0b}
+.card:hover{transform:translateY(-5px);border-color:#d8b66a;box-shadow:0 15px 30px #17243b15}
+.icon{font-size:38px}
+.card h2{margin:15px 0 8px;font-size:22px}
+.card p{color:#68758a;font-size:14px;line-height:1.7}
+.enter{display:inline-block;margin-top:13px;color:#a47c32;font-weight:bold;font-size:13px}
+footer{text-align:center;padding:25px;background:#101b32;color:#aebbd0;font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{padding-top:42px}header{padding:18px 5%}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">HAWASSA TECHSPACE</div>
+  <a href="index.html">← Home</a>
+</header>
+
+<main>
+  <div class="tag">YOUR LEARNING JOURNEY STARTS HERE</div>
+  <h1>What would you like to learn?</h1>
+  <p class="intro">Choose a learning academy. Explore lessons, practise new skills, complete challenges and build real projects at your own pace.</p>
+
+  <div class="grid">
+    <a class="card" href="index.html#coding">
+      <div class="icon">💻</div>
+      <h2>Coding Academy</h2>
+      <p>Learn Python, HTML, CSS and JavaScript. Practise programming and build your own websites and applications.</p>
+      <span class="enter">Enter Coding Academy →</span>
+    </a>
+
+    <a class="card" href="3d-design.html">
+      <div class="icon">🧊</div>
+      <h2>3D Design Studio</h2>
+      <p>Explore 3D shapes, modelling, object design and practical projects. Turn your ideas into digital creations.</p>
+      <span class="enter">Enter 3D Design →</span>
+    </a>
+
+    <a class="card" href="robotics.html">
+      <div class="icon">🤖</div>
+      <h2>Robotics Academy</h2>
+      <p>Discover electronics, Arduino, sensors, circuits and robotics projects. Learn by building and experimenting.</p>
+      <span class="enter">Enter Robotics →</span>
+    </a>
+
+    <a class="card" href="english.html">
+      <div class="icon">📚</div>
+      <h2>English Academy</h2>
+      <p>Improve grammar, vocabulary, reading, writing, listening and speaking through guided lessons and exercises.</p>
+      <span class="enter">Enter English Academy →</span>
+    </a>
+  </div>
+</main>
+
+<footer>© 2026 Hawassa TechSpace · Learn. Create. Innovate.</footer>
+</body>
+</html>
