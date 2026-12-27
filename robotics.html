@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hawassa TechSpace | Robotics Studio</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;color:#17243a;font-family:Arial,sans-serif}
+header{background:white;padding:17px 22px;border-bottom:1px solid #dce3ec;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h2{margin:0;color:#17365d;font-size:20px}
+header span{color:#b68a35;font-size:12px}
+.layout{display:grid;grid-template-columns:235px 1fr;min-height:calc(100vh - 65px)}
+.sidebar{background:white;border-right:1px solid #dce3ec;padding:18px}
+h3{font-size:14px;margin:8px 0 14px}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.part{border:1px solid #dce3ec;border-radius:10px;padding:12px 5px;background:#f9fbfd;text-align:center;cursor:pointer;font-size:12px}
+.part:hover,.part.active{border:1px solid #c49a45;background:#fff8e8}
+.part b{display:block;font-size:24px;margin-bottom:7px}
+main{padding:18px;min-width:0}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button{border:1px solid #d5deea;background:white;color:#203653;padding:10px 13px;border-radius:8px;cursor:pointer}
+button.primary{background:#173d68;color:white;border-color:#173d68}
+.workspace{background:white;border:1px solid #dce3ec;border-radius:13px;overflow:hidden}
+.worktop{padding:13px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e6ebf1;font-size:13px}
+#scene{height:390px;width:100%;display:block;touch-action:none}
+.controls{display:flex;gap:18px;flex-wrap:wrap;padding:14px;border-top:1px solid #e6ebf1;font-size:13px}
+.controls label{display:flex;align-items:center;gap:7px}
+input{max-width:130px}
+.info{background:white;border:1px solid #dce3ec;border-radius:12px;margin-top:14px;padding:15px}
+.status{color:#18794e;font-size:12px}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.bottom .info{margin:0}
+@media(max-width:700px){.layout{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid #ddd}.parts{grid-template-columns:repeat(4,1fr)}.part{font-size:10px}#scene{height:320px}.bottom{grid-template-columns:1fr}main{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+<div><h2>⚙ Hawassa TechSpace</h2><span>ROBOTICS & ELECTRONICS ENGINEERING LAB</span></div>
+<strong>LAB 01</strong>
+</header>
+<div class="layout">
+<aside class="sidebar">
+<h3>COMPONENT LIBRARY</h3>
+<div class="parts">
+<div class="part active" data-type="led"><b>🔴</b>LED</div>
+<div class="part" data-type="resistor"><b>〰️</b>Resistor</div>
+<div class="part" data-type="transistor"><b>◈</b>Transistor</div>
+<div class="part" data-type="capacitor"><b>▥</b>Capacitor</div>
+<div class="part" data-type="battery"><b>🔋</b>Battery</div>
+<div class="part" data-type="motor"><b>⚙️</b>Motor</div>
+<div class="part" data-type="sensor"><b>◉</b>Sensor</div>
+<div class="part" data-type="switch"><b>⏻</b>Switch</div>
+<div class="part" data-type="arduino"><b>▣</b>Arduino</div>
+<div class="part" data-type="wire"><b>〰</b>Wire</div>
+</div>
+<div class="info">
+<strong>How to use</strong>
+<p style="font-size:12px;line-height:1.6">Select a component, then tap the workbench to add it. Drag to rotate the view. Select Wire and tap two components to connect them.</p>
+</div>
+</aside>
+<main>
+<div class="toolbar">
+<button class="primary" id="add">＋ Add component</button>
+<button id="rotate">⟳ Auto rotate</button>
+<button id="reset">Reset view</button>
+<button id="clear">Clear lab</button>
+</div>
+<section class="workspace">
+<div class="worktop"><strong>3D ENGINEERING WORKBENCH</strong><span class="status" id="status">● System ready</span></div>
+<div id="scene"></div>
+<div class="controls">
+<label>Rotation X <input id="rx" type="range" min="-180" max="180" value="0"></label>
+<label>Rotation Y <input id="ry" type="range" min="-180" max="180" value="0"></label>
+<label>Voltage <input id="voltage" type="range" min="0" max="12" value="5"><span id="vvalue">5 V</span></label>
+</div>
+</section>
+<div class="bottom">
+<div class="info"><strong>Selected component</strong><p id="selected">LED — ready to add</p></div>
+<div class="info"><strong>Connection status</strong><p id="connections">No connections yet.</p></div>
+</div>
+<div class="info">
+<strong>Engineering learning</strong>
+<p style="font-size:13px;line-height:1.6">Explore electronic components, understand their functions, and begin building circuits. This first workspace uses 3D component models. Electrical simulation and real Arduino programming will be added in later stages.</p>
+</div>
+</main>
+</div>
+<script>
+const host=document.getElementById('scene');
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0xf4f7fb);
+const camera=new THREE.PerspectiveCamera(45,1,0.1,100);
+camera.position.set(5,5,8);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+host.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8795aa,2));
+const light=new THREE.DirectionalLight(0xffffff,2);
+light.position.set(5,8,5);scene.add(light);
+const grid=new THREE.GridHelper(12,24,0x9eb4cc,0xdce5ee);
+scene.add(grid);
+const table=new THREE.Mesh(new THREE.BoxGeometry(10,.15,7),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.8}));
+table.position.y=-.13;scene.add(table);
+const group=new THREE.Group();scene.add(group);
+let selected='led',objects=[],links=[],wireStart=null,auto=false,drag=false,lastX=0,lastY=0;
+const colors={led:0xe63946,resistor:0xc49a45,transistor:0x28394e,capacitor:0x3478b9,battery:0x25845a,motor:0x778899,sensor:0x6b65bd,switch:0x555555,arduino:0x187c9e};
+function material(c,metal=false){return new THREE.MeshStandardMaterial({color:c,metalness:metal?.65:.15,roughness:.35})}
+function make(type){
+ const g=new THREE.Group(),m=material(colors[type]||0x777777,true);
+ function mesh(geo,mat=m,x=0,y=0,z=0){let o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);g.add(o);return o}
+ if(type==='led'){
+ mesh(new THREE.CylinderGeometry(.16,.18,.28,24),material(0xe5e8ed),0,.15);
+ mesh(new THREE.SphereGeometry(.18,24,16,0,Math.PI*2,0,Math.PI/2),material(0xe63946),0,.3);
+ mesh(new THREE.CylinderGeometry(.018,.018,.65),material(0x888888),-.07,-.3);
+ mesh(new THREE.CylinderGeometry(.018,.018,.65),material(0x888888),.07,-.3);
+ }else if(type==='resistor'){
+ mesh(new THREE.CylinderGeometry(.12,.12,.55,20),material(0xd4a85d));
+ for(let y of [-.15,0,.15])mesh(new THREE.CylinderGeometry(.125,.125,.035,20),material(0x71452a),0,y);
+ }else if(type==='transistor'){
+ mesh(new THREE.CylinderGeometry(.22,.22,.35,24),material(0x222b37),0,.13);
+ for(let x of [-.12,0,.12])mesh(new THREE.CylinderGeometry(.018,.018,.6),material(0x999999),x,-.3);
+ }else if(type==='capacitor'){
+ mesh(new THREE.CylinderGeometry(.18,.18,.5,24),material(0x246aab),0,.1);
+ for(let x of [-.07,.07])mesh(new THREE.CylinderGeometry(.015,.015,.45),material(0x999999),x,-.35);
+ }else if(type==='battery'){
+ mesh(new THREE.BoxGeometry(.42,.7,.28),material(0x25845a),0,.05);
+ mesh(new THREE.BoxGeometry(.12,.1,.12),material(0xaaaaaa),0,.45);
+ }else if(type==='motor'){
+ mesh(new THREE.CylinderGeometry(.28,.28,.55,24),material(0x8997a7),0,.05);
+ mesh(new THREE.CylinderGeometry(.06,.06,.5),material(0xaaaaaa),0,.55);
+ }else if(type==='sensor'){
+ mesh(new THREE.BoxGeometry(.65,.15,.4),material(0x246aab));
+ for(let x of [-.2,.2])mesh(new THREE.CylinderGeometry(.1,.1,.13,24),material(0xcccccc),x,.13);
+ }else if(type==='switch'){
+ mesh(new THREE.BoxGeometry(.55,.16,.4),material(0x333d4b));
+ mesh(new THREE.BoxGeometry(.12,.35,.12),material(0xc49a45),0,.23);
+ }else if(type==='arduino'){
+ mesh(new THREE.BoxGeometry(1.5,.15,.95),material(0x087d9e));
+ for(let x of [-.58,-.35,-.12,.12,.35,.58])for(let z of [-.55,.55])mesh(new THREE.BoxGeometry(.1,.12,.1),material(0xd4a64d),x,.12,z);
+ }
+ return g;
+}
+function addComponent(){
+ if(selected==='wire'){setStatus('Select two components to connect.');return}
+ const obj=make(selected);obj.position.set((Math.random()-.5)*3,.25,(Math.random()-.5)*2);
+ obj.userData.type=selected;group.add(obj);objects.push(obj);choose(obj);
+ setStatus(selected+' added to workbench.');
+}
+function choose(obj){
+ objects.forEach(o=>o.traverse(c=>{if(c.material&&c.material.emissive)c.material.emissive.setHex(0x000000)}));
+ if(obj)obj.traverse(c=>{if(c.material&&c.material.emissive)c.material.emissive.setHex(0x333333)});
+ document.getElementById('selected').textContent=obj?obj.userData.type.toUpperCase():'Nothing selected';
+}
+function setStatus(s){document.getElementById('status').textContent='● '+s}
+function resize(){let w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}
+window.addEventListener('resize',resize);resize();
+let ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+function pick(e){
+ let r=renderer.domElement.getBoundingClientRect();
+ mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ ray.setFromCamera(mouse,camera);
+ let hits=ray.intersectObjects(group.children,true);
+ return hits.length?objects.find(o=>{let p=hits[0].object;while(p&&p.parent!==group)p=p.parent;return p===o}):null;
+}
+renderer.domElement.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;});
+renderer.domElement.addEventListener('pointerup',e=>{
+ if(!drag)return;drag=false;
+ if(Math.abs(e.clientX-lastX)+Math.abs(e.clientY-lastY)>5)return;
+ let obj=pick(e);
+ if(selected==='wire'&&obj){
+ if(!wireStart){wireStart=obj;choose(obj);setStatus('First endpoint selected. Select another component.')}
+ else if(obj!==wireStart){let a=wireStart.position,b=obj.position;let dir=new THREE.Vector3().subVectors(b,a);let line=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,dir.length(),8),material(0x2479d8));line.position.copy(a).add(b).multiplyScalar(.5);line.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize());group.add(line);links.push(line);wireStart=null;document.getElementById('connections').textContent=links.length+' visual connection(s).';setStatus('Wire connection added.');}
+ }else if(obj){choose(obj);setStatus(obj.userData.type+' selected.')}
+ else if(selected!=='wire')addComponent();
+});
+renderer.domElement.addEventListener('pointermove',e=>{if(drag&&e.buttons){group.rotation.y+=(e.clientX-lastX)*.008;group.rotation.x+=(e.clientY-lastY)*.008;lastX=e.clientX;lastY=e.clientY;}});
+document.querySelectorAll('.part').forEach(el=>el.onclick=()=>{document.querySelectorAll('.part').forEach(x=>x.classList.remove('active'));el.classList.add('active');selected=el.dataset.type;wireStart=null;document.getElementById('selected').textContent=selected.toUpperCase()+' — ready';setStatus(selected+' selected.')});
+document.getElementById('add').onclick=addComponent;
+document.getElementById('rotate').onclick=()=>{auto=!auto;setStatus(auto?'Automatic rotation on':'Automatic rotation off')};
+document.getElementById('reset').onclick=()=>{group.rotation.set(0,0,0);camera.position.set(5,5,8);camera.lookAt(0,0,0);setStatus('View reset.')};
+document.getElementById('clear').onclick=()=>{while(group.children.length)group.remove(group.children[0]);objects=[];links=[];wireStart=null;document.getElementById('connections').textContent='No connections yet.';choose(null);setStatus('Workbench cleared.')};
+document.getElementById('rx').oninput=e=>group.rotation.x=Number(e.target.value)*Math.PI/180;
+document.getElementById('ry').oninput=e=>group.rotation.y=Number(e.target.value)*Math.PI/180;
+document.getElementById('voltage').oninput=e=>document.getElementById('vvalue').textContent=e.target.value+' V';
+function animate(){requestAnimationFrame(animate);if(auto)group.rotation.y+=.005;renderer.render(scene,camera)}
+animate();
+</script>
+</body>
+</html>
