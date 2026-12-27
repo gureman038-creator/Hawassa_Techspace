@@ -3,676 +3,307 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071426">
 <title>3D Design Studio | Hawassa TechSpace</title>
-
 <style>
-:root{
-  --bg:#071426;
-  --panel:#101f35;
-  --panel2:#152943;
-  --line:#29415e;
-  --gold:#e9b949;
-  --text:#edf3fb;
-  --muted:#9aabc0;
-  --blue:#3b82f6;
-}
+:root{--bg:#071426;--panel:#102139;--panel2:#172d48;--line:#29435f;--gold:#e9b949;--text:#edf4ff;--muted:#9bacc1}
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Inter,Arial,sans-serif;
-}
-button,a,input,select{font:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input,select{font:inherit}
 button{cursor:pointer}
-a{text-decoration:none;color:inherit}
-.topbar{
-  min-height:68px;
-  padding:12px 20px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-  background:#0b1a2d;
-  border-bottom:1px solid var(--line);
-}
-.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:1px}
-.brand-mark{
-  width:42px;height:42px;border-radius:12px;
-  display:grid;place-items:center;
-  background:var(--gold);color:#102038;font-size:23px;
-}
-.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.top-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.top-actions a,.top-actions button,.btn{
-  padding:10px 14px;border:1px solid var(--line);
-  border-radius:8px;background:var(--panel2);
-  color:var(--text);font-weight:700;
-}
-.top-actions .home{background:var(--gold);color:#102038;border-color:var(--gold)}
-.top-actions button:hover,.btn:hover{border-color:var(--gold)}
-.page{max-width:1500px;margin:auto;padding:22px}
-.intro{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:20px}
-.intro h1{font-size:clamp(25px,4vw,36px);margin:0 0 7px}
-.intro p{margin:0;color:var(--muted);line-height:1.5}
-.status{color:#8ee0ae;font-size:12px;font-weight:700}
-.workspace{
-  display:grid;grid-template-columns:230px minmax(0,1fr) 260px;
-  gap:14px;align-items:stretch;
-}
-.panel{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:13px;padding:15px;min-width:0;
-}
-.panel h3{font-size:14px;margin:0 0 13px}
-.section-label{
-  color:var(--muted);font-size:10px;font-weight:800;
-  letter-spacing:1.3px;margin:18px 0 9px;
-}
-.shape-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.shape-btn{
-  border:1px solid var(--line);border-radius:9px;
-  background:#14263d;color:var(--text);
-  padding:11px 5px;font-size:12px;font-weight:700;
-}
-.shape-btn span{display:block;font-size:22px;margin-bottom:5px}
-.shape-btn:hover{border-color:var(--gold);background:#1c3451}
-.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.action-btn{
-  padding:10px 6px;border:1px solid var(--line);
-  border-radius:8px;background:#172b44;color:var(--text);
-  font-size:12px;font-weight:700;
-}
-.action-btn:hover{border-color:var(--gold)}
-.primary{background:var(--gold);color:#142238;border-color:var(--gold)}
+header{padding:14px 20px;background:#0b1a2d;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a,nav button,.btn{padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);text-decoration:none;font-weight:bold;font-size:12px}
+nav .home,.gold{background:var(--gold);color:#15243a;border-color:var(--gold)}
+main{max-width:1450px;margin:auto;padding:20px}
+h1{font-size:30px;margin:8px 0}
+.sub{color:var(--muted);font-size:13px;line-height:1.5}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 240px;gap:13px;margin-top:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+h3{font-size:14px;margin:0 0 14px}
+.label{font-size:10px;color:var(--muted);font-weight:bold;letter-spacing:1px;margin:17px 0 9px}
+.shapes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{color:var(--text)}
+.shape,.action,.tool{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:10px 5px;font-size:12px;font-weight:bold}
+.shape:hover,.action:hover,.tool:hover{border-color:var(--gold)}
+.shape span{display:block;font-size:23px;margin-bottom:5px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.action{padding:10px 5px}
+.primary{background:var(--gold);color:#16243a;border-color:var(--gold)}
 .danger{color:#ffaaaa}
-.stage-panel{padding:0;overflow:hidden;display:flex;flex-direction:column}
-.stage-toolbar{
-  display:flex;justify-content:space-between;align-items:center;
-  flex-wrap:wrap;gap:8px;padding:11px 13px;
-  border-bottom:1px solid var(--line);background:#0d1c30;
-}
-.tool-group{display:flex;gap:6px;flex-wrap:wrap}
-.tool{
-  padding:8px 11px;border:1px solid var(--line);
-  border-radius:7px;background:#14263d;color:var(--text);
-  font-size:12px;font-weight:700;
-}
-.tool.active{background:var(--gold);color:#142238;border-color:var(--gold)}
-#viewport{width:100%;height:560px;min-height:360px;position:relative;background:#09182a}
-#viewport canvas{display:block;width:100%;height:100%}
-.stage-hint{
-  padding:10px 13px;background:#0d1c30;color:var(--muted);
-  font-size:11px;border-top:1px solid var(--line);line-height:1.5;
-}
-.field{margin-bottom:13px}
-.field label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
-.field input,.field select{
-  width:100%;padding:10px;background:#0a192b;
-  color:var(--text);border:1px solid var(--line);border-radius:7px;
-}
+.stage{padding:0;overflow:hidden}
+.toolbar{background:#0c1b2f;padding:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+.tool{padding:9px 12px}
+.tool.active{background:var(--gold);color:#15243a}
+#scene{height:490px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;background-color:#0a1a2e;background-image:linear-gradient(#20375055 1px,transparent 1px),linear-gradient(90deg,#20375055 1px,transparent 1px);background-size:30px 30px;perspective:900px;touch-action:pan-y}
+#world{position:relative;width:180px;height:180px;transform-style:preserve-3d;transition:transform .15s}
+.cube{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(-25deg) rotateY(-35deg)}
+.face{position:absolute;width:180px;height:180px;border:2px solid #ffffff55;opacity:.9;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:bold;backface-visibility:visible}
+.front{transform:translateZ(90px)}
+.back{transform:rotateY(180deg) translateZ(90px)}
+.right{transform:rotateY(90deg) translateZ(90px)}
+.left{transform:rotateY(-90deg) translateZ(90px)}
+.top{transform:rotateX(90deg) translateZ(90px)}
+.bottom{transform:rotateX(-90deg) translateZ(90px)}
+#objectLabel{position:absolute;bottom:12px;left:12px;color:#c4d2e3;font-size:12px;background:#071426cc;padding:8px 10px;border-radius:7px}
+#selectionLabel{position:absolute;top:12px;left:12px;color:var(--gold);font-size:12px}
+.hint{padding:10px;color:var(--muted);font-size:11px;line-height:1.5}
+.field{margin-bottom:12px}
+.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
+.field input,.field select{width:100%;background:#09192b;color:white;border:1px solid var(--line);border-radius:7px;padding:9px}
 .xyz{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.xyz input{min-width:0;padding:8px 4px;text-align:center}
-.color-row{display:flex;align-items:center;gap:10px}
-.color-row input{height:38px;padding:3px}
-.empty{font-size:12px;color:var(--muted);line-height:1.6}
-.object-list{max-height:180px;overflow:auto;margin-top:10px}
-.object-item{
-  display:flex;justify-content:space-between;gap:6px;
-  padding:9px;border:1px solid var(--line);border-radius:7px;
-  margin-bottom:6px;font-size:12px;cursor:pointer;
-}
-.object-item.selected{border-color:var(--gold);background:#1b3049}
-.object-item small{color:var(--muted)}
-.learn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-.learn-card{
-  padding:16px;background:var(--panel);border:1px solid var(--line);
-  border-radius:11px;
-}
-.learn-card h3{margin:0 0 8px;font-size:14px}
-.learn-card p{font-size:12px;line-height:1.6;color:var(--muted);margin:0 0 12px}
-.learn-card button{width:100%}
-.modal{
-  display:none;position:fixed;inset:0;z-index:10;
-  background:#020812dd;align-items:center;justify-content:center;padding:18px;
-}
-.modal.show{display:flex}
-.modal-box{
-  max-width:560px;width:100%;max-height:85vh;overflow:auto;
-  padding:23px;background:var(--panel);border:1px solid var(--line);
-  border-radius:14px;
-}
-.modal-box h2{margin-top:0}
-.modal-box p{color:var(--muted);line-height:1.7;font-size:14px}
-.modal-box button{margin-top:10px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
-@media(max-width:1000px){
-  .workspace{grid-template-columns:200px minmax(0,1fr)}
-  .inspector{grid-column:1/-1}
-  .inspector .inspector-content{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-}
-@media(max-width:650px){
-  .topbar{align-items:flex-start;flex-direction:column}
-  .top-actions{width:100%}
-  .top-actions a,.top-actions button{flex:1;text-align:center;padding:9px 6px;font-size:12px}
-  .page{padding:13px}
-  .intro{align-items:flex-start;flex-direction:column}
-  .workspace{grid-template-columns:1fr}
-  .stage-panel{grid-row:1}
-  #viewport{height:420px;min-height:340px}
-  .shape-grid{grid-template-columns:repeat(4,1fr)}
-  .shape-btn{font-size:10px;padding:8px 3px}
-  .shape-btn span{font-size:18px}
-  .learn-grid{grid-template-columns:1fr}
-  .inspector{grid-column:auto}
-  .inspector .inspector-content{display:block}
-}
+.xyz input{min-width:0;padding:7px 2px;text-align:center}
+.object-list{max-height:170px;overflow:auto}
+.object-item{padding:9px;margin-bottom:6px;border:1px solid var(--line);border-radius:7px;font-size:12px;cursor:pointer}
+.object-item.selected{border-color:var(--gold);background:#243751}
+.empty{color:var(--muted);font-size:12px;line-height:1.6}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.lesson{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px}
+.lesson h3{margin-bottom:8px}.lesson p{color:var(--muted);font-size:12px;line-height:1.6}
+#message{color:#8de2a7;font-size:12px;margin-top:12px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
+@media(max-width:950px){.layout{grid-template-columns:190px 1fr}.inspector{grid-column:1/-1}}
+@media(max-width:620px){main{padding:12px}.layout{grid-template-columns:1fr}.stage{grid-row:1}#scene{height:390px}.lessons{grid-template-columns:1fr}.inspector{grid-column:auto}header{align-items:flex-start;flex-direction:column}nav{width:100%}nav a,nav button{flex:1;text-align:center;padding:9px 5px;font-size:11px}}
 </style>
 </head>
-
 <body>
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-mark">◆</div>
-    <div>HAWASSA TECHSPACE<small>3D DESIGN STUDIO</small></div>
-  </div>
-  <nav class="top-actions">
-    <a class="home" href="index.html">⌂ Home</a>
-    <a href="learn.html">Learning Dashboard</a>
-    <button onclick="saveProject()">Save Project</button>
-    <button onclick="exportSTL()">Export STL</button>
-  </nav>
+<header>
+ <div class="brand">◆ HAWASSA TECHSPACE<small>3D DESIGN STUDIO</small></div>
+ <nav>
+  <a class="home" href="index.html">⌂ Home</a>
+  <a href="learn.html">Learning Dashboard</a>
+  <button onclick="saveProject()">Save Project</button>
+  <button onclick="exportProject()">Export JSON</button>
+ </nav>
 </header>
 
-<main class="page">
-  <section class="intro">
-    <div>
-      <h1>3D Engineering Workshop</h1>
-      <p>Design objects, explore 3D geometry, and create your own engineering models.</p>
-    </div>
-    <div class="status" id="status">● Studio ready</div>
-  </section>
+<main>
+<h1>3D Engineering Workshop</h1>
+<p class="sub">Build, transform, customize and save your own 3D design projects.</p>
 
-  <section class="workspace">
-    <aside class="panel">
-      <h3>Object Library</h3>
-      <div class="section-label">ADD 3D OBJECTS</div>
-      <div class="shape-grid">
-        <button class="shape-btn" onclick="addObject('Box')"><span>◼</span>Cube</button>
-        <button class="shape-btn" onclick="addObject('Sphere')"><span>●</span>Sphere</button>
-        <button class="shape-btn" onclick="addObject('Cylinder')"><span>▤</span>Cylinder</button>
-        <button class="shape-btn" onclick="addObject('Cone')"><span>▲</span>Cone</button>
-        <button class="shape-btn" onclick="addObject('Torus')"><span>◎</span>Torus</button>
-        <button class="shape-btn" onclick="addObject('Pyramid')"><span>△</span>Pyramid</button>
-        <button class="shape-btn" onclick="addObject('Plane')"><span>▱</span>Plane</button>
-        <button class="shape-btn" onclick="addObject('TorusKnot')"><span>✳</span>Knot</button>
-      </div>
+<div class="layout">
+<aside class="panel">
+<h3>Object Library</h3>
+<div class="label">ADD OBJECTS</div>
+<div class="shapes">
+<button class="shape" onclick="addObject('Cube')"><span>◼</span>Cube</button>
+<button class="shape" onclick="addObject('Sphere')"><span>●</span>Sphere</button>
+<button class="shape" onclick="addObject('Cylinder')"><span>▤</span>Cylinder</button>
+<button class="shape" onclick="addObject('Cone')"><span>▲</span>Cone</button>
+<button class="shape" onclick="addObject('Pyramid')"><span>△</span>Pyramid</button>
+<button class="shape" onclick="addObject('Ring')"><span>◎</span>Ring</button>
+<button class="shape" onclick="addObject('Diamond')"><span>◆</span>Diamond</button>
+<button class="shape" onclick="addObject('Capsule')"><span>⬭</span>Capsule</button>
+</div>
+<div class="label">OBJECT ACTIONS</div>
+<div class="actions">
+<button class="action" onclick="duplicateObject()">Duplicate</button>
+<button class="action danger" onclick="deleteObject()">Delete</button>
+<button class="action" onclick="resetObject()">Reset</button>
+<button class="action" onclick="clearScene()">Clear all</button>
+</div>
+<div class="label">PROJECT TOOLS</div>
+<div class="actions">
+<button class="action primary" onclick="saveProject()">Save</button>
+<button class="action" onclick="loadProject()">Load</button>
+<button class="action" onclick="exportProject()">Download</button>
+<button class="action" onclick="resetView()">Reset view</button>
+</div>
+<div id="message">Studio ready.</div>
+</aside>
 
-      <div class="section-label">OBJECT ACTIONS</div>
-      <div class="action-grid">
-        <button class="action-btn" onclick="duplicateObject()">Duplicate</button>
-        <button class="action-btn danger" onclick="deleteObject()">Delete</button>
-        <button class="action-btn" onclick="resetObject()">Reset</button>
-        <button class="action-btn" onclick="clearScene()">Clear All</button>
-      </div>
-
-      <div class="section-label">PROJECT</div>
-      <div class="action-grid">
-        <button class="action-btn primary" onclick="saveProject()">Save</button>
-        <button class="action-btn" onclick="loadProject()">Load</button>
-        <button class="action-btn" onclick="exportSTL()">Export STL</button>
-        <button class="action-btn" onclick="resetCamera()">Reset View</button>
-      </div>
-      <p class="empty">Your saved project stays in this browser on this device.</p>
-    </aside>
-
-    <section class="panel stage-panel">
-      <div class="stage-toolbar">
-        <div class="tool-group">
-          <button class="tool active" id="moveBtn" onclick="setMode('translate')">Move</button>
-          <button class="tool" id="rotateBtn" onclick="setMode('rotate')">Rotate</button>
-          <button class="tool" id="scaleBtn" onclick="setMode('scale')">Scale</button>
-        </div>
-        <div class="tool-group">
-          <button class="tool" id="gridBtn" onclick="toggleGrid()">Grid: ON</button>
-          <button class="tool" id="wireBtn" onclick="toggleWireframe()">Wireframe</button>
-          <button class="tool" onclick="toggleAutoRotate()">Auto rotate</button>
-        </div>
-      </div>
-      <div id="viewport"></div>
-      <div class="stage-hint">
-        Mouse or touch: rotate camera • Scroll or pinch: zoom • Select an object to edit it • Use Move, Rotate, and Scale to transform your model.
-      </div>
-    </section>
-
-    <aside class="panel inspector">
-      <h3>Object Inspector</h3>
-      <div class="inspector-content">
-        <div>
-          <div id="noSelection" class="empty">Select an object in the 3D workspace or object list to edit its properties.</div>
-          <div id="properties" style="display:none">
-            <div class="field">
-              <label>Object name</label>
-              <input id="objectName" type="text" onchange="updateName()">
-            </div>
-            <div class="field">
-              <label>Object colour</label>
-              <div class="color-row">
-                <input id="objectColor" type="color" value="#e9b949" onchange="updateColor()">
-                <span class="empty">Choose a material colour</span>
-              </div>
-            </div>
-            <div class="field">
-              <label>Position X / Y / Z</label>
-              <div class="xyz">
-                <input id="posX" type="number" step=".1" onchange="updateTransform()">
-                <input id="posY" type="number" step=".1" onchange="updateTransform()">
-                <input id="posZ" type="number" step=".1" onchange="updateTransform()">
-              </div>
-            </div>
-            <div class="field">
-              <label>Scale X / Y / Z</label>
-              <div class="xyz">
-                <input id="scaleX" type="number" step=".1" min=".1" onchange="updateTransform()">
-                <input id="scaleY" type="number" step=".1" min=".1" onchange="updateTransform()">
-                <input id="scaleZ" type="number" step=".1" min=".1" onchange="updateTransform()">
-              </div>
-            </div>
-          </div>
-        </div>
-        <div>
-          <div class="section-label">SCENE OBJECTS</div>
-          <div class="object-list" id="objectList"></div>
-          <div class="section-label">DESIGN INFORMATION</div>
-          <p class="empty" id="objectCount">0 objects in your scene.</p>
-        </div>
-      </div>
-    </aside>
-  </section>
-
-  <section>
-    <div class="section-label">LEARN 3D DESIGN</div>
-    <div class="learn-grid">
-      <article class="learn-card">
-        <h3>01 · Understanding 3D</h3>
-        <p>Learn how 3D objects use width, height, and depth to create physical forms.</p>
-        <button class="action-btn" onclick="openLesson('basics')">Start lesson</button>
-      </article>
-      <article class="learn-card">
-        <h3>02 · Transformations</h3>
-        <p>Explore moving, rotating, and scaling objects to create different designs.</p>
-        <button class="action-btn" onclick="openLesson('transform')">Start lesson</button>
-      </article>
-      <article class="learn-card">
-        <h3>03 · Engineering Challenge</h3>
-        <p>Create a simple tower using a cylinder and a sphere, then save your design.</p>
-        <button class="action-btn" onclick="openLesson('challenge')">Start challenge</button>
-      </article>
-    </div>
-  </section>
-</main>
-
-<div class="modal" id="lessonModal" onclick="if(event.target===this)closeLesson()">
-  <div class="modal-box">
-    <h2 id="lessonTitle">Lesson</h2>
-    <div id="lessonContent"></div>
-    <button class="action-btn primary" onclick="closeLesson()">Close lesson</button>
+<section class="panel stage">
+<div class="toolbar">
+ <div class="tools">
+  <button class="tool active" id="move" onclick="setMode('move')">Move</button>
+  <button class="tool" id="rotate" onclick="setMode('rotate')">Rotate</button>
+  <button class="tool" id="scale" onclick="setMode('scale')">Scale</button>
+ </div>
+ <div class="tools">
+  <button class="tool" onclick="turnLeft()">↶ Turn</button>
+  <button class="tool" onclick="turnRight()">↷ Turn</button>
+  <button class="tool" onclick="toggleSpin()">Auto</button>
+ </div>
+</div>
+<div id="scene">
+ <div id="world">
+  <div class="cube" id="cube">
+   <div class="face front"></div><div class="face back"></div>
+   <div class="face right"></div><div class="face left"></div>
+   <div class="face top"></div><div class="face bottom"></div>
   </div>
+ </div>
+ <div id="selectionLabel">No object selected</div>
+ <div id="objectLabel">3D Preview · Select an object</div>
+</div>
+<div class="hint">Drag inside the workspace to rotate the view. Select an object in the list to edit it. Use the Move, Rotate and Scale tools to change its properties.</div>
+</section>
+
+<aside class="panel inspector">
+<h3>Object Inspector</h3>
+<div id="noObject" class="empty">Add an object and select it to edit its properties.</div>
+<div id="properties" hidden>
+ <div class="field"><label>Object name</label><input id="name" oninput="updateName()"></div>
+ <div class="field"><label>Object colour</label><input type="color" id="color" value="#e9b949" onchange="updateColor()"></div>
+ <div class="field"><label>Position X / Y / Z</label><div class="xyz">
+ <input id="px" type="number" step=".1" onchange="updateTransform()">
+ <input id="py" type="number" step=".1" onchange="updateTransform()">
+ <input id="pz" type="number" step=".1" onchange="updateTransform()">
+ </div></div>
+ <div class="field"><label>Size X / Y / Z</label><div class="xyz">
+ <input id="sx" type="number" min=".1" step=".1" onchange="updateTransform()">
+ <input id="sy" type="number" min=".1" step=".1" onchange="updateTransform()">
+ <input id="sz" type="number" min=".1" step=".1" onchange="updateTransform()">
+ </div></div>
+ <div class="field"><label>Rotation (degrees)</label><input id="angle" type="number" onchange="updateTransform()"></div>
+</div>
+<div class="label">SCENE OBJECTS</div>
+<div class="object-list" id="objectList"></div>
+<p class="empty" id="count">0 objects in scene.</p>
+</aside>
 </div>
 
-<footer>HAWASSA TECHSPACE · Learn Today. Build Tomorrow.</footer>
+<div class="label">LEARN 3D DESIGN</div>
+<div class="lessons">
+<article class="lesson"><h3>01 · 3D Fundamentals</h3><p>Understand width, height, depth, geometry and the three coordinate axes.</p><button class="action" onclick="lesson('fundamentals')">Read lesson</button></article>
+<article class="lesson"><h3>02 · Transformations</h3><p>Learn how to move, rotate and scale objects to create new forms.</p><button class="action" onclick="lesson('transform')">Read lesson</button></article>
+<article class="lesson"><h3>03 · Engineering Challenge</h3><p>Create a tower from a cylinder and a cone. Position the parts and save the result.</p><button class="action" onclick="challenge()">Start challenge</button></article>
+</div>
+</main>
+<footer>HAWASSA TECHSPACE · LEARN TODAY. BUILD TOMORROW.</footer>
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
-import {TransformControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/TransformControls.js';
-import {STLExporter} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/exporters/STLExporter.js';
+<script>
+let objects=[];
+let selected=-1;
+let mode='move';
+let viewX=-25,viewY=-35;
+let spinning=false;
+let drag=false,lastX=0,lastY=0;
 
-const viewport=document.getElementById('viewport');
-const scene=new THREE.Scene();
-scene.background=new THREE.Color('#09182a');
+const world=document.getElementById('world');
+const cube=document.getElementById('cube');
+const scene=document.getElementById('scene');
 
-const camera=new THREE.PerspectiveCamera(45,1,.1,1000);
-camera.position.set(7,6,9);
-
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-viewport.appendChild(renderer.domElement);
-
-const orbit=new OrbitControls(camera,renderer.domElement);
-orbit.enableDamping=true;
-orbit.target.set(0,1,0);
-
-scene.add(new THREE.HemisphereLight(0xc7ddff,0x26364a,2));
-
-const light=new THREE.DirectionalLight(0xffffff,2.5);
-light.position.set(6,10,7);
-light.castShadow=true;
-scene.add(light);
-
-const grid=new THREE.GridHelper(20,20,0x57718e,0x29415e);
-scene.add(grid);
-
-const axes=new THREE.AxesHelper(3);
-scene.add(axes);
-
-const modelGroup=new THREE.Group();
-scene.add(modelGroup);
-
-const transform=new TransformControls(camera,renderer.domElement);
-scene.add(transform.getHelper());
-transform.addEventListener('dragging-changed',e=>orbit.enabled=!e.value);
-transform.addEventListener('objectChange',syncInspector);
-
-let selected=null;
-let counter=0;
-let wireframe=false;
-let autoRotate=false;
-let gridVisible=true;
-
-function geometryFor(type){
-  switch(type){
-    case 'Sphere':return new THREE.SphereGeometry(0.8,32,24);
-    case 'Cylinder':return new THREE.CylinderGeometry(.65,.65,1.5,32);
-    case 'Cone':return new THREE.ConeGeometry(.8,1.6,32);
-    case 'Torus':return new THREE.TorusGeometry(.7,.25,16,80);
-    case 'Pyramid':return new THREE.ConeGeometry(.9,1.5,4);
-    case 'Plane':return new THREE.PlaneGeometry(2,2);
-    case 'TorusKnot':return new THREE.TorusKnotGeometry(.6,.2,100,16);
-    default:return new THREE.BoxGeometry(1.4,1.4,1.4);
-  }
+function message(text){document.getElementById('message').textContent=text}
+function addObject(type){
+ const colors={Cube:'#e9b949',Sphere:'#3b9be9',Cylinder:'#35c9a0',Cone:'#dc78e8',Pyramid:'#f28b55',Ring:'#b7a4ff',Diamond:'#70d5e8',Capsule:'#e6a3a3'};
+ const item={name:type+' '+(objects.length+1),type,color:colors[type]||'#e9b949',x:0,y:0,z:0,sx:1,sy:1,sz:1,angle:0};
+ objects.push(item);select(objects.length-1);message(type+' added to your scene');
 }
-
-function addObject(type='Box'){
-  counter++;
-  const material=new THREE.MeshStandardMaterial({
-    color:new THREE.Color().setHSL(Math.random()*.15+.08,.65,.55),
-    roughness:.55,
-    metalness:.15,
-    wireframe
-  });
-  const mesh=new THREE.Mesh(geometryFor(type),material);
-  mesh.name=type+' '+counter;
-  mesh.position.set((Math.random()-.5)*2,.8,(Math.random()-.5)*2);
-  mesh.castShadow=true;
-  mesh.receiveShadow=true;
-  modelGroup.add(mesh);
-  selectObject(mesh);
-  updateList();
-  setStatus(mesh.name+' added');
+function select(i){
+ selected=i;
+ const o=objects[i];
+ document.getElementById('noObject').hidden=!!o;
+ document.getElementById('properties').hidden=!o;
+ if(o){
+  name.value=o.name;color.value=o.color;
+  px.value=o.x;py.value=o.y;pz.value=o.z;
+  sx.value=o.sx;sy.value=o.sy;sz.value=o.sz;angle.value=o.angle;
+  document.getElementById('selectionLabel').textContent=o.name;
+  document.getElementById('objectLabel').textContent=o.type+' · Selected';
+ }
+ render();
 }
-
-function selectObject(object){
-  selected=object;
-  transform.detach();
-  if(object)transform.attach(object);
-  syncInspector();
-  updateList();
+function render(){
+ const o=objects[selected];
+ document.getElementById('objectList').innerHTML='';
+ objects.forEach((item,i)=>{
+  const el=document.createElement('div');
+  el.className='object-item'+(i===selected?' selected':'');
+  el.textContent=item.name+' · '+item.type;
+  el.onclick=()=>select(i);
+  document.getElementById('objectList').appendChild(el);
+ });
+ document.getElementById('count').textContent=objects.length+' object(s) in scene.';
+ if(!o){cube.style.display='none';document.getElementById('selectionLabel').textContent='No object selected';return}
+ cube.style.display='block';
+ cube.style.transform='rotateX('+(-25+o.angle)+'deg) rotateY('+(-35+o.angle)+'deg) scale3d('+o.sx+','+o.sy+','+o.sz+')';
+ cube.style.width='180px';cube.style.height='180px';
+ const faces=cube.querySelectorAll('.face');
+ faces.forEach((f,i)=>{
+  f.style.background=o.color;
+  f.style.opacity=i===5?'.45':'.82';
+  f.style.filter='brightness('+(1-i*.075)+')';
+  f.textContent=o.type;
+ });
+ world.style.transform='translate('+o.x*15+'px,'+-o.y*15+'px) translateZ('+o.z*5+'px)';
 }
-
-function syncInspector(){
-  const empty=document.getElementById('noSelection');
-  const props=document.getElementById('properties');
-  if(!selected){
-    empty.style.display='block';
-    props.style.display='none';
-    return;
-  }
-  empty.style.display='none';
-  props.style.display='block';
-  document.getElementById('objectName').value=selected.name;
-  document.getElementById('objectColor').value='#'+selected.material.color.getHexString();
-  ['X','Y','Z'].forEach(axis=>{
-    document.getElementById('pos'+axis).value=selected.position[axis.toLowerCase()].toFixed(2);
-    document.getElementById('scale'+axis).value=selected.scale[axis.toLowerCase()].toFixed(2);
-  });
-}
-
-function updateName(){
-  if(!selected)return;
-  selected.name=document.getElementById('objectName').value||'Object';
-  updateList();
-}
-function updateColor(){
-  if(!selected)return;
-  selected.material.color.set(document.getElementById('objectColor').value);
-}
+function updateName(){if(selected<0)return;objects[selected].name=document.getElementById('name').value;render()}
+function updateColor(){if(selected<0)return;objects[selected].color=color.value;render()}
 function updateTransform(){
-  if(!selected)return;
-  ['X','Y','Z'].forEach(axis=>{
-    const key=axis.toLowerCase();
-    selected.position[key]=Number(document.getElementById('pos'+axis).value)||0;
-    selected.scale[key]=Math.max(.1,Number(document.getElementById('scale'+axis).value)||1);
-  });
-  selected.updateMatrixWorld();
+ if(selected<0)return;
+ const o=objects[selected];
+ o.x=Number(px.value)||0;o.y=Number(py.value)||0;o.z=Number(pz.value)||0;
+ o.sx=Math.max(.1,Number(sx.value)||1);o.sy=Math.max(.1,Number(sy.value)||1);o.sz=Math.max(.1,Number(sz.value)||1);
+ o.angle=Number(angle.value)||0;render();
 }
-
-function updateList(){
-  const list=document.getElementById('objectList');
-  list.innerHTML='';
-  modelGroup.children.forEach(obj=>{
-    const item=document.createElement('div');
-    item.className='object-item'+(obj===selected?' selected':'');
-    const name=document.createElement('span');
-    name.textContent=obj.name;
-    const type=document.createElement('small');
-    type.textContent=obj.geometry.type.replace('Geometry','');
-    item.append(name,type);
-    item.onclick=()=>selectObject(obj);
-    list.appendChild(item);
-  });
-  document.getElementById('objectCount').textContent=
-    modelGroup.children.length+' object(s) in your scene.';
+function setMode(m){
+ mode=m;
+ ['move','rotate','scale'].forEach(x=>document.getElementById(x).classList.toggle('active',x===m));
+ message('Transform mode: '+m);
 }
-
-function setMode(mode){
-  transform.setMode(mode);
-  ['move','rotate','scale'].forEach(name=>{
-    document.getElementById(name+'Btn').classList.toggle('active',
-      name===(mode==='translate'?'move':mode));
-  });
-}
+function turnLeft(){viewY-=15;world.style.transform+=' rotateY(-15deg)'}
+function turnRight(){viewY+=15;world.style.transform+=' rotateY(15deg)'}
+function toggleSpin(){spinning=!spinning;message('Auto rotation '+(spinning?'on':'off'))}
 function duplicateObject(){
-  if(!selected)return setStatus('Select an object first');
-  const copy=selected.clone();
-  copy.geometry=selected.geometry.clone();
-  copy.material=selected.material.clone();
-  copy.name=selected.name+' Copy';
-  copy.position.x+=1;
-  modelGroup.add(copy);
-  selectObject(copy);
-  updateList();
+ if(selected<0)return message('Select an object first');
+ const copy={...objects[selected],name:objects[selected].name+' Copy',x:objects[selected].x+1};
+ objects.push(copy);select(objects.length-1);message('Object duplicated');
 }
 function deleteObject(){
-  if(!selected)return;
-  modelGroup.remove(selected);
-  selected.geometry.dispose();
-  selected.material.dispose();
-  selectObject(null);
-  updateList();
-  setStatus('Object deleted');
+ if(selected<0)return message('Select an object first');
+ objects.splice(selected,1);selected=-1;select(-1);message('Object deleted');
 }
 function resetObject(){
-  if(!selected)return;
-  selected.position.set(0,.8,0);
-  selected.rotation.set(0,0,0);
-  selected.scale.set(1,1,1);
-  syncInspector();
+ if(selected<0)return;
+ const o=objects[selected];o.x=0;o.y=0;o.z=0;o.sx=1;o.sy=1;o.sz=1;o.angle=0;
+ select(selected);message('Object reset');
 }
 function clearScene(){
-  if(!confirm('Delete every object in this scene?'))return;
-  modelGroup.children.slice().forEach(obj=>{
-    modelGroup.remove(obj);
-    obj.geometry.dispose();
-    obj.material.dispose();
-  });
-  selectObject(null);
-  updateList();
-  setStatus('Scene cleared');
+ if(!confirm('Delete all objects?'))return;
+ objects=[];selected=-1;select(-1);message('Scene cleared');
 }
-function resetCamera(){
-  camera.position.set(7,6,9);
-  orbit.target.set(0,1,0);
-  orbit.update();
-}
-function toggleGrid(){
-  gridVisible=!gridVisible;
-  grid.visible=gridVisible;
-  axes.visible=gridVisible;
-  document.getElementById('gridBtn').textContent='Grid: '+(gridVisible?'ON':'OFF');
-}
-function toggleWireframe(){
-  wireframe=!wireframe;
-  modelGroup.children.forEach(obj=>obj.material.wireframe=wireframe);
-  document.getElementById('wireBtn').classList.toggle('active',wireframe);
-}
-function toggleAutoRotate(){
-  autoRotate=!autoRotate;
-  setStatus('Auto rotate '+(autoRotate?'enabled':'disabled'));
-}
-function setStatus(message){
-  document.getElementById('status').textContent='● '+message;
-}
-
+function resetView(){viewX=-25;viewY=-35;render();message('View reset')}
 function saveProject(){
-  const data=modelGroup.children.map(obj=>({
-    name:obj.name,
-    geometry:obj.geometry.type,
-    color:'#'+obj.material.color.getHexString(),
-    position:obj.position.toArray(),
-    rotation:obj.rotation.toArray(),
-    scale:obj.scale.toArray()
-  }));
-  localStorage.setItem('hawassa3DProject',JSON.stringify(data));
-  setStatus('Project saved on this device');
+ try{localStorage.setItem('hawassa3DProject',JSON.stringify(objects));message('Project saved on this device')}
+ catch(e){message('Could not save project')}
 }
 function loadProject(){
-  const saved=localStorage.getItem('hawassa3DProject');
-  if(!saved)return setStatus('No saved project found');
-  try{
-    const data=JSON.parse(saved);
-    modelGroup.children.slice().forEach(obj=>{
-      modelGroup.remove(obj);
-      obj.geometry.dispose();
-      obj.material.dispose();
-    });
-    data.forEach(item=>{
-      let type='Box';
-      if(item.geometry.includes('Sphere'))type='Sphere';
-      else if(item.geometry.includes('Cylinder'))type='Cylinder';
-      else if(item.geometry.includes('Cone'))type='Cone';
-      else if(item.geometry.includes('TorusKnot'))type='TorusKnot';
-      else if(item.geometry.includes('Torus'))type='Torus';
-      else if(item.geometry.includes('Plane'))type='Plane';
-      const obj=new THREE.Mesh(geometryFor(type),
-        new THREE.MeshStandardMaterial({color:item.color,roughness:.55,metalness:.15,wireframe}));
-      obj.name=item.name;
-      obj.position.fromArray(item.position);
-      obj.rotation.fromArray(item.rotation);
-      obj.scale.fromArray(item.scale);
-      obj.castShadow=true;
-      obj.receiveShadow=true;
-      modelGroup.add(obj);
-    });
-    selectObject(null);
-    updateList();
-    setStatus('Project loaded');
-  }catch(error){
-    console.error(error);
-    setStatus('Could not load saved project');
-  }
+ try{
+  const data=localStorage.getItem('hawassa3DProject');
+  if(!data)return message('No saved project found');
+  objects=JSON.parse(data);selected=-1;select(-1);message('Project loaded');
+ }catch(e){message('Unable to load saved project')}
 }
-function exportSTL(){
-  if(!modelGroup.children.length)return setStatus('Add an object before exporting');
-  const exporter=new STLExporter();
-  modelGroup.updateMatrixWorld(true);
-  const result=exporter.parse(modelGroup);
-  const blob=new Blob([result],{type:'model/stl'});
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement('a');
-  link.href=url;
-  link.download='hawassa-techspace-design.stl';
-  link.click();
-  URL.revokeObjectURL(url);
-  setStatus('STL file exported');
+function exportProject(){
+ const blob=new Blob([JSON.stringify(objects,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='hawassa-3d-project.json';a.click();
+ URL.revokeObjectURL(url);message('Project file downloaded');
 }
-
-const raycaster=new THREE.Raycaster();
-const pointer=new THREE.Vector2();
-renderer.domElement.addEventListener('pointerdown',event=>{
-  if(transform.dragging)return;
-  const rect=renderer.domElement.getBoundingClientRect();
-  pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
-  pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
-  raycaster.setFromCamera(pointer,camera);
-  const hits=raycaster.intersectObjects(modelGroup.children,false);
-  if(hits.length)selectObject(hits[0].object);
+scene.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;scene.setPointerCapture(e.pointerId)});
+scene.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;
+ viewY+=dx*.6;viewX+=dy*.6;
+ world.style.transform='rotateX('+viewX+'deg) rotateY('+viewY+'deg)';
 });
-
-function resize(){
-  const w=viewport.clientWidth;
-  const h=viewport.clientHeight;
-  camera.aspect=w/h;
-  camera.updateProjectionMatrix();
-  renderer.setSize(w,h);
+scene.addEventListener('pointerup',()=>drag=false);
+scene.addEventListener('pointercancel',()=>drag=false);
+function lesson(type){
+ const content={
+ fundamentals:'3D design uses three dimensions. X represents width, Y represents height, and Z represents depth. Geometry describes the shape of an object. Try creating several shapes and changing their size.',
+ transform:'Move changes an object position. Rotate changes its orientation. Scale changes its dimensions. Select an object and experiment with the inspector controls.',
+ challenge:'Build a tower: add a cylinder, then add a cone. Select the cone and set its Y position to 1.5. Change both colours and save your project.'
+ };
+ alert(content[type]);
 }
-new ResizeObserver(resize).observe(viewport);
-resize();
-
-function animate(){
-  requestAnimationFrame(animate);
-  orbit.update();
-  if(autoRotate&&selected)selected.rotation.y+=.008;
-  renderer.render(scene,camera);
-}
-animate();
-
-window.addObject=addObject;
-window.setMode=setMode;
-window.duplicateObject=duplicateObject;
-window.deleteObject=deleteObject;
-window.resetObject=resetObject;
-window.clearScene=clearScene;
-window.resetCamera=resetCamera;
-window.toggleGrid=toggleGrid;
-window.toggleWireframe=toggleWireframe;
-window.toggleAutoRotate=toggleAutoRotate;
-window.saveProject=saveProject;
-window.loadProject=loadProject;
-window.exportSTL=exportSTL;
-window.updateName=updateName;
-window.updateColor=updateColor;
-window.updateTransform=updateTransform;
-window.openLesson=openLesson;
-window.closeLesson=closeLesson;
-
-function openLesson(topic){
-  const lessons={
-    basics:{
-      title:'Understanding 3D Design',
-      content:'<p>3D design means creating objects in three dimensions: width (X), height (Y), and depth (Z).</p><p><b>X axis:</b> left and right.</p><p><b>Y axis:</b> up and down.</p><p><b>Z axis:</b> forward and backward.</p><p>Try adding a cube and moving it around the workspace.</p>'
-    },
-    transform:{
-      title:'Working with Transformations',
-      content:'<p><b>Move:</b> changes the position of an object.</p><p><b>Rotate:</b> turns an object around an axis.</p><p><b>Scale:</b> changes the size of an object.</p><p>Select an object, choose each tool, and observe how the model changes.</p>'
-    },
-    challenge:{
-      title:'Engineering Challenge',
-      content:'<p>Your task is to create a simple tower.</p><ol><li>Add a cylinder to create the tower body.</li><li>Add a sphere or cone as the top.</li><li>Use Move to position the top above the cylinder.</li><li>Change the colours and save your project.</li></ol><p>Think about balance, proportion, and stability in your design.</p>'
-    }
-  };
-  const lesson=lessons[topic];
-  document.getElementById('lessonTitle').textContent=lesson.title;
-  document.getElementById('lessonContent').innerHTML=lesson.content;
-  document.getElementById('lessonModal').classList.add('show');
-}
-function closeLesson(){
-  document.getElementById('lessonModal').classList.remove('show');
-}
+function challenge(){addObject('Cylinder');addObject('Cone');objects[1].y=1.5;select(1);message('Challenge started: position the cone above the cylinder')}
+setInterval(()=>{if(spinning&&selected>=0){objects[selected].angle+=1;angle.value=objects[selected].angle;render()}},60);
+select(-1);
 </script>
 </body>
 </html>
