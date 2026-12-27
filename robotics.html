@@ -253,6 +253,8 @@ h1, h2, h3, strong {
  <div class="toolbar">
   <button class="primary" id="add">＋ Add component</button>
   <button class="gold" id="wire">↗ Connect wires</button>
+  <button id="move" onclick="enableMove()">✥ Move</button>
+  <button id="rotate" onclick="enableRotate()">⟳ Rotate</button>
   <button id="reset">⟳ Reset camera</button>
   <button id="clear">Clear workbench</button>
  </div>
@@ -487,12 +489,20 @@ function status(s){
 
 function select(obj){
  selectedObject=obj;
- document.getElementById('selected').textContent=obj?obj.userData.type.toUpperCase():'None';
+
+ if(obj){
+   transformControls.attach(obj);
+ } else {
+   transformControls.detach();
+ }
+
+ document.getElementById('selected').textContent=
+ obj ? obj.userData.type.toUpperCase() : 'None';
+
  document.getElementById('detail').textContent=obj?
- '3D model selected. Adjust its size below.':
+ '3D model selected. Move or rotate it using the toolbar.':
  'Choose a component to begin.';
 }
-
 function add(){
  if(wireMode){
   status('Choose two components to connect');
