@@ -53,6 +53,111 @@ input[type=range]{accent-color:var(--blue);width:130px}
 input[type=number]{width:75px;padding:7px;border:1px solid var(--line);border-radius:7px}
 @media(max-width:800px){.layout{grid-template-columns:1fr}aside{border-right:0;border-bottom:1px solid var(--line)}.parts{grid-template-columns:repeat(5,1fr)}.part{padding:9px 2px}.part span:last-child{font-size:9px}main{padding:13px}#scene{height:350px}.panels{grid-template-columns:1fr 1fr}.heading h2{font-size:19px}}
 @media(max-width:430px){.panels{grid-template-columns:1fr 1fr}header{padding:0 13px}.brand h1{font-size:14px}.labtag{font-size:9px}}
+
+/* HAWASSA TECHSPACE — BLUE ENGINEERING THEME */
+:root {
+  --blue: #1769d2;
+  --gold: #d5a84d;
+  --ink: #142b48;
+  --muted: #7186a2;
+  --line: #d4e2f2;
+}
+
+body {
+  background: #eaf1fa;
+  color: #142b48;
+}
+
+header {
+  background: linear-gradient(110deg, #102b4c, #174c80);
+  border-bottom: 3px solid #d5a84d;
+  color: white;
+}
+
+.brand p { color: #b9d0eb; }
+
+.logo {
+  background: linear-gradient(145deg, #287fe0, #123d70);
+  border: 1px solid #83b9f0;
+  box-shadow: 0 4px 15px #061a3560;
+}
+
+.labtag {
+  background: #fff7e7;
+  border-color: #d5a84d;
+  color: #91691f;
+}
+
+aside {
+  background: linear-gradient(180deg, #f7faff, #e8f1fc);
+  border-right: 1px solid #cbdcf0;
+}
+
+.section-title { color: #356b9f; }
+
+.part {
+  background: white;
+  border-color: #d5e2f1;
+  box-shadow: 0 3px 9px #1b4c7a0a;
+}
+
+.part:hover, .part.active {
+  background: #e5f1ff;
+  border: 1px solid #287de0;
+  box-shadow: 0 4px 14px #287de025;
+}
+
+.tip {
+  background: #e3effd;
+  border-color: #c6dbf5;
+  color: #315579;
+}
+
+main {
+  background: linear-gradient(145deg, #edf4fc, #f8faff);
+}
+
+button.primary {
+  background: linear-gradient(120deg, #1769d2, #124b9c);
+  border-color: #1769d2;
+  box-shadow: 0 4px 12px #1769d230;
+}
+
+button.primary:hover {
+  background: #0e4f9e;
+  color: white;
+}
+
+button.gold {
+  background: #fff5df;
+  border-color: #d5a84d;
+  color: #91691f;
+}
+
+.stage, .panel, .properties {
+  border-color: #ccdbed;
+  box-shadow: 0 8px 25px #174a7b12;
+}
+
+.stage-head {
+  background: #f1f7ff;
+  border-bottom-color: #d5e4f5;
+}
+
+.live { color: #16845c; }
+
+.panel {
+  background: linear-gradient(145deg, #ffffff, #f4f8ff);
+}
+
+.panel small { color: #3976b0; }
+
+.properties {
+  background: linear-gradient(145deg, #ffffff, #eff6ff);
+}
+
+input[type=range] { accent-color: #1769d2; }
+
 </style>
 </head>
 <body>
