@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1220">
 <title>Coding Studio | Hawassa TechSpace</title>
-
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/material-darker.min.css">
 
@@ -14,24 +13,24 @@
 :root{
 --bg:#0b1220;--panel:#111c2e;--panel2:#17243a;
 --border:#26364e;--text:#e8effb;--muted:#91a3bc;
---blue:#398bff;--gold:#e9bd65;--green:#48d6a0;--red:#ff7272;
+--blue:#398bff;--gold:#e9bd65;--green:#48d6a0;--red:#ff7272
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
-.topbar{min-height:65px;background:#101b2d;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:9px 17px;gap:12px}
+.topbar{min-height:65px;background:#101b2d;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:9px 16px;gap:12px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800}
-.logo{background:linear-gradient(135deg,var(--blue),var(--gold));color:#071323;border-radius:10px;padding:9px 12px;font-weight:900}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+.logo{background:linear-gradient(135deg,var(--blue),var(--gold));color:#071323;border-radius:10px;padding:10px 12px;font-weight:900}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px;margin-top:3px}
 .top-actions{display:flex;gap:7px;flex-wrap:wrap}
-.btn{background:#233650;color:var(--text);border:1px solid var(--border);border-radius:7px;padding:8px 12px;font-size:12px;font-weight:700}
+.btn{background:#233650;color:var(--text);border:1px solid var(--border);border-radius:7px;padding:9px 12px;font-size:12px;font-weight:700}
 .btn:hover{border-color:var(--blue)}
 .btn.primary{background:var(--blue);border-color:var(--blue);color:white}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#172235}
 .btn.danger{color:#ffaaaa}
 .layout{height:calc(100vh - 65px);min-height:500px;display:grid;grid-template-columns:225px minmax(0,1fr)}
-.sidebar{background:#0e1929;border-right:1px solid var(--border);padding:16px;overflow:auto}
+.sidebar{background:#0e1929;border-right:1px solid var(--border);padding:15px;overflow:auto}
 .side-label{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:800;margin:8px 0 12px}
 .project-name{font-size:14px;font-weight:800;margin-bottom:5px}
 .project-sub{font-size:11px;color:var(--muted);margin-bottom:18px}
@@ -45,13 +44,13 @@ button{cursor:pointer}
 .main{min-width:0;display:flex;flex-direction:column;overflow:hidden}
 .toolbar{background:var(--panel);border-bottom:1px solid var(--border);padding:9px 13px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .spacer{flex:1}
-.status{font-size:11px;color:var(--green);margin-left:5px}
-.tabs{display:flex;align-items:center;gap:3px;background:#0d1726;border-bottom:1px solid var(--border);overflow-x:auto}
+.status{font-size:11px;color:var(--green)}
+.tabs{display:flex;gap:3px;background:#0d1726;border-bottom:1px solid var(--border);overflow-x:auto}
 .tab{padding:12px 17px;font-size:12px;color:var(--muted);cursor:pointer;border-right:1px solid var(--border);white-space:nowrap}
 .tab.active{background:#18273d;color:white;border-bottom:2px solid var(--blue)}
 .editor-area{flex:1;min-height:150px;position:relative}
 .CodeMirror{height:100%;font-size:14px;line-height:1.65;font-family:Consolas,Monaco,monospace}
-#codeEditor{width:100%;height:100%;resize:none;background:#111c2e;color:#e8effb;border:0;outline:0;padding:15px;font:14px/1.6 monospace}
+#codeEditor{width:100%;height:100%;resize:none;background:#111c2e;color:white;border:0;outline:0;padding:15px;font:14px/1.6 monospace}
 .work-bottom{height:42%;min-height:180px;border-top:1px solid var(--border);display:flex;flex-direction:column;background:#0c1523}
 .bottom-tabs{display:flex;align-items:center;gap:20px;padding:10px 14px;border-bottom:1px solid var(--border);font-size:11px;font-weight:800}
 .bottom-tabs span{cursor:pointer;color:var(--muted)}
@@ -69,7 +68,6 @@ iframe{width:100%;height:100%;border:0;background:white}
 .modal-back{display:none;position:fixed;inset:0;background:#000b;align-items:center;justify-content:center;padding:20px;z-index:10}
 .modal-back.open{display:flex}
 .modal{width:min(420px,100%);background:var(--panel2);border:1px solid var(--border);border-radius:14px;padding:20px}
-.modal h3{margin-top:0}
 .modal input{width:100%;padding:11px;background:#0b1728;border:1px solid var(--border);border-radius:7px;color:white;margin:10px 0}
 .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
 .mobile-menu{display:none}
@@ -94,7 +92,6 @@ iframe{width:100%;height:100%;border:0;background:white}
 </head>
 
 <body>
-
 <header class="topbar">
 <div class="brand">
 <button class="btn mobile-menu" onclick="toggleSidebar()">☰</button>
@@ -124,7 +121,7 @@ iframe{width:100%;height:100%;border:0;background:white}
 <b>Keyboard shortcuts</b><br>
 Ctrl + S : Save project<br>
 Ctrl + Enter : Run project<br><br>
-Your projects are stored in this browser. Download backups to keep them safe.
+Projects are stored in this browser. Download backups to keep them safe.
 </div>
 </aside>
 
@@ -137,12 +134,10 @@ Your projects are stored in this browser. Download backups to keep them safe.
 <span class="spacer"></span>
 <span class="status" id="saveStatus">Ready</span>
 </div>
-
 <div class="tabs" id="tabs"></div>
 <div class="editor-area">
 <textarea id="codeEditor" spellcheck="false"></textarea>
 </div>
-
 <section class="work-bottom">
 <div class="bottom-tabs">
 <span class="active" data-pane="preview" onclick="showPane('preview',this)">PREVIEW</span>
@@ -161,12 +156,12 @@ Your projects are stored in this browser. Download backups to keep them safe.
 <div class="bottom-pane" id="pane-help">
 <div class="empty">
 <h3>Welcome to Coding Studio</h3>
-<p><b>HTML</b> creates the structure of a webpage.</p>
-<p><b>CSS</b> controls its appearance and layout.</p>
-<p><b>JavaScript</b> adds interactions and functionality.</p>
-<p><b>Python</b> is used for automation, data, AI and more.</p>
+<p><b>HTML</b> creates webpage structure.</p>
+<p><b>CSS</b> controls appearance and layout.</p>
+<p><b>JavaScript</b> adds interaction and functionality.</p>
+<p><b>Python</b> is used for automation, data science and AI.</p>
 <p>Edit your HTML, CSS and JavaScript files, then press Run.</p>
-<p>Python execution requires a separate Python runtime.</p>
+<p>Python execution requires a separate runtime.</p>
 </div>
 </div>
 </div>
@@ -197,7 +192,7 @@ Your projects are stored in this browser. Download backups to keep them safe.
 <script>
 "use strict";
 
-const STORAGE="hts_coding_studio_v2";
+const STORAGE="hts_coding_studio_v3";
 
 const starter={
 "index.html":`<!DOCTYPE html>
@@ -247,7 +242,7 @@ const button=document.getElementById("helloButton");
 const message=document.getElementById("message");
 
 if(!button){
-console.error("Button #helloButton was not found.");
+console.error("Button was not found.");
 return;
 }
 
@@ -255,7 +250,7 @@ button.addEventListener("click",function(){
 message.textContent="Excellent! JavaScript is working in Hawassa TechSpace!";
 button.textContent="It works!";
 button.style.background="#18a879";
-console.log("Button clicked — JavaScript is working!");
+console.log("JavaScript button successfully clicked!");
 });
 });`,
 
@@ -267,13 +262,13 @@ print("Welcome to Python learning.")`
 let project={name:"My First Project",files:{...starter}};
 let activeFile="index.html";
 let editor=null;
-let autoSaveTimer=null;
+let saveTimer=null;
 
 function loadProject(){
 try{
 const saved=JSON.parse(localStorage.getItem(STORAGE));
 if(saved&&saved.files&&Object.keys(saved.files).length)project=saved;
-}catch(e){console.warn("Could not load saved project",e);}
+}catch(e){console.warn(e);}
 }
 
 function persist(){
@@ -281,7 +276,7 @@ try{
 localStorage.setItem(STORAGE,JSON.stringify(project));
 document.getElementById("saveStatus").textContent="Saved on this device";
 }catch(e){
-document.getElementById("saveStatus").textContent="Storage full — download a backup";
+document.getElementById("saveStatus").textContent="Storage error — download backup";
 }
 }
 
@@ -293,51 +288,36 @@ function saveProject(){captureEditor();persist();}
 
 function scheduleSave(){
 document.getElementById("saveStatus").textContent="Unsaved changes";
-clearTimeout(autoSaveTimer);
-autoSaveTimer=setTimeout(persist,700);
+clearTimeout(saveTimer);
+saveTimer=setTimeout(()=>{captureEditor();persist();},700);
 }
 
 function languageFor(file){
 const ext=file.split(".").pop().toLowerCase();
-return({html:"htmlmixed",htm:"htmlmixed",css:"css",js:"javascript",py:"python",json:"javascript",txt:"text"})[ext]||"text";
+return({html:"htmlmixed",htm:"htmlmixed",css:"css",js:"javascript",py:"python",json:"javascript"})[ext]||"text";
 }
 
 function initEditor(){
 const textarea=document.getElementById("codeEditor");
-
 if(typeof CodeMirror!=="undefined"){
 editor=CodeMirror.fromTextArea(textarea,{
-theme:"material-darker",
-lineNumbers:true,
-indentUnit:2,
-tabSize:2,
-lineWrapping:true,
-mode:"htmlmixed",
+theme:"material-darker",lineNumbers:true,indentUnit:2,
+tabSize:2,lineWrapping:true,mode:"htmlmixed",
 matchBrackets:true,
 extraKeys:{
-"Ctrl-S":saveProject,
-"Cmd-S":saveProject,
-"Ctrl-Enter":runProject,
-"Cmd-Enter":runProject
+"Ctrl-S":saveProject,"Cmd-S":saveProject,
+"Ctrl-Enter":runProject,"Cmd-Enter":runProject
 }
 });
-
-editor.on("change",()=>{
-captureEditor();
-scheduleSave();
-});
-
+editor.on("change",()=>{captureEditor();scheduleSave();});
 }else{
-textarea.addEventListener("input",()=>{
-captureEditor();
-scheduleSave();
-});
 editor={
 getValue:()=>textarea.value,
 setValue:v=>{textarea.value=v;},
 setOption:()=>{},
 refresh:()=>{}
 };
+textarea.addEventListener("input",()=>{captureEditor();scheduleSave();});
 }
 }
 
@@ -345,18 +325,14 @@ function renderFiles(){
 document.getElementById("projectName").textContent=project.name;
 const list=document.getElementById("fileList");
 list.innerHTML="";
-
 Object.keys(project.files).forEach(file=>{
 const row=document.createElement("div");
 row.className="file-row"+(file===activeFile?" active":"");
-
 const icon=document.createElement("span");
 icon.className="file-icon";
 icon.textContent=file.endsWith(".html")?"🌐":file.endsWith(".css")?"🎨":file.endsWith(".js")?"JS":file.endsWith(".py")?"🐍":"📄";
-
 const name=document.createElement("span");
 name.textContent=file;
-
 row.append(icon,name);
 row.onclick=()=>openFile(file);
 list.appendChild(row);
@@ -367,7 +343,6 @@ renderTabs();
 function renderTabs(){
 const tabs=document.getElementById("tabs");
 tabs.innerHTML="";
-
 Object.keys(project.files).forEach(file=>{
 const tab=document.createElement("div");
 tab.className="tab"+(file===activeFile?" active":"");
@@ -384,10 +359,7 @@ activeFile=file;
 editor.setValue(project.files[file]);
 editor.setOption("mode",languageFor(file));
 renderFiles();
-
-if(innerWidth<=760){
-document.getElementById("sidebar").classList.remove("open");
-}
+if(innerWidth<=760)document.getElementById("sidebar").classList.remove("open");
 }
 
 function toggleSidebar(){
@@ -397,23 +369,16 @@ document.getElementById("sidebar").classList.toggle("open");
 function showPane(name,tab){
 document.querySelectorAll(".bottom-pane").forEach(p=>p.classList.remove("active"));
 document.querySelectorAll(".bottom-tabs span[data-pane]").forEach(t=>t.classList.remove("active"));
-
 const pane=document.getElementById("pane-"+name);
 if(pane)pane.classList.add("active");
-
 const selected=tab||document.querySelector('[data-pane="'+name+'"]');
 if(selected)selected.classList.add("active");
-
 if(name==="preview"&&editor)setTimeout(()=>editor.refresh(),50);
 }
 
 function consoleMessage(message,type="normal"){
 const output=document.getElementById("consoleOutput");
-
-if(output.textContent.startsWith("Console is ready")||output.textContent==="Console cleared."){
-output.innerHTML="";
-}
-
+if(output.textContent.startsWith("Console is ready")||output.textContent==="Console cleared.")output.innerHTML="";
 const line=document.createElement("div");
 line.className="console-line "+(type==="error"?"console-error":type==="success"?"console-success":"");
 line.textContent=message;
@@ -425,49 +390,43 @@ function clearConsole(){
 document.getElementById("consoleOutput").textContent="Console cleared.";
 }
 
-/* RUN HTML, CSS AND JAVASCRIPT */
+/* Build the preview using the latest HTML, CSS and JS files. */
 function runProject(){
 captureEditor();
 
-const files=project.files;
-const frame=document.getElementById("preview");
-
 if(/\.py$/i.test(activeFile)){
-consoleMessage("Python execution needs a separate Python runtime. It is not enabled in this browser editor yet.","error");
+consoleMessage("Python is editable here, but execution requires a Python runtime. It is not currently enabled in this browser editor.","error");
 showPane("console");
 return;
 }
 
-let htmlFile=/\.html?$/i.test(activeFile)?activeFile:"index.html";
+const files=project.files;
+const htmlFile=/\.html?$/i.test(activeFile)?activeFile:"index.html";
 let html=files[htmlFile];
 
 if(html===undefined){
-html="<!DOCTYPE html><html><body><h2>No HTML file found. Create an HTML file first.</h2></body></html>";
+consoleMessage("No HTML file found. Create an HTML file first.","error");
+showPane("console");
+return;
 }
 
-const css=Object.keys(files)
-.filter(n=>/\.css$/i.test(n))
-.map(n=>files[n])
-.join("\n");
+/* Gather CSS and JavaScript files. */
+const css=Object.keys(files).filter(n=>/\.css$/i.test(n)).map(n=>files[n]).join("\n");
+const js=Object.keys(files).filter(n=>/\.js$/i.test(n)).map(n=>files[n]).join("\n");
 
-const js=Object.keys(files)
-.filter(n=>/\.js$/i.test(n))
-.map(n=>files[n])
-.join("\n");
-
-/* Remove linked local files; they are injected below */
+/* Remove local stylesheet and script links before injecting current files. */
 html=html.replace(/<link\b(?=[^>]*\bhref\s*=\s*["'][^"']+\.css(?:\?[^"']*)?["'])[^>]*>/gi,"");
-
 html=html.replace(/<script\b(?=[^>]*\bsrc\s*=\s*["'][^"']+\.js(?:\?[^"']*)?["'])[^>]*>\s*<\/script>/gi,"");
 
 const safeCss=css.replace(/<\/style/gi,"<\\/style");
 const safeJs=js.replace(/<\/script/gi,"<\\/script");
 
+/* Forward preview console messages to the Coding Studio console. */
 const monitor=`<script>
 (function(){
 function send(type,args){
 parent.postMessage({
-htsConsole:true,
+htsCodingStudio:true,
 type:type,
 args:Array.from(args).map(function(x){
 try{return typeof x==="object"?JSON.stringify(x):String(x);}
@@ -475,7 +434,6 @@ catch(e){return String(x);}
 })
 },"*");
 }
-
 ["log","info","warn","error"].forEach(function(type){
 const original=console[type];
 console[type]=function(){
@@ -483,7 +441,6 @@ send(type,arguments);
 original.apply(console,arguments);
 };
 });
-
 window.addEventListener("error",function(e){
 send("error",[e.message+" (line "+e.lineno+")"]);
 });
@@ -493,49 +450,51 @@ send("error",[e.message+" (line "+e.lineno+")"]);
 const styles="<style>"+safeCss+"</style>";
 const scripts="<script>"+safeJs+"<\/script>";
 
-if(/<\/head>/i.test(html)){
-html=html.replace(/<\/head>/i,styles+"</head>");
-}else{
-html=styles+html;
-}
+if(/<\/head>/i.test(html))html=html.replace(/<\/head>/i,styles+"</head>");
+else html=styles+html;
 
+/* Place the monitor and project JavaScript after the page content. */
 const injection=monitor+scripts;
+if(/<\/body>/i.test(html))html=html.replace(/<\/body>/i,injection+"</body>");
+else html+=injection;
 
-if(/<\/body>/i.test(html)){
-html=html.replace(/<\/body>/i,injection+"</body>");
-}else{
-html+=injection;
-}
-
+const frame=document.getElementById("preview");
 frame.srcdoc=html;
+
 persist();
 showPane("preview");
-consoleMessage("Executed latest code from "+htmlFile,"success");
+consoleMessage("Successfully built preview from "+htmlFile,"success");
 }
 
 window.addEventListener("message",event=>{
-if(event.data&&event.data.htsConsole){
-consoleMessage(
-event.data.type+": "+event.data.args.join(" "),
-event.data.type==="error"?"error":"normal"
-);
+if(event.source!==document.getElementById("preview").contentWindow)return;
+if(event.data&&event.data.htsCodingStudio){
+consoleMessage(event.data.type+": "+event.data.args.join(" "),event.data.type==="error"?"error":"normal");
 }
 });
 
+function modalPrompt(title,description,callback){
+const modal=document.getElementById("modal");
+const input=document.getElementById("modalInput");
+document.getElementById("modalTitle").textContent=title;
+document.getElementById("modalDescription").textContent=description;
+input.value="";
+modal.classList.add("open");
+input.focus();
+document.getElementById("modalConfirm").onclick=()=>{
+const value=input.value.trim();
+modal.classList.remove("open");
+callback(value);
+};
+}
+
+function closeModal(){document.getElementById("modal").classList.remove("open");}
+
 function createFile(){
-modalPrompt("Create new file","Enter a filename such as notes.html",name=>{
+modalPrompt("Create new file","Enter a filename, such as notes.html or app.js",name=>{
 if(!name)return;
-
-if(!/^[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(name)){
-alert("Use a filename such as index.html, style.css or app.js.");
-return;
-}
-
-if(project.files[name]!==undefined){
-alert("That file already exists.");
-return;
-}
-
+if(!/^[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(name)){alert("Enter a valid filename.");return;}
+if(project.files[name]!==undefined){alert("That file already exists.");return;}
 captureEditor();
 project.files[name]="";
 persist();
@@ -546,17 +505,8 @@ openFile(name);
 function renameFile(){
 modalPrompt("Rename file","Enter the new filename",name=>{
 if(!name||name===activeFile)return;
-
-if(!/^[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(name)){
-alert("Please enter a valid filename.");
-return;
-}
-
-if(project.files[name]!==undefined){
-alert("A file with that name already exists.");
-return;
-}
-
+if(!/^[a-zA-Z0-9_-]+\.[a-zA-Z0-9]+$/.test(name)){alert("Enter a valid filename.");return;}
+if(project.files[name]!==undefined){alert("That file already exists.");return;}
 captureEditor();
 project.files[name]=project.files[activeFile];
 delete project.files[activeFile];
@@ -568,13 +518,8 @@ openFile(name);
 }
 
 function deleteFile(){
-if(Object.keys(project.files).length<=1){
-alert("A project must contain at least one file.");
-return;
-}
-
-if(!confirm("Delete "+activeFile+"? This cannot be undone."))return;
-
+if(Object.keys(project.files).length<=1){alert("A project must contain at least one file.");return;}
+if(!confirm("Delete "+activeFile+"?"))return;
 captureEditor();
 delete project.files[activeFile];
 activeFile=Object.keys(project.files)[0];
@@ -582,47 +527,24 @@ persist();
 openFile(activeFile);
 }
 
-function modalPrompt(title,description,callback){
-const modal=document.getElementById("modal");
-const input=document.getElementById("modalInput");
-
-document.getElementById("modalTitle").textContent=title;
-document.getElementById("modalDescription").textContent=description;
-
-input.value="";
-modal.classList.add("open");
-input.focus();
-
-document.getElementById("modalConfirm").onclick=()=>{
-const value=input.value.trim();
-modal.classList.remove("open");
-callback(value);
-};
-}
-
-function closeModal(){
-document.getElementById("modal").classList.remove("open");
-}
-
 function newProject(){
-if(!confirm("Create a new project? Download your current work first if you need a backup."))return;
-
+if(!confirm("Start a new project? Download your current work first if needed."))return;
 project={name:"New Project",files:{...starter}};
 activeFile="index.html";
 persist();
+editor.setValue(project.files[activeFile]);
 renderFiles();
-openFile(activeFile);
 runProject();
 }
 
 function downloadBlob(name,content,type){
-const blob=new Blob([content],{type:type});
+const blob=new Blob([content],{type});
 const url=URL.createObjectURL(blob);
 const a=document.createElement("a");
 a.href=url;
 a.download=name;
 a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
+setTimeout(()=>URL.revokeObjectURL(url),1200);
 }
 
 function downloadCurrent(){
@@ -632,25 +554,12 @@ downloadBlob(activeFile,project.files[activeFile],"text/plain;charset=utf-8");
 
 async function exportProject(){
 captureEditor();
-
-if(typeof JSZip==="undefined"){
-alert("Project export library did not load. Check your internet connection.");
-return;
-}
-
+if(typeof JSZip==="undefined"){alert("ZIP library unavailable. Check your internet connection.");return;}
 const zip=new JSZip();
 Object.entries(project.files).forEach(([name,content])=>zip.file(name,content));
-
-zip.file("README.txt","Hawassa TechSpace project: "+project.name+"\nOpen index.html in a browser to preview your website.");
-
+zip.file("README.txt","Hawassa TechSpace project: "+project.name+"\nOpen index.html in a browser.");
 const blob=await zip.generateAsync({type:"blob"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;
-a.download=project.name.replace(/[^a-z0-9_-]/gi,"_")+".zip";
-a.click();
-
-setTimeout(()=>URL.revokeObjectURL(url),1500);
+downloadBlob(project.name.replace(/[^a-z0-9_-]/gi,"_")+".zip",blob,"application/zip");
 }
 
 function formatCode(){
@@ -663,31 +572,25 @@ scheduleSave();
 
 document.addEventListener("keydown",event=>{
 if((event.ctrlKey||event.metaKey)&&event.key.toLowerCase()==="s"){
-event.preventDefault();
-saveProject();
+event.preventDefault();saveProject();
 }
-
 if((event.ctrlKey||event.metaKey)&&event.key==="Enter"){
-event.preventDefault();
-runProject();
+event.preventDefault();runProject();
 }
 });
 
 function start(){
 loadProject();
 
-/* Restore blank starter files */
-["index.html","style.css","script.js","main.py"].forEach(file=>{
-if(!project.files[file]||!project.files[file].trim()){
-project.files[file]=starter[file];
-}
+/* Ensure starter files exist, without overwriting existing user code. */
+Object.keys(starter).forEach(file=>{
+if(typeof project.files[file]!=="string"||!project.files[file].trim())project.files[file]=starter[file];
 });
-
-initEditor();
 
 if(!project.files[activeFile])activeFile="index.html";
 
-editor.setValue(project.files[activeFile]||"");
+initEditor();
+editor.setValue(project.files[activeFile]);
 renderFiles();
 runProject();
 }
