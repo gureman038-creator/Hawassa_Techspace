@@ -20,7 +20,16 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+body {
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 15%, rgba(38,132,255,.20), transparent 38%),
+    radial-gradient(ellipse at 85% 45%, rgba(233,189,98,.10), transparent 35%),
+    linear-gradient(135deg, #030916 0%, #081426 48%, #101d35 100%);
+  background-attachment: fixed;
+  color: var(--text);
+  line-height: 1.6;
+  }
 a{text-decoration:none;color:inherit}
 button,input{font:inherit}
 button{cursor:pointer}
