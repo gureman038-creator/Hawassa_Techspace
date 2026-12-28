@@ -4,1129 +4,496 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071426">
-<title>Hawassa TechSpace | Learn. Build. Innovate.</title>
+<meta name="theme-color" content="#081426">
+<title>Hawassa TechSpace | Learn. Create. Innovate.</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
-  --bg:#071426;
-  --panel:#10233c;
-  --panel2:#132b48;
-  --gold:#e9b95e;
-  --blue:#3989ed;
+  --bg:#081426;
+  --panel:#10213a;
+  --blue:#2684ff;
+  --gold:#e9bd62;
   --text:#f4f7fc;
-  --muted:#a9b8ca;
+  --muted:#a9b8cc;
+  --line:#263d5b;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font-family:Inter,Arial,sans-serif;
-  background:var(--bg);
-  color:var(--text);
-}
+body{font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
 a{text-decoration:none;color:inherit}
 button,input{font:inherit}
-
-header{
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:16px 7%;
-  border-bottom:1px solid #ffffff14;
-  background:#071426f5;
-  position:sticky;
-  top:0;
-  z-index:10;
-  backdrop-filter:blur(12px);
-}
-.logo{
-  display:flex;
-  align-items:center;
-  gap:12px;
-  font-weight:800;
-  font-size:19px;
-}
-.logo-mark{
-  width:42px;height:42px;border-radius:13px;
-  background:linear-gradient(135deg,#3989ed,#e9b95e);
-  display:grid;place-items:center;
-  color:#071426;font-size:21px;
-}
-nav{
-  display:flex;gap:22px;
-  align-items:center;color:var(--muted);
-  font-size:14px;
-}
+button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:#081426f5;border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800}
+.logo-mark{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;color:#081426;background:linear-gradient(135deg,var(--gold),#fff0b9);font-size:22px}
+.logo small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}
+nav{display:flex;gap:20px;align-items:center}
+nav a{font-size:13px;color:var(--muted)}
 nav a:hover{color:var(--gold)}
-
-.auth-actions{
-  display:flex;
-  align-items:center;
-  gap:9px;
+.nav-actions{display:flex;gap:9px;align-items:center}
+.btn{border:0;border-radius:9px;padding:11px 17px;font-weight:700;display:inline-flex;justify-content:center;align-items:center}
+.btn-primary{background:var(--blue);color:white}
+.btn-gold{background:var(--gold);color:#101827}
+.btn-outline{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn:hover{filter:brightness(1.12)}
+.menu-btn{display:none}
+.hero{max-width:1200px;margin:auto;padding:85px 22px;display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;font-weight:800;margin-bottom:17px}
+.hero h1{font-size:clamp(38px,6vw,67px);line-height:1.08;margin-bottom:22px}
+.hero h1 span{color:var(--gold)}
+.hero p{max-width:620px;color:var(--muted);font-size:17px;margin-bottom:28px}
+.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual{min-height:340px;border:1px solid var(--line);border-radius:25px;background:radial-gradient(circle at 50% 40%,#244c7b,#142d4d 45%,#10213a 80%);display:grid;place-items:center;position:relative}
+.hero-symbol{width:190px;height:190px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-size:76px;color:var(--gold);box-shadow:0 0 60px #e9bd6230}
+.hero-tag{position:absolute;background:#0b1b31;border:1px solid var(--line);padding:10px 15px;border-radius:10px;font-size:12px;color:var(--muted)}
+.tag-one{top:25px;left:20px}
+.tag-two{right:20px;bottom:28px}
+section{padding:65px 22px}
+.section-inner{max-width:1200px;margin:auto}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading h2{font-size:32px;margin-bottom:8px}
+.section-heading p{color:var(--muted)}
+.stats{max-width:1100px;margin:auto;padding:0 22px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stat{background:var(--panel);border:1px solid var(--line);padding:22px;border-radius:13px;text-align:center}
+.stat strong{display:block;font-size:27px;color:var(--gold)}
+.stat span{font-size:12px;color:var(--muted)}
+.studios{background:#0b192d}
+.studio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.studio{padding:27px;background:var(--panel);border:1px solid var(--line);border-radius:16px;transition:.2s}
+.studio:hover{transform:translateY(-4px);border-color:var(--gold)}
+.studio-icon{font-size:35px;margin-bottom:13px}
+.studio h3{font-size:21px;margin-bottom:8px}
+.studio p{color:var(--muted);font-size:14px;margin-bottom:18px}
+.studio a{color:var(--gold);font-weight:700;font-size:13px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.about-panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:28px}
+.about-panel h3{color:var(--gold);margin-bottom:12px}
+.about-panel p{color:var(--muted);font-size:14px}
+.feature-list{display:grid;gap:13px;margin-top:20px}
+.feature-list div{color:var(--muted);font-size:14px}
+.feature-list span{color:var(--gold);margin-right:9px}
+.cta{max-width:1100px;margin:auto;border:1px solid var(--line);border-radius:20px;padding:40px;text-align:center;background:linear-gradient(135deg,#142c4b,#10213a)}
+.cta h2{font-size:29px;margin-bottom:10px}
+.cta p{color:var(--muted);margin-bottom:20px}
+footer{border-top:1px solid var(--line);padding:30px 22px;color:var(--muted)}
+.footer-inner{max-width:1200px;margin:auto;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px}
+.footer-links{display:flex;gap:16px}
+.footer-links a:hover{color:var(--gold)}
+#accountStatus{font-size:12px;color:var(--gold);max-width:140px;overflow-wrap:anywhere}
+.modal{position:fixed;inset:0;z-index:50;background:#000b;display:none;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.auth-card{width:100%;max-width:440px;background:white;color:#172338;border-radius:22px;padding:30px;position:relative;max-height:92vh;overflow:auto}
+.auth-card h2{font-size:25px;margin-bottom:5px}
+.auth-card .sub{color:#69778a;font-size:13px;margin-bottom:20px}
+.close{position:absolute;right:17px;top:13px;border:0;background:#edf1f6;border-radius:50%;width:33px;height:33px}
+.auth-tabs{display:flex;gap:8px;margin-bottom:18px}
+.auth-tabs button{flex:1;padding:10px;border:1px solid #dbe2eb;background:#f5f7fa;border-radius:8px;color:#27364b;font-weight:700}
+.auth-tabs button.active{background:#e7f0ff;border-color:#2684ff;color:#1264cb}
+.field{margin-bottom:13px}
+.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}
+.field input{width:100%;padding:12px;border:1px solid #d5deea;border-radius:8px;color:#172338;background:white;outline:none}
+.field input:focus{border-color:#2684ff}
+.auth-submit{width:100%;margin-top:4px}
+.social{width:100%;padding:11px;border:1px solid #d5deea;background:white;border-radius:8px;margin-top:9px;color:#172338;font-weight:700}
+.social:hover{background:#f2f6fb}
+.auth-divider{text-align:center;color:#8a96a6;font-size:12px;margin:14px 0}
+.auth-message{font-size:12px;margin-top:13px;min-height:18px;color:#1264cb}
+.auth-foot{font-size:12px;color:#69778a;margin-top:15px;text-align:center}
+@media(max-width:800px){
+nav{display:none;position:absolute;top:70px;left:0;right:0;background:#0b192d;padding:20px;flex-direction:column}
+nav.open{display:flex}
+.menu-btn{display:inline-flex}
+.hero{grid-template-columns:1fr;padding-top:55px}
+.hero-visual{min-height:260px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.about-grid{grid-template-columns:1fr}
 }
-.auth-btn{
-  border:1px solid #ffffff35;
-  padding:10px 15px;
-  border-radius:9px;
-  font-weight:800;
-  color:white;
-  cursor:pointer;
-  background:transparent;
-}
-.auth-btn.register{
-  background:var(--gold);
-  color:#102039;
-  border-color:var(--gold);
-}
-.auth-btn:hover{opacity:.85}
-.user-email{
-  color:var(--gold);
-  font-size:12px;
-  max-width:115px;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-.nav-button{
-  background:var(--gold);
-  color:#102039;
-  padding:11px 17px;
-  border-radius:9px;
-  font-weight:800;
-}
-
-.hero{
-  padding:95px 7% 85px;
-  background:
-  radial-gradient(ellipse at 80% 20%,#174a8066,transparent 45%),
-  radial-gradient(ellipse at 10% 90%,#b47a2b20,transparent 40%);
-  display:grid;
-  grid-template-columns:1.2fr .8fr;
-  gap:50px;
-  align-items:center;
-}
-.eyebrow{
-  color:var(--gold);
-  font-weight:800;
-  letter-spacing:2px;
-  font-size:12px;
-  text-transform:uppercase;
-}
-h1{
-  font-size:clamp(40px,6vw,68px);
-  line-height:1.08;
-  margin:18px 0;
-}
-h1 span{color:var(--gold)}
-.hero p{
-  color:var(--muted);
-  font-size:17px;
-  line-height:1.8;
-  max-width:620px;
-}
-.actions{
-  display:flex;gap:13px;
-  flex-wrap:wrap;margin-top:30px;
-}
-.btn{
-  display:inline-block;
-  padding:14px 22px;
-  border-radius:10px;
-  font-weight:800;
-  font-size:14px;
-}
-.primary{background:var(--gold);color:#102039}
-.secondary{border:1px solid #ffffff38;color:white}
-.hero-visual{
-  min-height:330px;
-  border:1px solid #ffffff20;
-  border-radius:25px;
-  background:linear-gradient(145deg,#153b60,#0d1c31);
-  padding:28px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  box-shadow:0 25px 70px #0005;
-}
-.visual-top{
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font-size:12px;
-}
-.visual-symbol{
-  font-size:90px;
-  text-align:center;
-  color:var(--gold);
-}
-.visual-bottom{text-align:center}
-.visual-bottom strong{font-size:22px}
-.visual-bottom p{font-size:13px;margin:8px auto}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-  padding:0 7% 55px;
-}
-.stat{
-  background:var(--panel);
-  padding:20px;
-  border-radius:13px;
-  text-align:center;
-}
-.stat strong{
-  display:block;
-  color:var(--gold);
-  font-size:24px;
-}
-.stat span{color:var(--muted);font-size:12px}
-
-section{padding:65px 7%}
-.section-heading{
-  text-align:center;
-  max-width:700px;
-  margin:0 auto 38px;
-}
-.section-heading h2{font-size:34px;margin:12px 0}
-.section-heading p{color:var(--muted);line-height:1.7}
-
-.studios{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:20px;
-}
-.card{
-  background:linear-gradient(145deg,var(--panel2),var(--panel));
-  border:1px solid #ffffff16;
-  border-radius:18px;
-  padding:27px;
-  transition:.25s;
-  position:relative;
-  overflow:hidden;
-}
-.card:hover{
-  transform:translateY(-5px);
-  border-color:#e9b95e88;
-}
-.card-icon{
-  width:57px;height:57px;
-  border-radius:15px;
-  background:#ffffff12;
-  display:grid;place-items:center;
-  font-size:29px;margin-bottom:20px;
-}
-.card h3{font-size:22px;margin:0 0 10px}
-.card p{
-  color:var(--muted);
-  line-height:1.7;
-  min-height:54px;
-}
-.card-link{
-  display:inline-block;
-  color:var(--gold);
-  font-weight:800;
-  margin-top:15px;
-}
-.about{background:#0c1d32;text-align:center}
-.about-inner{max-width:800px;margin:auto}
-.about h2{font-size:32px}
-.about p{color:var(--muted);line-height:1.9}
-
-footer{
-  padding:28px 7%;
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:15px;
-  color:var(--muted);
-  font-size:13px;
-  border-top:1px solid #ffffff16;
-}
-
-/* AUTHENTICATION MODAL */
-
-.auth-overlay{
-  position:fixed;
-  inset:0;
-  background:#000b;
-  backdrop-filter:blur(9px);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:1000;
-  padding:16px;
-}
-.auth-overlay.show{display:flex}
-
-.auth-modal{
-  width:100%;
-  max-width:440px;
-  background:#fff;
-  color:#17263a;
-  border-radius:23px;
-  padding:30px;
-  position:relative;
-  box-shadow:0 25px 90px #0008;
-  max-height:94vh;
-  overflow-y:auto;
-  animation:appear .25s ease;
-}
-@keyframes appear{
-  from{opacity:0;transform:translateY(15px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.close-auth{
-  position:absolute;
-  top:15px;right:17px;
-  border:none;
-  background:#edf1f6;
-  width:34px;height:34px;
-  border-radius:50%;
-  font-size:21px;
-  cursor:pointer;
-  color:#25364b;
-}
-.auth-logo{
-  width:54px;height:54px;
-  border-radius:17px;
-  background:linear-gradient(135deg,#3989ed,#e9b95e);
-  display:grid;place-items:center;
-  font-size:27px;
-  font-weight:900;
-  color:#071426;
-  margin-bottom:15px;
-}
-.auth-modal h2{
-  font-size:26px;
-  margin:0 0 8px;
-}
-.auth-description{
-  font-size:13px;
-  color:#64748b;
-  line-height:1.6;
-  margin-bottom:22px;
-}
-.auth-tabs{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  background:#eef2f7;
-  border-radius:10px;
-  padding:4px;
-  margin-bottom:22px;
-}
-.auth-tab{
-  border:none;
-  background:transparent;
-  padding:11px;
-  border-radius:8px;
-  font-weight:800;
-  color:#607086;
-  cursor:pointer;
-}
-.auth-tab.active{
-  background:white;
-  color:#163d69;
-  box-shadow:0 2px 8px #0001;
-}
-.auth-field{margin-bottom:15px}
-.auth-field label{
-  display:block;
-  font-size:12px;
-  font-weight:800;
-  margin-bottom:7px;
-  color:#34445a;
-}
-.auth-field input{
-  width:100%;
-  padding:13px;
-  border:1px solid #d8e0eb;
-  border-radius:9px;
-  background:#f9fbfe;
-  color:#17263a;
-  outline:none;
-}
-.auth-field input:focus{
-  border-color:#3989ed;
-  box-shadow:0 0 0 3px #3989ed20;
-}
-.password-note{
-  font-size:11px;
-  color:#7a8798;
-  margin-top:6px;
-}
-.forgot{
-  display:block;
-  text-align:right;
-  font-size:12px;
-  font-weight:700;
-  color:#2873c6;
-  cursor:pointer;
-  margin:5px 0 17px;
-}
-.submit-auth{
-  width:100%;
-  border:none;
-  padding:14px;
-  border-radius:10px;
-  background:linear-gradient(110deg,#e9b95e,#f4d18c);
-  color:#102039;
-  font-weight:900;
-  cursor:pointer;
-  font-size:14px;
-}
-.submit-auth:disabled{
-  opacity:.6;
-  cursor:wait;
-}
-.auth-message{
-  display:none;
-  padding:12px;
-  border-radius:9px;
-  font-size:12px;
-  line-height:1.6;
-  margin-bottom:15px;
-}
-.auth-message.show{display:block}
-.auth-message.error{
-  background:#feecec;
-  color:#b42318;
-}
-.auth-message.success{
-  background:#e8f8ee;
-  color:#16713b;
-}
-.auth-terms{
-  font-size:11px;
-  text-align:center;
-  color:#8390a0;
-  margin-top:17px;
-  line-height:1.6;
-}
-.auth-footer{
-  border-top:1px solid #e9edf3;
-  margin-top:20px;
-  padding-top:15px;
-  text-align:center;
-  color:#718096;
-  font-size:12px;
-}
-.auth-footer strong{color:#173c65}
-
-.toast{
-  position:fixed;
-  bottom:22px;
-  left:50%;
-  transform:translateX(-50%) translateY(100px);
-  background:#153b60;
-  color:white;
-  padding:13px 20px;
-  border-radius:10px;
-  z-index:2000;
-  font-size:13px;
-  box-shadow:0 8px 25px #0005;
-  transition:.3s;
-  max-width:90%;
-  text-align:center;
-}
-.toast.show{transform:translateX(-50%) translateY(0)}
-
-@media(max-width:850px){
-  header{padding:13px 5%}
-  nav{gap:12px;font-size:12px}
-  .optional{display:none}
-  .user-email{max-width:80px}
-}
-@media(max-width:750px){
-  header{flex-wrap:wrap;gap:12px}
-  nav{width:100%;justify-content:space-between}
-  .auth-actions{gap:6px}
-  .auth-btn{padding:9px 10px;font-size:12px}
-  .hero{
-    grid-template-columns:1fr;
-    padding:65px 6%;
-  }
-  .hero-visual{min-height:250px}
-  .stats{padding:0 6% 35px}
-  section{padding:50px 6%}
-  .studios{grid-template-columns:1fr}
-  .card p{min-height:0}
-}
-@media(max-width:390px){
-  .logo{font-size:14px}
-  .logo-mark{width:35px;height:35px}
-  nav{gap:8px}
-  .nav-button{padding:9px}
-  .stats{gap:7px}
-  .stat{padding:13px 5px}
-  .auth-modal{padding:23px}
+@media(max-width:560px){
+.studio-grid{grid-template-columns:1fr}
+.nav{padding:12px}
+.logo{font-size:13px}
+.nav-actions .btn{padding:9px 11px;font-size:12px}
+.hero{padding-left:17px;padding-right:17px}
+.hero p{font-size:15px}
+.section-heading h2{font-size:26px}
+.cta{padding:27px 18px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <a class="logo" href="index.html">
-    <span class="logo-mark">H</span>
-    <span>HAWASSA TECHSPACE</span>
-  </a>
-
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#studios">Studios</a>
-    <a class="optional" href="#about">About</a>
-    <a class="nav-button" href="#studios">Start Learning</a>
-  </nav>
-
-  <div class="auth-actions" id="authActions">
-    <button class="auth-btn" onclick="openAuth('login')">Login</button>
-    <button class="auth-btn register" onclick="openAuth('register')">Register</button>
-  </div>
+<div class="nav">
+<a href="index.html" class="logo">
+<div class="logo-mark">H</div>
+<div>HAWASSA TECHSPACE<small>LEARN • CREATE • INNOVATE</small></div>
+</a>
+<nav id="mainNav">
+<a href="#home">Home</a>
+<a href="#studios">Learning Studios</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+</nav>
+<div class="nav-actions">
+<span id="accountStatus"></span>
+<button class="btn btn-outline" id="accountButton" onclick="openAuth()">Sign in</button>
+<button class="btn btn-gold" id="logoutButton" onclick="logout()" hidden>Log out</button>
+<button class="btn btn-outline menu-btn" onclick="toggleMenu()">☰</button>
+</div>
+</div>
 </header>
 
 <main>
-
 <section class="hero" id="home">
-  <div>
-    <div class="eyebrow">Technology • Creativity • Innovation</div>
-    <h1>Learn Today.<br><span>Build Tomorrow.</span></h1>
-    <p>
-      Welcome to Hawassa TechSpace — a digital learning environment
-      where students explore technology, develop practical skills,
-      experiment with ideas, and turn imagination into creation.
-    </p>
-    <div class="actions">
-      <a class="btn primary" href="#studios">Explore Learning Studios →</a>
-      <a class="btn secondary" href="#about">Discover Our Mission</a>
-    </div>
-  </div>
-
-  <div class="hero-visual">
-    <div class="visual-top">
-      <span>YOUR DIGITAL LEARNING SPACE</span>
-      <span>01 / 04</span>
-    </div>
-    <div class="visual-symbol">✦</div>
-    <div class="visual-bottom">
-      <strong>Imagine. Experiment. Create.</strong>
-      <p>Knowledge becomes powerful when you put it into practice.</p>
-    </div>
-  </div>
+<div>
+<div class="eyebrow">A DIGITAL LEARNING ENVIRONMENT</div>
+<h1>Explore Technology.<br><span>Build the Future.</span></h1>
+<p>Welcome to Hawassa TechSpace — a learning platform where students explore coding, robotics, 3D design and English through practical digital experiences.</p>
+<div class="hero-buttons">
+<a class="btn btn-gold" href="#studios">Explore Learning Studios</a>
+<button class="btn btn-outline" onclick="openAuth('signup')">Create an Account</button>
+</div>
+</div>
+<div class="hero-visual">
+<div class="hero-tag tag-one">💻 Learn by doing</div>
+<div class="hero-symbol">⌘</div>
+<div class="hero-tag tag-two">🚀 Your future starts here</div>
+</div>
 </section>
 
 <div class="stats">
-  <div class="stat"><strong>04</strong><span>Learning Studios</span></div>
-  <div class="stat"><strong>100%</strong><span>Learning Focused</span></div>
-  <div class="stat"><strong>∞</strong><span>Ideas to Explore</span></div>
+<div class="stat"><strong>04</strong><span>Learning Studios</span></div>
+<div class="stat"><strong>100%</strong><span>Learning focused</span></div>
+<div class="stat"><strong>∞</strong><span>Ideas to explore</span></div>
+<div class="stat"><strong>Free</strong><span>Learning access</span></div>
 </div>
 
-<section id="studios">
-  <div class="section-heading">
-    <div class="eyebrow">Explore Your Potential</div>
-    <h2>Choose Your Learning Studio</h2>
-    <p>Each studio offers a dedicated environment to explore, practise, and develop a different skill.</p>
-  </div>
-
-  <div class="studios">
-
-    <a class="card" href="coding-lab.html">
-      <div class="card-icon">💻</div>
-      <h3>Coding Studio</h3>
-      <p>Learn programming, write code, build websites, and experiment with software development.</p>
-      <span class="card-link">Enter Coding Studio →</span>
-    </a>
-
-    <a class="card" href="3d-design.html">
-      <div class="card-icon">🧊</div>
-      <h3>3D Design Studio</h3>
-      <p>Explore three-dimensional modelling, create objects, and develop your engineering imagination.</p>
-      <span class="card-link">Enter 3D Studio →</span>
-    </a>
-
-    <a class="card" href="robotics.html">
-      <div class="card-icon">🤖</div>
-      <h3>Robotics Studio</h3>
-      <p>Discover electronic components, robotics concepts, and interactive circuit-building ideas.</p>
-      <span class="card-link">Enter Robotics Studio →</span>
-    </a>
-
-    <a class="card" href="english.html">
-      <div class="card-icon">🌍</div>
-      <h3>English Academy</h3>
-      <p>Strengthen grammar, vocabulary, reading, writing, listening, and speaking skills.</p>
-      <span class="card-link">Enter English Academy →</span>
-    </a>
-
-  </div>
+<section class="studios" id="studios">
+<div class="section-inner">
+<div class="section-heading">
+<div class="eyebrow">DISCOVER • PRACTICE • GROW</div>
+<h2>Explore Our Learning Studios</h2>
+<p>Choose a studio and start developing practical skills.</p>
+</div>
+<div class="studio-grid">
+<article class="studio">
+<div class="studio-icon">💻</div>
+<h3>Coding Studio</h3>
+<p>Learn HTML, CSS, JavaScript and Python. Write code, experiment and bring ideas to life.</p>
+<a href="coding-lab.html">Enter Coding Studio →</a>
+</article>
+<article class="studio">
+<div class="studio-icon">🧊</div>
+<h3>3D Design Studio</h3>
+<p>Explore three-dimensional design, digital objects and engineering creativity.</p>
+<a href="3d-design.html">Enter 3D Design Studio →</a>
+</article>
+<article class="studio">
+<div class="studio-icon">🤖</div>
+<h3>Robotics Studio</h3>
+<p>Discover robotics concepts, electronic components, sensors and engineering simulations.</p>
+<a href="robotics.html">Enter Robotics Studio →</a>
+</article>
+<article class="studio">
+<div class="studio-icon">🌍</div>
+<h3>English Academy</h3>
+<p>Improve vocabulary, grammar, reading and communication through interactive activities.</p>
+<a href="english.html">Enter English Academy →</a>
+</article>
+</div>
+</div>
 </section>
 
-<section class="about" id="about">
-  <div class="about-inner">
-    <div class="eyebrow">Our Purpose</div>
-    <h2>Technology Education Without Limits</h2>
-    <p>
-      Hawassa TechSpace is designed to make practical technology
-      learning more accessible to students. We believe every learner
-      deserves opportunities to discover, practise, collaborate,
-      and develop skills for the future.
-    </p>
-    <p><strong>Learn. Build. Innovate.</strong></p>
-  </div>
+<section id="about">
+<div class="section-inner">
+<div class="section-heading">
+<div class="eyebrow">OUR PURPOSE</div>
+<h2>Learning Beyond the Classroom</h2>
+<p>Technology becomes powerful when everyone can learn to use it.</p>
+</div>
+<div class="about-grid">
+<div>
+<h2>Building skills for tomorrow, starting today.</h2>
+<p style="color:var(--muted);margin-top:13px">Hawassa TechSpace aims to make technology education more accessible and practical. It encourages students to explore new ideas, solve problems, collaborate and create.</p>
+<div class="feature-list">
+<div><span>✓</span> Practical, interactive learning</div>
+<div><span>✓</span> Technology and digital creativity</div>
+<div><span>✓</span> Skills for future opportunities</div>
+<div><span>✓</span> A welcoming learning environment</div>
+</div>
+</div>
+<div class="about-panel">
+<h3>Our Vision</h3>
+<p>To support a generation of curious, creative and responsible learners who can use technology to solve real-world problems and contribute positively to their communities.</p>
+<br>
+<h3>Our Mission</h3>
+<p>To provide accessible digital learning experiences that encourage exploration, practical skills, innovation and lifelong learning.</p>
+</div>
+</div>
+</div>
 </section>
 
+<section id="contact">
+<div class="cta">
+<div class="eyebrow">YOUR LEARNING JOURNEY STARTS HERE</div>
+<h2>Ready to explore something new?</h2>
+<p>Create an account and become part of the Hawassa TechSpace learning community.</p>
+<button class="btn btn-gold" onclick="openAuth('signup')">Join Hawassa TechSpace</button>
+</div>
+</section>
 </main>
 
 <footer>
-  <span>© <span id="year"></span> Hawassa TechSpace</span>
-  <span>Created for learning, creativity, and innovation.</span>
+<div class="footer-inner">
+<div>© <span id="year"></span> Hawassa TechSpace. Learn. Create. Innovate.</div>
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#studios">Studios</a>
+<a href="#about">About</a>
+</div>
+</div>
 </footer>
 
-<!-- AUTHENTICATION WINDOW -->
+<div class="modal" id="authModal" onclick="modalBackgroundClick(event)">
+<div class="auth-card">
+<button class="close" onclick="closeAuth()">✕</button>
+<h2 id="authTitle">Welcome back</h2>
+<p class="sub" id="authSubtitle">Sign in to your learning account.</p>
 
-<div class="auth-overlay" id="authOverlay" onclick="overlayClick(event)">
-  <div class="auth-modal">
-
-    <button class="close-auth" onclick="closeAuth()" aria-label="Close">×</button>
-
-    <div class="auth-logo">H</div>
-
-    <h2 id="authTitle">Welcome Back</h2>
-    <p class="auth-description" id="authDescription">
-      Sign in to your Hawassa TechSpace learning account.
-    </p>
-
-    <div class="auth-tabs">
-      <button class="auth-tab active" id="loginTab" onclick="switchAuth('login')">
-        Login
-      </button>
-      <button class="auth-tab" id="registerTab" onclick="switchAuth('register')">
-        Create Account
-      </button>
-    </div>
-
-    <div class="auth-message" id="authMessage"></div>
-
-    <form id="authForm">
-
-      <div class="auth-field" id="nameField" style="display:none">
-        <label for="fullName">Full Name</label>
-        <input
-          type="text"
-          id="fullName"
-          placeholder="Enter your full name"
-          autocomplete="name"
-        >
-      </div>
-
-      <div class="auth-field">
-        <label for="email">Email Address</label>
-        <input
-          type="email"
-          id="email"
-          placeholder="student@example.com"
-          autocomplete="email"
-          required
-        >
-      </div>
-
-      <div class="auth-field">
-        <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          placeholder="Enter your password"
-          minlength="6"
-          autocomplete="current-password"
-          required
-        >
-        <div class="password-note" id="passwordNote">
-          Enter your account password.
-        </div>
-      </div>
-
-      <div class="auth-field" id="confirmField" style="display:none">
-        <label for="confirmPassword">Confirm Password</label>
-        <input
-          type="password"
-          id="confirmPassword"
-          placeholder="Enter your password again"
-          minlength="6"
-          autocomplete="new-password"
-        >
-      </div>
-
-      <span class="forgot" id="forgotLink" onclick="forgotPassword()">
-        Forgot password?
-      </span>
-
-      <button class="submit-auth" id="submitButton" type="submit">
-        Login to Your Account →
-      </button>
-
-    </form>
-
-    <div class="auth-terms" id="authTerms">
-      By signing in, you agree to use Hawassa TechSpace responsibly
-      for educational purposes.
-    </div>
-
-    <div class="auth-footer">
-      <strong>HAWASSA TECHSPACE</strong><br>
-      Learn. Build. Innovate.
-    </div>
-
-  </div>
+<div class="auth-tabs">
+<button id="loginTab" class="active" onclick="showMode('login')">Sign in</button>
+<button id="signupTab" onclick="showMode('signup')">Create account</button>
 </div>
 
-<div class="toast" id="toast"></div>
+<form id="authForm" onsubmit="submitAuth(event)">
+<div class="field" id="nameField" hidden>
+<label for="fullName">Full name</label>
+<input id="fullName" type="text" placeholder="Enter your full name">
+</div>
+<div class="field">
+<label for="email">Email address</label>
+<input id="email" type="email" required placeholder="you@example.com" autocomplete="email">
+</div>
+<div class="field">
+<label for="password">Password</label>
+<input id="password" type="password" required minlength="6" placeholder="At least 6 characters" autocomplete="current-password">
+</div>
+<button class="btn btn-primary auth-submit" id="submitButton" type="submit">Sign in</button>
+</form>
 
-<!-- SUPABASE LIBRARY -->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<div style="text-align:right;margin-top:10px">
+<button onclick="resetPassword()" style="border:0;background:none;color:#1264cb;font-size:12px">Forgot password?</button>
+</div>
+<div class="auth-divider">OR CONTINUE WITH</div>
+<button class="social" onclick="socialLogin('google')">🌐 Continue with Google</button>
+<button class="social" onclick="socialLogin('github')">🐙 Continue with GitHub</button>
+<p class="auth-message" id="authMessage" role="status"></p>
+<p class="auth-foot">By continuing, you agree to use this learning platform responsibly.</p>
+</div>
+</div>
 
 <script>
-
-/* =====================================
-   1. SUPABASE CONFIGURATION
-===================================== */
-
+/* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://xgpqbxgpitlzyudmvoqx.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable_2mfKYXmjpEZMzuvQa0SSyg_3OaeRdCZ";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2mfKYXmjpEZMzuvQa0SSyg_3OaeRdCZ";
 
-let supabaseClient = null;
-let currentMode = "login";
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
-try {
-  if (!window.supabase) {
-    throw new Error("Supabase library did not load.");
-  }
+/* WEBSITE FUNCTIONS */
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY,
-    {
-      auth: {
-        persistSession: true,
-        autoRefreshToken: true,
-        detectSessionInUrl: true
-      }
-    }
-  );
-
-} catch (error) {
-  console.error("Supabase initialization:", error);
+function toggleMenu(){
+  document.getElementById("mainNav").classList.toggle("open");
 }
 
-/* =====================================
-   2. GENERAL HELPERS
-===================================== */
-
-const $ = id => document.getElementById(id);
-
-function showMessage(message,type="success") {
-  const box = $("authMessage");
-  box.textContent = message;
-  box.className = "auth-message show " + type;
-}
-
-function clearMessage() {
-  const box = $("authMessage");
-  box.textContent = "";
-  box.className = "auth-message";
-}
-
-function showToast(message) {
-  const toast = $("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  setTimeout(() => {
-    toast.classList.remove("show");
-  },3500);
-}
-
-function setLoading(loading) {
-  const button = $("submitButton");
-  button.disabled = loading;
-
-  if (loading) {
-    button.textContent = "Please wait...";
-  } else {
-    button.textContent =
-      currentMode === "login"
-      ? "Login to Your Account →"
-      : "Create My Account →";
-  }
-}
-
-/* =====================================
-   3. OPEN AND CLOSE AUTHENTICATION
-===================================== */
-
-function openAuth(mode="login") {
-  $("authOverlay").classList.add("show");
-  document.body.style.overflow = "hidden";
-  switchAuth(mode);
-}
-
-function closeAuth() {
-  $("authOverlay").classList.remove("show");
-  document.body.style.overflow = "";
-  clearMessage();
-}
-
-function overlayClick(event) {
-  if (event.target === $("authOverlay")) {
-    closeAuth();
-  }
-}
-
-document.addEventListener("keydown",event => {
-  if (event.key === "Escape") {
-    closeAuth();
-  }
+document.querySelectorAll("#mainNav a").forEach(link=>{
+  link.addEventListener("click",()=>{
+    document.getElementById("mainNav").classList.remove("open");
+  });
 });
 
-/* =====================================
-   4. LOGIN / REGISTER INTERFACE
-===================================== */
+/* AUTHENTICATION INTERFACE */
+let authMode = "login";
 
-function switchAuth(mode) {
-
-  currentMode = mode;
-  clearMessage();
-
-  const isRegister = mode === "register";
-
-  $("loginTab").classList.toggle("active",!isRegister);
-  $("registerTab").classList.toggle("active",isRegister);
-
-  $("authTitle").textContent =
-    isRegister ? "Create Your Account" : "Welcome Back";
-
-  $("authDescription").textContent =
-    isRegister
-    ? "Join Hawassa TechSpace and begin your learning journey."
-    : "Sign in to your Hawassa TechSpace learning account.";
-
-  $("nameField").style.display = isRegister ? "block" : "none";
-  $("confirmField").style.display = isRegister ? "block" : "none";
-  $("forgotLink").style.display = isRegister ? "none" : "block";
-
-  $("fullName").required = isRegister;
-  $("confirmPassword").required = isRegister;
-
-  $("password").autocomplete =
-    isRegister ? "new-password" : "current-password";
-
-  $("passwordNote").textContent =
-    isRegister
-    ? "Use at least 6 characters."
-    : "Enter your account password.";
-
-  $("submitButton").textContent =
-    isRegister
-    ? "Create My Account →"
-    : "Login to Your Account →";
+function openAuth(mode="login"){
+  document.getElementById("authModal").classList.add("show");
+  showMode(mode);
 }
 
-/* =====================================
-   5. REGISTRATION AND LOGIN
-===================================== */
+function closeAuth(){
+  document.getElementById("authModal").classList.remove("show");
+  showMessage("");
+}
 
-$("authForm").addEventListener("submit",async event => {
+function modalBackgroundClick(event){
+  if(event.target.id==="authModal") closeAuth();
+}
 
+function showMessage(message,isError=false){
+  const box=document.getElementById("authMessage");
+  box.textContent=message;
+  box.style.color=isError?"#c62828":"#1264cb";
+}
+
+function showMode(mode){
+  authMode=mode;
+  const signup=mode==="signup";
+
+  document.getElementById("authTitle").textContent=signup?"Create your account":"Welcome back";
+  document.getElementById("authSubtitle").textContent=signup?"Join the Hawassa TechSpace learning community.":"Sign in to your learning account.";
+  document.getElementById("submitButton").textContent=signup?"Create account":"Sign in";
+  document.getElementById("nameField").hidden=!signup;
+  document.getElementById("fullName").required=signup;
+  document.getElementById("loginTab").classList.toggle("active",!signup);
+  document.getElementById("signupTab").classList.toggle("active",signup);
+  showMessage("");
+}
+
+/* EMAIL SIGNUP AND LOGIN */
+async function submitAuth(event){
   event.preventDefault();
-  clearMessage();
 
-  if (!supabaseClient) {
-    showMessage(
-      "Authentication service is unavailable. Please check your internet connection and reload the page.",
-      "error"
-    );
-    return;
-  }
+  const email=document.getElementById("email").value.trim();
+  const password=document.getElementById("password").value;
+  const fullName=document.getElementById("fullName").value.trim();
+  const button=document.getElementById("submitButton");
 
-  const email = $("email").value.trim();
-  const password = $("password").value;
-  const fullName = $("fullName").value.trim();
-  const confirmPassword = $("confirmPassword").value;
+  button.disabled=true;
+  button.textContent="Please wait...";
 
-  if (currentMode === "register") {
-
-    if (!fullName) {
-      showMessage("Please enter your full name.","error");
-      return;
-    }
-
-    if (password.length < 6) {
-      showMessage("Password must contain at least 6 characters.","error");
-      return;
-    }
-
-    if (password !== confirmPassword) {
-      showMessage("Your passwords do not match.","error");
-      return;
-    }
-
-  }
-
-  setLoading(true);
-
-  try {
-
-    if (currentMode === "register") {
-
-      const {data,error} = await supabaseClient.auth.signUp({
-        email: email,
-        password: password,
-        options: {
-          data: {
-            full_name: fullName
-          },
-          emailRedirectTo: window.location.origin +
-            window.location.pathname
+  try{
+    if(authMode==="signup"){
+      const {data,error}=await supabaseClient.auth.signUp({
+        email,
+        password,
+        options:{
+          data:{full_name:fullName},
+          emailRedirectTo:window.location.origin+window.location.pathname
         }
       });
 
-      if (error) throw error;
+      if(error) throw error;
 
-      if (data.session) {
-
-        showMessage(
-          "Your account was created successfully! Welcome to Hawassa TechSpace.",
-          "success"
-        );
-
-        $("authForm").reset();
-
-        await updateAccount(data.user);
-
-        setTimeout(closeAuth,1800);
-
-      } else {
-
-        showMessage(
-          "Registration received! Please check your email and click the verification link to activate your account.",
-          "success"
-        );
-
+      if(data.session){
+        showMessage("Account created successfully!");
+        updateAccount(data.user);
+        setTimeout(closeAuth,900);
+      }else{
+        showMessage("Account created. Check your email to confirm your account.");
       }
-
-    } else {
-
-      const {data,error} =
-        await supabaseClient.auth.signInWithPassword({
-          email:email,
-          password:password
-        });
-
-      if (error) throw error;
-
-      showMessage(
-        "Login successful! Welcome back.",
-        "success"
-      );
-
-      $("authForm").reset();
-
-      await updateAccount(data.user);
-
-      setTimeout(closeAuth,1200);
-
-    }
-
-  } catch(error) {
-
-    console.error("Authentication error:",error);
-
-    showMessage(
-      error.message || "Something went wrong. Please try again.",
-      "error"
-    );
-
-  } finally {
-    setLoading(false);
-  }
-
-});
-
-/* =====================================
-   6. PASSWORD RESET
-===================================== */
-
-async function forgotPassword() {
-
-  clearMessage();
-
-  if (!supabaseClient) {
-    showMessage("Authentication service is unavailable.","error");
-    return;
-  }
-
-  const email = $("email").value.trim();
-
-  if (!email) {
-    showMessage("Enter your email address first.","error");
-    $("email").focus();
-    return;
-  }
-
-  try {
-
-    const {error} =
-      await supabaseClient.auth.resetPasswordForEmail(email,{
-        redirectTo:window.location.origin +
-          window.location.pathname
+    }else{
+      const {data,error}=await supabaseClient.auth.signInWithPassword({
+        email,password
       });
 
-    if (error) throw error;
-
-    showMessage(
-      "If the email is registered, a password reset link will be sent. Check your inbox.",
-      "success"
-    );
-
-  } catch(error) {
-
-    showMessage(error.message,"error");
-
-  }
-
-}
-
-/* =====================================
-   7. ACCOUNT DISPLAY
-===================================== */
-
-async function updateAccount(user) {
-
-  const actions = $("authActions");
-
-  if (!user) {
-
-    actions.innerHTML = `
-      <button class="auth-btn" onclick="openAuth('login')">
-        Login
-      </button>
-      <button class="auth-btn register" onclick="openAuth('register')">
-        Register
-      </button>
-    `;
-
-    return;
-  }
-
-  const name =
-    user.user_metadata?.full_name ||
-    user.email;
-
-  actions.innerHTML = `
-    <span class="user-email" title="${escapeHTML(user.email || "")}">
-      ${escapeHTML(name)}
-    </span>
-    <button class="auth-btn register" onclick="logout()">
-      Logout
-    </button>
-  `;
-
-}
-
-function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g,char => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
-  })[char]);
-}
-
-/* =====================================
-   8. LOGOUT
-===================================== */
-
-async function logout() {
-
-  if (!supabaseClient) return;
-
-  try {
-
-    const {error} = await supabaseClient.auth.signOut();
-
-    if (error) throw error;
-
-    await updateAccount(null);
-
-    showToast("You have successfully logged out.");
-
-  } catch(error) {
-
-    showToast(error.message || "Logout failed.");
-
-  }
-
-}
-
-/* =====================================
-   9. RESTORE LOGIN SESSION
-===================================== */
-
-async function initializeAuth() {
-
-  if (!supabaseClient) {
-    console.error("Supabase client is unavailable.");
-    return;
-  }
-
-  const {data,error} = await supabaseClient.auth.getSession();
-
-  if (error) {
-    console.error(error);
-    return;
-  }
-
-  await updateAccount(data.session?.user || null);
-
-  supabaseClient.auth.onAuthStateChange(
-    async (event,session) => {
-
-      await updateAccount(session?.user || null);
-
-      if (event === "SIGNED_IN") {
-        console.log("Student signed in.");
-      }
-
-      if (event === "SIGNED_OUT") {
-        console.log("Student signed out.");
-      }
-
-      if (event === "PASSWORD_RECOVERY") {
-        openAuth("login");
-        showMessage(
-          "Password recovery started. Follow the instructions sent to your email.",
-          "success"
-        );
-      }
-
+      if(error) throw error;
+      showMessage("Login successful!");
+      updateAccount(data.user);
+      setTimeout(closeAuth,700);
     }
-  );
-
+  }catch(error){
+    showMessage(error.message||"Authentication failed.",true);
+  }finally{
+    button.disabled=false;
+    button.textContent=authMode==="signup"?"Create account":"Sign in";
+  }
 }
 
-/* =====================================
-   10. FOOTER AND INITIALIZATION
-===================================== */
+/* GOOGLE AND GITHUB SIGN IN */
+async function socialLogin(provider){
+  try{
+    showMessage("Connecting to "+provider+"...");
 
-$("year").textContent = new Date().getFullYear();
+    const {error}=await supabaseClient.auth.signInWithOAuth({
+      provider:provider,
+      options:{
+        redirectTo:window.location.origin+window.location.pathname
+      }
+    });
 
-initializeAuth();
+    if(error) throw error;
+  }catch(error){
+    showMessage(error.message||"Social login failed.",true);
+  }
+}
 
+/* PASSWORD RESET */
+async function resetPassword(){
+  const email=document.getElementById("email").value.trim();
+
+  if(!email){
+    showMessage("Enter your email address first.",true);
+    return;
+  }
+
+  try{
+    const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
+      redirectTo:window.location.origin+window.location.pathname
+    });
+
+    if(error) throw error;
+    showMessage("Password reset link sent. Check your email.");
+  }catch(error){
+    showMessage(error.message||"Could not send reset email.",true);
+  }
+}
+
+/* LOGOUT */
+async function logout(){
+  const {error}=await supabaseClient.auth.signOut();
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  updateAccount(null);
+}
+
+/* ACCOUNT DISPLAY */
+function updateAccount(user){
+  const status=document.getElementById("accountStatus");
+  const accountButton=document.getElementById("accountButton");
+  const logoutButton=document.getElementById("logoutButton");
+
+  if(user){
+    const displayName=user.user_metadata?.full_name||
+      user.user_metadata?.name||user.email;
+
+    status.textContent=displayName;
+    accountButton.textContent="My account";
+    accountButton.onclick=()=>{
+      alert("Signed in as: "+displayName+"\nEmail: "+user.email);
+    };
+    logoutButton.hidden=false;
+  }else{
+    status.textContent="";
+    accountButton.textContent="Sign in";
+    accountButton.onclick=()=>openAuth("login");
+    logoutButton.hidden=true;
+  }
+}
+
+/* RESTORE LOGIN SESSION */
+async function initializeAuthentication(){
+  const {data,error}=await supabaseClient.auth.getSession();
+
+  if(!error){
+    updateAccount(data.session?.user||null);
+  }
+
+  supabaseClient.auth.onAuthStateChange((event,session)=>{
+    updateAccount(session?.user||null);
+  });
+}
+
+initializeAuthentication();
 </script>
-
 </body>
 </html>
