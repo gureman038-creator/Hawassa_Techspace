@@ -6,61 +6,278 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071426">
 <title>3D Design Studio | Hawassa TechSpace</title>
+
 <style>
-:root{--bg:#071426;--panel:#102139;--panel2:#172d48;--line:#29435f;--gold:#e9b949;--text:#edf4ff;--muted:#9bacc1}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer;color:var(--text)}
-header{padding:14px 20px;background:#0b1a2d;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-weight:900;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav a,nav button,.btn{padding:10px 13px;border:1px solid var(--line);border-radius:8px;background:var(--panel2);color:var(--text);text-decoration:none;font-weight:bold;font-size:12px}
-nav .home,.gold{background:var(--gold);color:#15243a;border-color:var(--gold)}
-main{max-width:1450px;margin:auto;padding:20px}
-h1{font-size:30px;margin:8px 0}.sub{color:var(--muted);font-size:13px;line-height:1.5}
-.layout{display:grid;grid-template-columns:220px minmax(0,1fr) 240px;gap:13px;margin-top:18px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
-h3{font-size:14px;margin:0 0 14px}
-.label{font-size:10px;color:var(--muted);font-weight:bold;letter-spacing:1px;margin:17px 0 9px}
-.shapes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.shape,.action,.tool{border:1px solid var(--line);background:var(--panel2);border-radius:8px;padding:10px 5px;font-size:12px;font-weight:bold}
-.shape:hover,.action:hover,.tool:hover{border-color:var(--gold)}
-.shape span{display:block;font-size:23px;margin-bottom:5px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.primary{background:var(--gold);color:#16243a;border-color:var(--gold)}
-.danger{color:#ffaaaa}
-.stage{padding:0;overflow:hidden}
-.toolbar{background:#0c1b2f;padding:10px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-.tools{display:flex;gap:6px;flex-wrap:wrap}
-.tool{padding:9px 12px}.tool.active{background:var(--gold);color:#15243a}
-#scene{height:490px;position:relative;overflow:hidden;background:#0a1a2e;touch-action:none}
-#scene canvas{display:block;width:100%;height:100%}
-#selectionLabel,#objectLabel{position:absolute;color:#c4d2e3;font-size:12px;background:#071426cc;padding:8px 10px;border-radius:7px;pointer-events:none}
-#selectionLabel{top:12px;left:12px;color:var(--gold)}
-#objectLabel{bottom:12px;left:12px}
-.hint{padding:10px;color:var(--muted);font-size:11px;line-height:1.5}
-.field{margin-bottom:12px}
-.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
-.field input{width:100%;background:#09192b;color:white;border:1px solid var(--line);border-radius:7px;padding:9px}
-.xyz{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.xyz input{min-width:0;padding:7px 2px;text-align:center}
-.object-list{max-height:170px;overflow:auto}
-.object-item{padding:9px;margin-bottom:6px;border:1px solid var(--line);border-radius:7px;font-size:12px;cursor:pointer}
-.object-item.selected{border-color:var(--gold);background:#243751}
-.empty{color:var(--muted);font-size:12px;line-height:1.6}
-.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-.lesson{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px}
-.lesson h3{margin-bottom:8px}.lesson p{color:var(--muted);font-size:12px;line-height:1.6}
-#message{color:#8de2a7;font-size:12px;margin-top:12px}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
-@media(max-width:950px){.layout{grid-template-columns:190px 1fr}.inspector{grid-column:1/-1}}
-@media(max-width:620px){main{padding:12px}.layout{grid-template-columns:1fr}.stage{grid-row:1}#scene{height:390px}.lessons{grid-template-columns:1fr}.inspector{grid-column:auto}header{align-items:flex-start;flex-direction:column}nav{width:100%}nav a,nav button{flex:1;text-align:center;padding:9px 5px;font-size:11px}}
+:root {
+ --bg:#071426;
+ --panel:#102139;
+ --panel2:#172d48;
+ --line:#29435f;
+ --gold:#e9b949;
+ --text:#edf4ff;
+ --muted:#9bacc1;
+}
+* {box-sizing:border-box}
+body {
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
+ font-family:Arial,sans-serif;
+}
+button,input {font:inherit}
+button {cursor:pointer;color:var(--text)}
+header {
+ padding:14px 20px;
+ background:#0b1a2d;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
+.brand {font-weight:900;letter-spacing:1px}
+.brand small {
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ margin-top:5px;
+}
+nav {display:flex;gap:8px;flex-wrap:wrap}
+nav a,nav button,.btn {
+ padding:10px 13px;
+ border:1px solid var(--line);
+ border-radius:8px;
+ background:var(--panel2);
+ color:var(--text);
+ text-decoration:none;
+ font-weight:bold;
+ font-size:12px;
+}
+nav .home,.gold {
+ background:var(--gold);
+ color:#15243a;
+ border-color:var(--gold);
+}
+main {max-width:1450px;margin:auto;padding:20px}
+h1 {font-size:29px;margin:8px 0}
+h3 {font-size:14px;margin:0 0 14px}
+.sub {
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.6;
+}
+.layout {
+ display:grid;
+ grid-template-columns:220px minmax(0,1fr) 240px;
+ gap:13px;
+ margin-top:18px;
+}
+.panel {
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:12px;
+ padding:14px;
+ min-width:0;
+}
+.label {
+ font-size:10px;
+ color:var(--muted);
+ font-weight:bold;
+ letter-spacing:1px;
+ margin:17px 0 9px;
+}
+.shapes {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+.shape,.action,.tool {
+ border:1px solid var(--line);
+ background:var(--panel2);
+ border-radius:8px;
+ padding:10px 5px;
+ font-size:12px;
+ font-weight:bold;
+}
+.shape:hover,.action:hover,.tool:hover {border-color:var(--gold)}
+.shape span {
+ display:block;
+ font-size:23px;
+ margin-bottom:5px;
+}
+.actions {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:7px;
+}
+.action {padding:10px 5px}
+.primary {
+ background:var(--gold);
+ color:#16243a;
+ border-color:var(--gold);
+}
+.danger {color:#ffaaaa}
+.stage {padding:0;overflow:hidden}
+.toolbar {
+ background:#0c1b2f;
+ padding:10px;
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ flex-wrap:wrap;
+ border-bottom:1px solid var(--line);
+}
+.tools {display:flex;gap:6px;flex-wrap:wrap}
+.tool {padding:9px 12px}
+.tool.active {
+ background:var(--gold);
+ color:#15243a;
+}
+#scene {
+ width:100%;
+ height:510px;
+ position:relative;
+ overflow:hidden;
+ background:#0a1a2e;
+ touch-action:none;
+}
+#scene canvas {
+ display:block;
+ width:100%;
+ height:100%;
+ outline:none;
+}
+#selectionLabel {
+ position:absolute;
+ top:12px;
+ left:12px;
+ color:var(--gold);
+ font-size:12px;
+ pointer-events:none;
+ background:#071426bb;
+ padding:8px 10px;
+ border-radius:7px;
+}
+#objectLabel {
+ position:absolute;
+ bottom:12px;
+ left:12px;
+ color:#c4d2e3;
+ font-size:11px;
+ pointer-events:none;
+ background:#071426cc;
+ padding:8px 10px;
+ border-radius:7px;
+}
+.hint {
+ padding:10px;
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.5;
+}
+.field {margin-bottom:12px}
+.field label {
+ display:block;
+ color:var(--muted);
+ font-size:11px;
+ margin-bottom:6px;
+}
+.field input {
+ width:100%;
+ background:#09192b;
+ color:white;
+ border:1px solid var(--line);
+ border-radius:7px;
+ padding:9px;
+}
+.xyz {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:5px;
+}
+.xyz input {
+ min-width:0;
+ padding:7px 2px;
+ text-align:center;
+}
+.object-list {max-height:170px;overflow:auto}
+.object-item {
+ padding:9px;
+ margin-bottom:6px;
+ border:1px solid var(--line);
+ border-radius:7px;
+ font-size:12px;
+ cursor:pointer;
+}
+.object-item.selected {
+ border-color:var(--gold);
+ background:#243751;
+}
+.empty {
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+}
+.lessons {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin-top:20px;
+}
+.lesson {
+ background:var(--panel);
+ border:1px solid var(--line);
+ border-radius:10px;
+ padding:15px;
+}
+.lesson h3 {margin-bottom:8px}
+.lesson p {
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+}
+#message {
+ color:#8de2a7;
+ font-size:12px;
+ margin-top:12px;
+}
+footer {
+ text-align:center;
+ padding:25px;
+ color:var(--muted);
+ font-size:11px;
+}
+[hidden] {display:none!important}
+@media(max-width:950px) {
+ .layout {grid-template-columns:190px 1fr}
+ .inspector {grid-column:1/-1}
+}
+@media(max-width:620px) {
+ main {padding:12px}
+ .layout {grid-template-columns:1fr}
+ .stage {grid-row:1}
+ #scene {height:390px}
+ .lessons {grid-template-columns:1fr}
+ .inspector {grid-column:auto}
+ header {align-items:flex-start;flex-direction:column}
+ nav {width:100%}
+ nav a,nav button {
+  flex:1;
+  text-align:center;
+  padding:9px 5px;
+  font-size:11px;
+ }
+}
 </style>
 </head>
+
 <body>
 <header>
- <div class="brand">◆ HAWASSA TECHSPACE<small>3D DESIGN STUDIO</small></div>
+ <div class="brand">
+  ◆ HAWASSA TECHSPACE
+  <small>3D DESIGN STUDIO</small>
+ </div>
  <nav>
   <a class="home" href="index.html">⌂ Home</a>
   <a href="learn.html">Learning Dashboard</a>
@@ -71,395 +288,713 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
 
 <main>
 <h1>3D Engineering Workshop</h1>
-<p class="sub">Build, transform, customize and save your own 3D design projects.</p>
+<p class="sub">
+ Create real 3D objects, transform their dimensions,
+ rotate them and build your own designs.
+</p>
 
 <div class="layout">
+
 <aside class="panel">
-<h3>Object Library</h3>
-<div class="label">ADD OBJECTS</div>
-<div class="shapes">
-<button class="shape" onclick="addObject('Cube')"><span>◼</span>Cube</button>
-<button class="shape" onclick="addObject('Sphere')"><span>●</span>Sphere</button>
-<button class="shape" onclick="addObject('Cylinder')"><span>▤</span>Cylinder</button>
-<button class="shape" onclick="addObject('Cone')"><span>▲</span>Cone</button>
-<button class="shape" onclick="addObject('Pyramid')"><span>△</span>Pyramid</button>
-<button class="shape" onclick="addObject('Ring')"><span>◎</span>Ring</button>
-<button class="shape" onclick="addObject('Diamond')"><span>◆</span>Diamond</button>
-<button class="shape" onclick="addObject('Capsule')"><span>⬭</span>Capsule</button>
-</div>
+ <h3>Object Library</h3>
 
-<div class="label">OBJECT ACTIONS</div>
-<div class="actions">
-<button class="action" onclick="duplicateObject()">Duplicate</button>
-<button class="action danger" onclick="deleteObject()">Delete</button>
-<button class="action" onclick="resetObject()">Reset</button>
-<button class="action" onclick="clearScene()">Clear all</button>
-</div>
+ <div class="label">ADD 3D OBJECTS</div>
+ <div class="shapes">
+  <button class="shape" onclick="addObject('Cube')"><span>◼</span>Cube</button>
+  <button class="shape" onclick="addObject('Sphere')"><span>●</span>Sphere</button>
+  <button class="shape" onclick="addObject('Cylinder')"><span>▤</span>Cylinder</button>
+  <button class="shape" onclick="addObject('Cone')"><span>▲</span>Cone</button>
+  <button class="shape" onclick="addObject('Pyramid')"><span>△</span>Pyramid</button>
+  <button class="shape" onclick="addObject('Ring')"><span>◎</span>Ring</button>
+  <button class="shape" onclick="addObject('Diamond')"><span>◆</span>Diamond</button>
+  <button class="shape" onclick="addObject('Capsule')"><span>⬭</span>Capsule</button>
+ </div>
 
-<div class="label">PROJECT TOOLS</div>
-<div class="actions">
-<button class="action primary" onclick="saveProject()">Save</button>
-<button class="action" onclick="loadProject()">Load</button>
-<button class="action" onclick="exportProject()">Download</button>
-<button class="action" onclick="resetView()">Reset view</button>
-</div>
-<div id="message">Loading 3D engine...</div>
+ <div class="label">OBJECT ACTIONS</div>
+ <div class="actions">
+  <button class="action" onclick="duplicateObject()">Duplicate</button>
+  <button class="action danger" onclick="deleteObject()">Delete</button>
+  <button class="action" onclick="resetObject()">Reset</button>
+  <button class="action" onclick="clearScene()">Clear all</button>
+ </div>
+
+ <div class="label">PROJECT TOOLS</div>
+ <div class="actions">
+  <button class="action primary" onclick="saveProject()">Save</button>
+  <button class="action" onclick="loadProject()">Load</button>
+  <button class="action" onclick="exportProject()">Download</button>
+  <button class="action" onclick="resetView()">Reset view</button>
+ </div>
+
+ <div id="message">Loading 3D studio...</div>
 </aside>
 
 <section class="panel stage">
-<div class="toolbar">
- <div class="tools">
-  <button class="tool active" id="move" onclick="setMode('move')">Move</button>
-  <button class="tool" id="rotate" onclick="setMode('rotate')">Rotate</button>
-  <button class="tool" id="scale" onclick="setMode('scale')">Scale</button>
+ <div class="toolbar">
+  <div class="tools">
+   <button class="tool active" id="move" onclick="setMode('move')">Move</button>
+   <button class="tool" id="rotate" onclick="setMode('rotate')">Rotate</button>
+   <button class="tool" id="scale" onclick="setMode('scale')">Scale</button>
+  </div>
+  <div class="tools">
+   <button class="tool" onclick="turnLeft()">↶ Turn</button>
+   <button class="tool" onclick="turnRight()">↷ Turn</button>
+   <button class="tool" onclick="toggleSpin()">Auto</button>
+  </div>
  </div>
- <div class="tools">
-  <button class="tool" onclick="turnLeft()">↶ Turn</button>
-  <button class="tool" onclick="turnRight()">↷ Turn</button>
-  <button class="tool" onclick="toggleSpin()">Auto</button>
+
+ <div id="scene">
+  <div id="selectionLabel">No object selected</div>
+  <div id="objectLabel">3D Preview · Add an object</div>
  </div>
-</div>
-<div id="scene">
- <div id="selectionLabel">No object selected</div>
- <div id="objectLabel">3D Preview · Select an object</div>
-</div>
-<div class="hint">Drag to rotate the camera. Scroll or pinch to zoom. Tap an object to select it. Use the inspector to change its position, size, colour and rotation.</div>
+
+ <div class="hint">
+  Drag the workspace to rotate the camera. Tap an object to select it.
+  Use the inspector to change its position, size, rotation and colour.
+ </div>
 </section>
 
 <aside class="panel inspector">
-<h3>Object Inspector</h3>
-<div id="noObject" class="empty">Add an object and select it to edit its properties.</div>
-<div id="properties" hidden>
- <div class="field"><label>Object name</label><input id="name" oninput="updateName()"></div>
- <div class="field"><label>Object colour</label><input type="color" id="color" value="#e9b949" onchange="updateColor()"></div>
- <div class="field"><label>Position X / Y / Z</label><div class="xyz">
- <input id="px" type="number" step=".1" onchange="updateTransform()">
- <input id="py" type="number" step=".1" onchange="updateTransform()">
- <input id="pz" type="number" step=".1" onchange="updateTransform()">
- </div></div>
- <div class="field"><label>Size X / Y / Z</label><div class="xyz">
- <input id="sx" type="number" min=".1" step=".1" onchange="updateTransform()">
- <input id="sy" type="number" min=".1" step=".1" onchange="updateTransform()">
- <input id="sz" type="number" min=".1" step=".1" onchange="updateTransform()">
- </div></div>
- <div class="field"><label>Rotation (degrees)</label><div class="xyz">
- <input id="rx" type="number" onchange="updateTransform()" placeholder="X">
- <input id="ry" type="number" onchange="updateTransform()" placeholder="Y">
- <input id="rz" type="number" onchange="updateTransform()" placeholder="Z">
- </div></div>
-</div>
-<div class="label">SCENE OBJECTS</div>
-<div class="object-list" id="objectList"></div>
-<p class="empty" id="count">0 objects in scene.</p>
+ <h3>Object Inspector</h3>
+
+ <div id="noObject" class="empty">
+  Add an object and select it to edit its properties.
+ </div>
+
+ <div id="properties" hidden>
+  <div class="field">
+   <label>Object name</label>
+   <input id="objectName" oninput="updateName()">
+  </div>
+
+  <div class="field">
+   <label>Object colour</label>
+   <input type="color" id="objectColor" value="#e9b949" onchange="updateColor()">
+  </div>
+
+  <div class="field">
+   <label>Position X / Y / Z</label>
+   <div class="xyz">
+    <input id="px" type="number" step=".1" onchange="updateTransform()">
+    <input id="py" type="number" step=".1" onchange="updateTransform()">
+    <input id="pz" type="number" step=".1" onchange="updateTransform()">
+   </div>
+  </div>
+
+  <div class="field">
+   <label>Size X / Y / Z</label>
+   <div class="xyz">
+    <input id="sx" type="number" min=".1" step=".1" onchange="updateTransform()">
+    <input id="sy" type="number" min=".1" step=".1" onchange="updateTransform()">
+    <input id="sz" type="number" min=".1" step=".1" onchange="updateTransform()">
+   </div>
+  </div>
+
+  <div class="field">
+   <label>Rotation (degrees)</label>
+   <input id="angle" type="number" onchange="updateTransform()">
+  </div>
+ </div>
+
+ <div class="label">SCENE OBJECTS</div>
+ <div class="object-list" id="objectList"></div>
+ <p class="empty" id="count">0 objects in scene.</p>
 </aside>
+
 </div>
 
 <div class="label">LEARN 3D DESIGN</div>
 <div class="lessons">
-<article class="lesson"><h3>01 · 3D Fundamentals</h3><p>Understand width, height, depth, geometry and the three coordinate axes.</p><button class="action" onclick="lesson('fundamentals')">Read lesson</button></article>
-<article class="lesson"><h3>02 · Transformations</h3><p>Learn how to move, rotate and scale objects to create new forms.</p><button class="action" onclick="lesson('transform')">Read lesson</button></article>
-<article class="lesson"><h3>03 · Engineering Challenge</h3><p>Create a tower from a cylinder and a cone. Position the parts and save the result.</p><button class="action" onclick="challenge()">Start challenge</button></article>
+ <article class="lesson">
+  <h3>01 · 3D Fundamentals</h3>
+  <p>Understand width, height, depth, geometry and the three coordinate axes.</p>
+  <button class="action" onclick="lesson('fundamentals')">Read lesson</button>
+ </article>
+
+ <article class="lesson">
+  <h3>02 · Transformations</h3>
+  <p>Learn how to move, rotate and scale objects to create new forms.</p>
+  <button class="action" onclick="lesson('transform')">Read lesson</button>
+ </article>
+
+ <article class="lesson">
+  <h3>03 · Engineering Challenge</h3>
+  <p>Create a tower using a cylinder and a cone.</p>
+  <button class="action" onclick="challenge()">Start challenge</button>
+ </article>
 </div>
 </main>
 
-<footer>HAWASSA TECHSPACE · LEARN TODAY. BUILD TOMORROW.</footer>
+<footer>
+ HAWASSA TECHSPACE · LEARN TODAY. BUILD TOMORROW.
+</footer>
 
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import {OrbitControls} from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
+<!-- Three.js 3D engine -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-const sceneElement=document.getElementById('scene');
-const world=new THREE.Scene();
-world.background=new THREE.Color('#0a1a2e');
-
-const camera=new THREE.PerspectiveCamera(45,1,.1,1000);
-camera.position.set(6,5,8);
-
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
-renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-sceneElement.prepend(renderer.domElement);
-
-const controls=new OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
-controls.target.set(0,1,0);
-
-world.add(new THREE.HemisphereLight(0xffffff,0x34445b,2));
-const light=new THREE.DirectionalLight(0xffffff,2.5);
-light.position.set(5,9,7);
-light.castShadow=true;
-world.add(light);
-
-const grid=new THREE.GridHelper(20,20,0x55708d,0x29435f);
-world.add(grid);
-
-const floor=new THREE.Mesh(
- new THREE.PlaneGeometry(200,200),
- new THREE.MeshStandardMaterial({color:0x0a1a2e,roughness:1})
-);
-floor.rotation.x=-Math.PI/2;
-floor.position.y=-.015;
-floor.receiveShadow=true;
-world.add(floor);
-
-const raycaster=new THREE.Raycaster();
-const pointer=new THREE.Vector2();
+<script>
+let scene3D, camera, renderer, controlsReady=false;
 let objects=[];
 let selected=-1;
-let mode='move';
 let spinning=false;
-let lastTime=0;
+let mode='move';
+let nextId=1;
+let raycaster, pointer;
+let isDragging=false;
+let pointerStart=null;
+let cameraAngleX=-0.45;
+let cameraAngleY=0.65;
+let cameraDistance=8;
 
-const colors={
- Cube:'#e9b949',Sphere:'#3b9be9',Cylinder:'#35c9a0',
- Cone:'#dc78e8',Pyramid:'#f28b55',Ring:'#b7a4ff',
- Diamond:'#70d5e8',Capsule:'#e6a3a3'
-};
+const sceneElement=document.getElementById('scene');
 
-function message(t){document.getElementById('message').textContent=t}
+function message(text) {
+ document.getElementById('message').textContent=text;
+}
 
-function geometryFor(type){
- switch(type){
-  case 'Cube':return new THREE.BoxGeometry(1.5,1.5,1.5);
-  case 'Sphere':return new THREE.SphereGeometry(.85,40,28);
-  case 'Cylinder':return new THREE.CylinderGeometry(.7,.7,1.7,40);
-  case 'Cone':return new THREE.ConeGeometry(.85,1.8,40);
-  case 'Pyramid':return new THREE.ConeGeometry(1,1.7,4);
-  case 'Ring':return new THREE.TorusGeometry(.75,.25,18,60);
-  case 'Diamond':return new THREE.OctahedronGeometry(1);
-  case 'Capsule':return new THREE.CapsuleGeometry(.5,.9,8,24);
-  default:return new THREE.BoxGeometry(1.5,1.5,1.5);
+function init3D() {
+ if(typeof THREE==='undefined') {
+  message('3D engine could not load. Check your internet connection and refresh.');
+  return;
+ }
+
+ scene3D=new THREE.Scene();
+ scene3D.background=new THREE.Color('#0a1a2e');
+
+ camera=new THREE.PerspectiveCamera(
+  45,
+  sceneElement.clientWidth/sceneElement.clientHeight,
+  0.1,
+  1000
+ );
+
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+ renderer.setSize(sceneElement.clientWidth,sceneElement.clientHeight);
+ renderer.shadowMap.enabled=true;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+
+ sceneElement.insertBefore(renderer.domElement,sceneElement.firstChild);
+
+ scene3D.add(new THREE.AmbientLight(0xffffff,0.75));
+
+ const light=new THREE.DirectionalLight(0xffffff,1.3);
+ light.position.set(5,8,6);
+ light.castShadow=true;
+ scene3D.add(light);
+
+ const fill=new THREE.PointLight(0x4b8dff,0.7);
+ fill.position.set(-5,3,-4);
+ scene3D.add(fill);
+
+ const grid=new THREE.GridHelper(20,20,0x49627e,0x263c55);
+ scene3D.add(grid);
+
+ const floor=new THREE.Mesh(
+  new THREE.PlaneGeometry(200,200),
+  new THREE.MeshStandardMaterial({color:0x0a1a2e,roughness:1})
+ );
+ floor.rotation.x=-Math.PI/2;
+ floor.position.y=-0.025;
+ floor.receiveShadow=true;
+ scene3D.add(floor);
+
+ raycaster=new THREE.Raycaster();
+ pointer=new THREE.Vector2();
+
+ updateCamera();
+ setupPointer();
+
+ window.addEventListener('resize',resize3D);
+ controlsReady=true;
+ message('3D Design Studio ready. Select a shape to begin.');
+ animate();
+}
+
+function updateCamera() {
+ if(!camera)return;
+
+ camera.position.x=cameraDistance*Math.sin(cameraAngleY)*Math.cos(cameraAngleX);
+ camera.position.y=cameraDistance*Math.sin(-cameraAngleX);
+ camera.position.z=cameraDistance*Math.cos(cameraAngleY)*Math.cos(cameraAngleX);
+
+ camera.lookAt(0,0,0);
+}
+
+function makeGeometry(type) {
+ switch(type) {
+  case 'Cube':
+   return new THREE.BoxGeometry(1.5,1.5,1.5);
+
+  case 'Sphere':
+   return new THREE.SphereGeometry(0.85,40,32);
+
+  case 'Cylinder':
+   return new THREE.CylinderGeometry(0.7,0.7,1.7,40);
+
+  case 'Cone':
+   return new THREE.ConeGeometry(0.85,1.8,40);
+
+  case 'Pyramid':
+   return new THREE.ConeGeometry(1,1.7,4);
+
+  case 'Ring':
+   return new THREE.TorusGeometry(0.7,0.23,16,60);
+
+  case 'Diamond':
+   return new THREE.OctahedronGeometry(1,0);
+
+  case 'Capsule':
+   return new THREE.SphereGeometry(0.65,32,24);
+  default:
+   return new THREE.BoxGeometry(1.5,1.5,1.5);
  }
 }
 
-function makeMesh(item){
- const mesh=new THREE.Mesh(
-  geometryFor(item.type),
-  new THREE.MeshStandardMaterial({color:item.color,roughness:.45,metalness:.12})
- );
+function addObject(type) {
+ if(!controlsReady)return message('Please wait for the 3D engine to load.');
+
+ const colors={
+  Cube:'#e9b949',
+  Sphere:'#3b9be9',
+  Cylinder:'#35c9a0',
+  Cone:'#dc78e8',
+  Pyramid:'#f28b55',
+  Ring:'#b7a4ff',
+  Diamond:'#70d5e8',
+  Capsule:'#e6a3a3'
+ };
+
+ const geometry=makeGeometry(type);
+ const material=new THREE.MeshStandardMaterial({
+  color:colors[type],
+  roughness:0.42,
+  metalness:0.12
+ });
+
+ const mesh=new THREE.Mesh(geometry,material);
  mesh.castShadow=true;
  mesh.receiveShadow=true;
- mesh.position.set(item.x,item.y,item.z);
- mesh.scale.set(item.sx,item.sy,item.sz);
- mesh.rotation.set(
-  THREE.MathUtils.degToRad(item.rx||0),
-  THREE.MathUtils.degToRad(item.ry||0),
-  THREE.MathUtils.degToRad(item.rz||0)
+
+ mesh.position.set(
+  (objects.length%3-1)*1.5,
+  type==='Ring'?1.1:0.85,
+  Math.floor(objects.length/3)*1.5
  );
- mesh.userData.item=item;
- world.add(mesh);
- item.mesh=mesh;
- return mesh;
+
+ mesh.scale.set(1,1,1);
+ mesh.userData.objectId=nextId++;
+
+ scene3D.add(mesh);
+
+ objects.push({
+  id:mesh.userData.objectId,
+  name:type+' '+objects.length,
+  type:type,
+  color:colors[type],
+  mesh:mesh,
+  angle:0
+ });
+
+ select(objects.length-1);
+ message(type+' created in the 3D workspace.');
 }
 
-function syncMesh(item){
- if(!item.mesh)return;
- item.mesh.position.set(item.x,item.y,item.z);
- item.mesh.scale.set(item.sx,item.sy,item.sz);
- item.mesh.rotation.set(
-  THREE.MathUtils.degToRad(item.rx||0),
-  THREE.MathUtils.degToRad(item.ry||0),
-  THREE.MathUtils.degToRad(item.rz||0)
- );
+function select(index) {
+ selected=index;
+
+ const item=objects[index];
+ const noObject=document.getElementById('noObject');
+ const properties=document.getElementById('properties');
+
+ noObject.hidden=!!item;
+ properties.hidden=!item;
+
+ if(item) {
+  document.getElementById('objectName').value=item.name;
+  document.getElementById('objectColor').value=item.color;
+
+  document.getElementById('px').value=item.mesh.position.x.toFixed(1);
+  document.getElementById('py').value=item.mesh.position.y.toFixed(1);
+  document.getElementById('pz').value=item.mesh.position.z.toFixed(1);
+
+  document.getElementById('sx').value=item.mesh.scale.x.toFixed(1);
+  document.getElementById('sy').value=item.mesh.scale.y.toFixed(1);
+  document.getElementById('sz').value=item.mesh.scale.z.toFixed(1);
+
+  document.getElementById('angle').value=Math.round(item.mesh.rotation.y*180/Math.PI);
+
+  document.getElementById('selectionLabel').textContent=item.name;
+  document.getElementById('objectLabel').textContent=item.type+' · Selected';
+ } else {
+  document.getElementById('selectionLabel').textContent='No object selected';
+  document.getElementById('objectLabel').textContent='3D Preview · Add an object';
+ }
+
+ renderList();
+}
+
+function renderList() {
+ const list=document.getElementById('objectList');
+ list.innerHTML='';
+
+ objects.forEach((item,index)=>{
+  const el=document.createElement('div');
+  el.className='object-item'+(index===selected?' selected':'');
+  el.textContent=item.name+' · '+item.type;
+  el.onclick=()=>select(index);
+  list.appendChild(el);
+ });
+
+ document.getElementById('count').textContent=
+  objects.length+' object(s) in scene.';
+}
+
+function updateName() {
+ if(selected<0)return;
+ objects[selected].name=document.getElementById('objectName').value;
+ document.getElementById('selectionLabel').textContent=objects[selected].name;
+ renderList();
+}
+
+function updateColor() {
+ if(selected<0)return;
+
+ const item=objects[selected];
+ item.color=document.getElementById('objectColor').value;
  item.mesh.material.color.set(item.color);
 }
 
-function addObject(type){
- const item={
-  name:type+' '+(objects.length+1),type,
-  color:colors[type]||'#e9b949',
-  x:0,y:1,z:0,sx:1,sy:1,sz:1,
-  rx:0,ry:0,rz:0
- };
- objects.push(item);
- makeMesh(item);
- select(objects.length-1);
- message(type+' added. This is a real 3D object.');
+function updateTransform() {
+ if(selected<0)return;
+
+ const item=objects[selected];
+ const mesh=item.mesh;
+
+ mesh.position.set(
+  Number(document.getElementById('px').value)||0,
+  Number(document.getElementById('py').value)||0,
+  Number(document.getElementById('pz').value)||0
+ );
+
+ mesh.scale.set(
+  Math.max(.1,Number(document.getElementById('sx').value)||1),
+  Math.max(.1,Number(document.getElementById('sy').value)||1),
+  Math.max(.1,Number(document.getElementById('sz').value)||1)
+ );
+
+ mesh.rotation.y=(Number(document.getElementById('angle').value)||0)*Math.PI/180;
 }
 
-function select(i){
- selected=i;
- const o=objects[i];
- document.getElementById('noObject').hidden=!!o;
- document.getElementById('properties').hidden=!o;
- if(o){
-  name.value=o.name;color.value=o.color;
-  px.value=o.x;py.value=o.y;pz.value=o.z;
-  sx.value=o.sx;sy.value=o.sy;sz.value=o.sz;
-  rx.value=o.rx;ry.value=o.ry;rz.value=o.rz;
-  document.getElementById('selectionLabel').textContent=o.name;
-  document.getElementById('objectLabel').textContent=o.type+' · Selected';
- }else{
-  document.getElementById('selectionLabel').textContent='No object selected';
-  document.getElementById('objectLabel').textContent='3D Preview · Select an object';
- }
- renderList();
-}
+function setMode(value) {
+ mode=value;
 
-function renderList(){
- const list=document.getElementById('objectList');
- list.innerHTML='';
- objects.forEach((item,i)=>{
-  const el=document.createElement('div');
-  el.className='object-item'+(i===selected?' selected':'');
-  el.textContent=item.name+' · '+item.type;
-  el.onclick=()=>select(i);
-  list.appendChild(el);
+ ['move','rotate','scale'].forEach(id=>{
+  document.getElementById(id).classList.toggle('active',id===value);
  });
- document.getElementById('count').textContent=objects.length+' object(s) in scene.';
+
+ message('Transform mode: '+value+'. Change the object using its inspector.');
 }
 
-function updateName(){
- if(selected<0)return;
- objects[selected].name=name.value;
- renderList();
- document.getElementById('selectionLabel').textContent=name.value;
-}
-function updateColor(){
- if(selected<0)return;
- objects[selected].color=color.value;
- syncMesh(objects[selected]);
-}
-function updateTransform(){
- if(selected<0)return;
- const o=objects[selected];
- o.x=Number(px.value)||0;o.y=Number(py.value)||0;o.z=Number(pz.value)||0;
- o.sx=Math.max(.1,Number(sx.value)||1);
- o.sy=Math.max(.1,Number(sy.value)||1);
- o.sz=Math.max(.1,Number(sz.value)||1);
- o.rx=Number(rx.value)||0;o.ry=Number(ry.value)||0;o.rz=Number(rz.value)||0;
- syncMesh(o);
+function turnLeft() {
+ cameraAngleY-=0.3;
+ updateCamera();
 }
 
-function setMode(m){
- mode=m;
- ['move','rotate','scale'].forEach(x=>document.getElementById(x).classList.toggle('active',x===m));
- message('Selected transform mode: '+m+'. Use the inspector to edit values.');
+function turnRight() {
+ cameraAngleY+=0.3;
+ updateCamera();
 }
-function turnLeft(){camera.position.applyAxisAngle(new THREE.Vector3(0,1,0),-.25);controls.update()}
-function turnRight(){camera.position.applyAxisAngle(new THREE.Vector3(0,1,0),.25);controls.update()}
-function toggleSpin(){
+
+function toggleSpin() {
  spinning=!spinning;
- message('Auto rotation '+(spinning?'on':'off'));
+ message('Automatic rotation '+(spinning?'enabled':'disabled')+'.');
 }
-function duplicateObject(){
- if(selected<0)return message('Select an object first');
- const old=objects[selected];
- const copy={...old,mesh:null,name:old.name+' Copy',x:old.x+1};
- objects.push(copy);makeMesh(copy);select(objects.length-1);
- message('Object duplicated');
+
+function duplicateObject() {
+ if(selected<0)return message('Select an object first.');
+
+ const original=objects[selected];
+ const mesh=original.mesh.clone();
+
+ mesh.geometry=original.mesh.geometry.clone();
+ mesh.material=original.mesh.material.clone();
+ mesh.position.x+=1.2;
+ mesh.userData.objectId=nextId++;
+
+ scene3D.add(mesh);
+
+ objects.push({
+  id:mesh.userData.objectId,
+  name:original.name+' Copy',
+  type:original.type,
+  color:original.color,
+  mesh:mesh
+ });
+
+ select(objects.length-1);
+ message('Object duplicated.');
 }
-function deleteObject(){
- if(selected<0)return message('Select an object first');
- world.remove(objects[selected].mesh);
+
+function deleteObject() {
+ if(selected<0)return message('Select an object first.');
+
+ const item=objects[selected];
+ scene3D.remove(item.mesh);
+ item.mesh.geometry.dispose();
+ item.mesh.material.dispose();
+
  objects.splice(selected,1);
- selected=-1;select(-1);message('Object deleted');
+ select(-1);
+ message('Object deleted.');
 }
-function resetObject(){
+
+function resetObject() {
  if(selected<0)return;
- const o=objects[selected];
- o.x=0;o.y=1;o.z=0;o.sx=1;o.sy=1;o.sz=1;
- o.rx=0;o.ry=0;o.rz=0;
- select(selected);syncMesh(o);message('Object reset');
+
+ const mesh=objects[selected].mesh;
+ mesh.position.set(0,0.85,0);
+ mesh.rotation.set(0,0,0);
+ mesh.scale.set(1,1,1);
+
+ select(selected);
+ message('Object reset.');
 }
-function clearScene(){
- if(!confirm('Delete all objects?'))return;
- objects.forEach(o=>world.remove(o.mesh));
- objects=[];selected=-1;select(-1);message('Scene cleared');
+
+function clearScene() {
+ if(!confirm('Delete all objects from the scene?'))return;
+
+ objects.forEach(item=>{
+  scene3D.remove(item.mesh);
+  item.mesh.geometry.dispose();
+  item.mesh.material.dispose();
+ });
+
+ objects=[];
+ select(-1);
+ message('Scene cleared.');
 }
-function resetView(){
- camera.position.set(6,5,8);controls.target.set(0,1,0);controls.update();
- message('View reset');
+
+function resetView() {
+ cameraAngleX=-0.45;
+ cameraAngleY=0.65;
+ cameraDistance=8;
+ updateCamera();
+ message('Camera view reset.');
 }
-function saveProject(){
- try{
-  const data=objects.map(({mesh,...item})=>item);
+
+function saveProject() {
+ if(!controlsReady)return;
+
+ const data=objects.map(item=>({
+  id:item.id,
+  name:item.name,
+  type:item.type,
+  color:item.color,
+  position:item.mesh.position.toArray(),
+  rotation:item.mesh.rotation.toArray(),
+  scale:item.mesh.scale.toArray()
+ }));
+
+ try {
   localStorage.setItem('hawassa3DProject',JSON.stringify(data));
   message('Project saved on this device.');
- }catch(e){message('Could not save project on this device.')}
+ } catch(e) {
+  message('Could not save project.');
+ }
 }
-function loadProject(){
- try{
-  const data=JSON.parse(localStorage.getItem('hawassa3DProject')||'null');
-  if(!Array.isArray(data))return message('No saved project found.');
-  objects.forEach(o=>world.remove(o.mesh));
-  objects=[];
-  data.forEach(item=>{
-   const clean={...item,mesh:null};
-   objects.push(clean);makeMesh(clean);
+
+function loadProject() {
+ if(!controlsReady)return;
+
+ const data=localStorage.getItem('hawassa3DProject');
+ if(!data)return message('No saved project found.');
+
+ try {
+  const saved=JSON.parse(data);
+
+  objects.forEach(item=>{
+   scene3D.remove(item.mesh);
+   item.mesh.geometry.dispose();
+   item.mesh.material.dispose();
   });
-  selected=-1;select(-1);message('Project loaded successfully.');
- }catch(e){message('Unable to load saved project.')}
+
+  objects=[];
+  selected=-1;
+
+  saved.forEach(item=>{
+   if(!['Cube','Sphere','Cylinder','Cone','Pyramid','Ring','Diamond','Capsule'].includes(item.type))return;
+
+   const mesh=new THREE.Mesh(
+    makeGeometry(item.type),
+    new THREE.MeshStandardMaterial({
+     color:item.color||'#e9b949',
+     roughness:0.42,
+     metalness:0.12
+    })
+   );
+
+   mesh.castShadow=true;
+   mesh.receiveShadow=true;
+   mesh.position.fromArray(item.position||[0,0.85,0]);
+   mesh.rotation.fromArray(item.rotation||[0,0,0]);
+   mesh.scale.fromArray(item.scale||[1,1,1]);
+   mesh.userData.objectId=item.id||nextId++;
+
+   scene3D.add(mesh);
+
+   objects.push({
+    id:mesh.userData.objectId,
+    name:item.name,
+    type:item.type,
+    color:item.color,
+    mesh:mesh
+   });
+  });
+
+  select(-1);
+  message('Project loaded successfully.');
+ } catch(e) {
+  message('Unable to load saved project.');
+ }
 }
-function exportProject(){
- const data=objects.map(({mesh,...item})=>item);
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+
+function exportProject() {
+ const data=objects.map(item=>({
+  name:item.name,
+  type:item.type,
+  color:item.color,
+  position:item.mesh.position.toArray(),
+  rotation:item.mesh.rotation.toArray(),
+  scale:item.mesh.scale.toArray()
+ }));
+
+ const blob=new Blob(
+  [JSON.stringify(data,null,2)],
+  {type:'application/json'}
+ );
+
  const url=URL.createObjectURL(blob);
  const a=document.createElement('a');
- a.href=url;a.download='hawassa-3d-project.json';a.click();
- URL.revokeObjectURL(url);message('Project file downloaded.');
-}
-function lesson(type){
- const content={
- fundamentals:'3D design uses three dimensions. X represents width, Y represents height, and Z represents depth. Geometry describes the shape of an object.',
- transform:'Move changes an object position. Rotate changes its orientation. Scale changes its dimensions. Select an object and experiment with the inspector controls.',
- challenge:'Build a tower: add a cylinder, then add a cone. Move the cone above the cylinder. Change both colours and save your project.'
- };
- alert(content[type]);
-}
-function challenge(){
- addObject('Cylinder');
- const cylinder=objects[objects.length-1];
- cylinder.y=.85;syncMesh(cylinder);
- addObject('Cone');
- const cone=objects[objects.length-1];
- cone.y=2.2;syncMesh(cone);
- select(objects.length-1);
- message('Challenge started: position the cone above the cylinder.');
+ a.href=url;
+ a.download='hawassa-3d-project.json';
+ a.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ message('3D project downloaded.');
 }
 
-renderer.domElement.addEventListener('pointerdown',event=>{
- const rect=renderer.domElement.getBoundingClientRect();
- pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
- pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
- raycaster.setFromCamera(pointer,camera);
- const hits=raycaster.intersectObjects(objects.map(o=>o.mesh));
- if(hits.length){
-  const item=hits[0].object.userData.item;
-  select(objects.indexOf(item));
- }
-});
+function setupPointer() {
+ const canvas=renderer.domElement;
 
-function resize(){
- const w=sceneElement.clientWidth;
- const h=sceneElement.clientHeight;
- camera.aspect=w/h;camera.updateProjectionMatrix();
- renderer.setSize(w,h,false);
+ canvas.addEventListener('pointerdown',e=>{
+  isDragging=false;
+  pointerStart={x:e.clientX,y:e.clientY};
+  canvas.setPointerCapture(e.pointerId);
+ });
+
+ canvas.addEventListener('pointermove',e=>{
+  if(!pointerStart)return;
+
+  const dx=e.clientX-pointerStart.x;
+  const dy=e.clientY-pointerStart.y;
+
+  if(Math.abs(dx)+Math.abs(dy)>5)isDragging=true;
+
+  if(isDragging) {
+   cameraAngleY-=dx*0.008;
+   cameraAngleX-=dy*0.008;
+   cameraAngleX=Math.max(-1.4,Math.min(1.4,cameraAngleX));
+   updateCamera();
+   pointerStart={x:e.clientX,y:e.clientY};
+  }
+ });
+
+ canvas.addEventListener('pointerup',e=>{
+  if(!isDragging) {
+   const rect=canvas.getBoundingClientRect();
+
+   pointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+   pointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+
+   raycaster.setFromCamera(pointer,camera);
+
+   const hits=raycaster.intersectObjects(
+    objects.map(item=>item.mesh),
+    false
+   );
+
+   if(hits.length) {
+    const id=hits[0].object.userData.objectId;
+    const index=objects.findIndex(item=>item.id===id);
+    if(index>=0)select(index);
+   }
+  }
+
+  pointerStart=null;
+  isDragging=false;
+ });
+
+ canvas.addEventListener('pointercancel',()=>{
+  pointerStart=null;
+  isDragging=false;
+ });
+
+ canvas.addEventListener('wheel',e=>{
+  e.preventDefault();
+  cameraDistance=Math.max(3,Math.min(18,cameraDistance+e.deltaY*0.008));
+  updateCamera();
+ },{passive:false});
 }
-window.addEventListener('resize',resize);
-resize();
 
-function animate(time){
+function resize3D() {
+ if(!renderer||!camera)return;
+
+ const width=sceneElement.clientWidth;
+ const height=sceneElement.clientHeight;
+
+ camera.aspect=width/height;
+ camera.updateProjectionMatrix();
+ renderer.setSize(width,height);
+}
+
+function animate() {
  requestAnimationFrame(animate);
- if(spinning&&selected>=0){
-  objects[selected].ry=(objects[selected].ry||0)+.7;
-  syncMesh(objects[selected]);
-  if(document.activeElement!==ry)ry.value=objects[selected].ry.toFixed(1);
- }
- controls.update();
- renderer.render(world,camera);
-}
-requestAnimationFrame(animate);
-select(-1);
-message('3D Studio ready. Choose a shape to begin.');
 
-Object.assign(window,{
- addObject,select,updateName,updateColor,updateTransform,setMode,
- turnLeft,turnRight,toggleSpin,duplicateObject,deleteObject,
- resetObject,clearScene,resetView,saveProject,loadProject,
- exportProject,lesson,challenge
-});
+ if(spinning) {
+  objects.forEach(item=>{
+   item.mesh.rotation.y+=0.01;
+  });
+ }
+
+ if(renderer&&scene3D&&camera) {
+  renderer.render(scene3D,camera);
+ }
+}
+
+function lesson(type) {
+ const lessons={
+  fundamentals:'3D design uses three dimensions: X, Y and Z. These represent width, height and depth. Different geometries create different 3D shapes.',
+  transform:'Move changes position. Rotate changes orientation. Scale changes dimensions. Select an object and experiment with the inspector.',
+  challenge:'Create a cylinder and a cone. Select the cone and change its Y position to 2. Change their colours and save your project.'
+ };
+
+ alert(lessons[type]);
+}
+
+function challenge() {
+ addObject('Cylinder');
+ addObject('Cone');
+
+ if(objects.length>=2) {
+  objects[objects.length-1].mesh.position.y=2;
+  select(objects.length-1);
+ }
+
+ message('Challenge started: create a tower using a cylinder and a cone.');
+}
+
+init3D();
 </script>
 </body>
 </html>
