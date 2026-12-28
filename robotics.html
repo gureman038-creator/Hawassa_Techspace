@@ -3,220 +3,518 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071426">
 <title>Robotics Studio | Hawassa TechSpace</title>
 
 <style>
-:root{
- --bg:#071426;--panel:#102139;--panel2:#172d48;
- --line:#29435f;--gold:#e9b949;--text:#edf4ff;
- --muted:#9bacc1;--green:#35c98b;--red:#ff7777;
+:root {
+  --bg:#071426;
+  --panel:#102139;
+  --panel2:#172d48;
+  --line:#29435f;
+  --gold:#e9b949;
+  --text:#edf4ff;
+  --muted:#9bacc1;
+  --green:#35c98b;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer;color:var(--text)}
-header{
- padding:14px 20px;background:#0b1a2d;border-bottom:1px solid var(--line);
- display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
 }
-.brand{font-weight:900;letter-spacing:1px}
-.brand small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav a,nav button{
- padding:10px 13px;border:1px solid var(--line);border-radius:8px;
- background:var(--panel2);color:var(--text);text-decoration:none;
- font-weight:bold;font-size:12px
+button,input {
+  font:inherit;
 }
-nav .home{background:var(--gold);color:#15243a;border-color:var(--gold)}
-main{max-width:1500px;margin:auto;padding:20px}
-h1{font-size:30px;margin:8px 0}
-.sub{color:var(--muted);font-size:13px;line-height:1.5}
-.layout{display:grid;grid-template-columns:230px minmax(0,1fr) 245px;gap:13px;margin-top:18px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
-h3{font-size:14px;margin:0 0 14px}
-.label{font-size:10px;color:var(--muted);font-weight:bold;letter-spacing:1px;margin:17px 0 9px}
-.component-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.comp-btn,.action,.tool{
- border:1px solid var(--line);background:var(--panel2);
- border-radius:8px;padding:10px 5px;font-size:11px;font-weight:bold
+button {
+  cursor:pointer;
+  color:var(--text);
 }
-.comp-btn:hover,.action:hover,.tool:hover{border-color:var(--gold)}
-.comp-btn span{display:block;font-size:21px;margin-bottom:5px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.action{padding:10px 5px}
-.primary{background:var(--gold);color:#15243a;border-color:var(--gold)}
-.danger{color:#ffaaaa}
-.stage-panel{padding:0;overflow:hidden}
-.toolbar{
- background:#0c1b2f;padding:10px;display:flex;justify-content:space-between;
- gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)
+header {
+  padding:14px 20px;
+  background:#0b1a2d;
+  border-bottom:2px solid var(--gold);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
 }
-.tools{display:flex;gap:6px;flex-wrap:wrap}
-.tool{padding:9px 12px}
-.tool.active{background:var(--gold);color:#15243a}
-#workbench{
- height:570px;position:relative;overflow:hidden;
- background-color:#0a1a2e;
- background-image:linear-gradient(#20375055 1px,transparent 1px),
- linear-gradient(90deg,#20375055 1px,transparent 1px);
- background-size:25px 25px;touch-action:pan-y
+.brand {
+  font-weight:900;
+  letter-spacing:1px;
 }
-#wireLayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.wire{stroke:#e9b949;stroke-width:3;fill:none;stroke-linecap:round}
-.wire-dot{fill:#e9b949}
-.component{
- position:absolute;z-index:2;transform:translate(-50%,-50%);
- min-width:90px;min-height:65px;padding:8px 10px;
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- gap:5px;border:1px solid #65809d;border-radius:9px;
- background:linear-gradient(145deg,#243c58,#101e32);
- box-shadow:0 6px 15px #0007;cursor:grab;user-select:none;
- touch-action:none
+.brand small {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
 }
-.component.selected{outline:2px solid var(--gold);outline-offset:3px}
-.component .symbol{font-size:27px;line-height:1}
-.component .comp-name{font-size:10px;font-weight:bold;text-align:center;max-width:115px;overflow-wrap:anywhere}
-.component .pins{position:absolute;bottom:-5px;left:12px;right:12px;display:flex;justify-content:space-around}
-.pin{width:8px;height:8px;border-radius:50%;background:#e9b949;border:1px solid #fff}
-.component.arduino{min-width:145px;min-height:110px;background:linear-gradient(145deg,#1d765e,#10463c)}
-.component.breadboard{min-width:145px;min-height:100px;background:linear-gradient(145deg,#e8e9e5,#aeb9c6);color:#17243a}
-.component.breadboard .comp-name{color:#17243a}
-.component.motor{background:linear-gradient(145deg,#5a6679,#29384d)}
-.component.sensor{background:linear-gradient(145deg,#355d82,#172d48)}
-.component.power{background:linear-gradient(145deg,#8d4b45,#4c2828)}
-.status{
- padding:10px 12px;border-top:1px solid var(--line);
- color:var(--muted);font-size:11px;line-height:1.5;background:#0c1b2f
+nav {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
 }
-.field{margin-bottom:12px}
-.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
-.field input,.field select{
- width:100%;background:#09192b;color:white;
- border:1px solid var(--line);border-radius:7px;padding:9px
+nav a,nav button {
+  padding:10px 13px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--panel2);
+  color:var(--text);
+  text-decoration:none;
+  font-weight:bold;
+  font-size:12px;
 }
-.empty{color:var(--muted);font-size:12px;line-height:1.6}
-.object-list{max-height:170px;overflow:auto}
-.object-item{
- padding:9px;margin-bottom:6px;border:1px solid var(--line);
- border-radius:7px;font-size:12px;cursor:pointer
+nav .home {
+  background:var(--gold);
+  color:#15243a;
+  border-color:var(--gold);
 }
-.object-item.selected{border-color:var(--gold);background:#243751}
-.help-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
-.help-card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:15px}
-.help-card h3{margin-bottom:8px}
-.help-card p{color:var(--muted);font-size:12px;line-height:1.6}
-footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
-@media(max-width:1000px){.layout{grid-template-columns:200px minmax(0,1fr)}.inspector{grid-column:1/-1}}
-@media(max-width:650px){
- main{padding:12px}
- header{align-items:flex-start;flex-direction:column}
- nav{width:100%}
- nav a,nav button{flex:1;text-align:center;padding:9px 5px;font-size:11px}
- .layout{grid-template-columns:1fr}
- .stage-panel{grid-row:1}
- #workbench{height:490px}
- .inspector{grid-column:auto}
- .help-grid{grid-template-columns:1fr}
+main {
+  max-width:1500px;
+  margin:auto;
+  padding:20px;
+}
+h1 {
+  font-size:29px;
+  margin:8px 0;
+}
+h3 {
+  font-size:14px;
+  margin:0 0 14px;
+}
+.sub {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.6;
+}
+.layout {
+  display:grid;
+  grid-template-columns:230px minmax(0,1fr) 245px;
+  gap:13px;
+  margin-top:20px;
+}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:14px;
+  min-width:0;
+}
+.label {
+  font-size:10px;
+  color:var(--muted);
+  font-weight:bold;
+  letter-spacing:1px;
+  margin:17px 0 9px;
+}
+.component-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+}
+.comp-btn,.action,.tool {
+  border:1px solid var(--line);
+  background:var(--panel2);
+  border-radius:8px;
+  padding:10px 5px;
+  font-size:11px;
+  font-weight:bold;
+}
+.comp-btn:hover,.action:hover,.tool:hover {
+  border-color:var(--gold);
+}
+.comp-btn span {
+  display:block;
+  font-size:21px;
+  margin-bottom:5px;
+}
+.actions {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+}
+.primary {
+  background:var(--gold);
+  color:#15243a;
+  border-color:var(--gold);
+}
+.danger {
+  color:#ffaaaa;
+}
+.stage-panel {
+  padding:0;
+  overflow:hidden;
+}
+.toolbar {
+  background:#0c1b2f;
+  padding:10px;
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  border-bottom:1px solid var(--line);
+}
+.tools {
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.tool {
+  padding:9px 12px;
+}
+.tool.active {
+  background:var(--gold);
+  color:#15243a;
+}
+
+/* IMPORTANT VISUALIZATION FIX */
+#workbench {
+  height:570px;
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  background-color:#0a1a2e;
+  background-image:
+    linear-gradient(#20375055 1px,transparent 1px),
+    linear-gradient(90deg,#20375055 1px,transparent 1px);
+  background-size:25px 25px;
+  touch-action:none;
+}
+#wireLayer {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+  overflow:visible;
+}
+#componentLayer {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:2;
+  pointer-events:none;
+}
+.component {
+  position:absolute;
+  transform:translate(-50%,-50%);
+  min-width:90px;
+  min-height:65px;
+  padding:8px 10px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  border:1px solid #65809d;
+  border-radius:9px;
+  background:linear-gradient(145deg,#243c58,#101e32);
+  box-shadow:0 6px 15px #0007;
+  cursor:grab;
+  user-select:none;
+  touch-action:none;
+  pointer-events:auto;
+}
+.component:active {
+  cursor:grabbing;
+}
+.component.selected {
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+}
+.component .symbol {
+  font-size:27px;
+  line-height:1;
+}
+.component .comp-name {
+  font-size:10px;
+  font-weight:bold;
+  text-align:center;
+  max-width:115px;
+  overflow-wrap:anywhere;
+}
+.component .comp-value {
+  color:#b9cbe0;
+  font-size:9px;
+  text-align:center;
+  max-width:120px;
+}
+.component.arduino {
+  min-width:145px;
+  min-height:110px;
+  background:linear-gradient(145deg,#1d765e,#10463c);
+}
+.component.breadboard {
+  min-width:145px;
+  min-height:100px;
+  background:linear-gradient(145deg,#e8e9e5,#aeb9c6);
+  color:#17243a;
+}
+.component.breadboard .comp-name,
+.component.breadboard .comp-value {
+  color:#17243a;
+}
+.component.motor {
+  background:linear-gradient(145deg,#5a6679,#29384d);
+}
+.component.sensor {
+  background:linear-gradient(145deg,#355d82,#172d48);
+}
+.component.power {
+  background:linear-gradient(145deg,#8d4b45,#4c2828);
+}
+.wire {
+  stroke:var(--gold);
+  stroke-width:3;
+  fill:none;
+  stroke-linecap:round;
+}
+.wire-dot {
+  fill:var(--gold);
+}
+.status {
+  padding:10px 12px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.5;
+  background:#0c1b2f;
+}
+.field {
+  margin-bottom:12px;
+}
+.field label {
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:6px;
+}
+.field input {
+  width:100%;
+  background:#09192b;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:9px;
+}
+.empty {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+.object-list {
+  max-height:170px;
+  overflow:auto;
+}
+.object-item {
+  padding:9px;
+  margin-bottom:6px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  font-size:12px;
+  cursor:pointer;
+}
+.object-item.selected {
+  border-color:var(--gold);
+  background:#243751;
+}
+.help-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:20px;
+}
+.help-card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:15px;
+}
+.help-card h3 {
+  margin-bottom:8px;
+}
+.help-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+footer {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:11px;
+}
+[hidden] {
+  display:none !important;
+}
+@media(max-width:1000px) {
+  .layout {
+    grid-template-columns:200px minmax(0,1fr);
+  }
+  .inspector {
+    grid-column:1/-1;
+  }
+}
+@media(max-width:650px) {
+  main { padding:12px; }
+  header {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+  nav { width:100%; }
+  nav a,nav button {
+    flex:1;
+    text-align:center;
+    padding:9px 5px;
+    font-size:11px;
+  }
+  .layout { grid-template-columns:1fr; }
+  .stage-panel { grid-row:1; }
+  #workbench { height:490px; }
+  .inspector { grid-column:auto; }
+  .help-grid { grid-template-columns:1fr; }
 }
 </style>
 </head>
 
 <body>
+
 <header>
- <div class="brand">◆ HAWASSA TECHSPACE<small>ROBOTICS STUDIO</small></div>
- <nav>
-  <a class="home" href="index.html">⌂ Home</a>
-  <a href="learn.html">Learning Dashboard</a>
-  <button onclick="saveProject()">Save Project</button>
-  <button onclick="exportProject()">Export</button>
- </nav>
+  <div class="brand">
+    ◆ HAWASSA TECHSPACE
+    <small>ROBOTICS ENGINEERING STUDIO</small>
+  </div>
+  <nav>
+    <a class="home" href="index.html">⌂ Home</a>
+    <a href="learn.html">Learning Dashboard</a>
+    <button onclick="saveProject()">Save Project</button>
+    <button onclick="exportProject()">Export</button>
+  </nav>
 </header>
 
 <main>
 <h1>Robotics Engineering Lab</h1>
-<p class="sub">Explore electronic components, build circuit layouts, and practise connecting a robotics system.</p>
+<p class="sub">
+  Explore electronic components, build circuit layouts,
+  and practise connecting a robotics system.
+</p>
 
 <div class="layout">
 
+<!-- COMPONENT LIBRARY -->
 <aside class="panel">
 <h3>Component Library</h3>
 
 <div class="label">CONTROL BOARDS</div>
 <div class="component-grid">
-<button class="comp-btn" onclick="addComponent('Arduino')"><span>▣</span>Arduino Uno</button>
-<button class="comp-btn" onclick="addComponent('Breadboard')"><span>▤</span>Breadboard</button>
+  <button class="comp-btn" onclick="addComponent('Arduino')"><span>▣</span>Arduino Uno</button>
+  <button class="comp-btn" onclick="addComponent('Breadboard')"><span>▤</span>Breadboard</button>
 </div>
 
 <div class="label">BASIC ELECTRONICS</div>
 <div class="component-grid">
-<button class="comp-btn" onclick="addComponent('LED')"><span>💡</span>LED</button>
-<button class="comp-btn" onclick="addComponent('Resistor')"><span>〰</span>Resistor</button>
-<button class="comp-btn" onclick="addComponent('Capacitor')"><span>║</span>Capacitor</button>
-<button class="comp-btn" onclick="addComponent('Diode')"><span>▷</span>Diode</button>
-<button class="comp-btn" onclick="addComponent('Transistor')"><span>♧</span>Transistor</button>
-<button class="comp-btn" onclick="addComponent('Relay')"><span>◉</span>Relay</button>
-<button class="comp-btn" onclick="addComponent('Switch')"><span>⏻</span>Switch</button>
-<button class="comp-btn" onclick="addComponent('Potentiometer')"><span>◌</span>Potentiometer</button>
+  <button class="comp-btn" onclick="addComponent('LED')"><span>💡</span>LED</button>
+  <button class="comp-btn" onclick="addComponent('Resistor')"><span>〰</span>Resistor</button>
+  <button class="comp-btn" onclick="addComponent('Capacitor')"><span>║</span>Capacitor</button>
+  <button class="comp-btn" onclick="addComponent('Diode')"><span>▷</span>Diode</button>
+  <button class="comp-btn" onclick="addComponent('Transistor')"><span>♧</span>Transistor</button>
+  <button class="comp-btn" onclick="addComponent('Relay')"><span>◉</span>Relay</button>
+  <button class="comp-btn" onclick="addComponent('Switch')"><span>⏻</span>Switch</button>
+  <button class="comp-btn" onclick="addComponent('Potentiometer')"><span>◌</span>Potentiometer</button>
 </div>
 
 <div class="label">ROBOTICS COMPONENTS</div>
 <div class="component-grid">
-<button class="comp-btn" onclick="addComponent('DC Motor')"><span>⚙</span>DC Motor</button>
-<button class="comp-btn" onclick="addComponent('Servo')"><span>🔧</span>Servo Motor</button>
-<button class="comp-btn" onclick="addComponent('Ultrasonic')"><span>◉</span>Ultrasonic</button>
-<button class="comp-btn" onclick="addComponent('Buzzer')"><span>♫</span>Buzzer</button>
-<button class="comp-btn" onclick="addComponent('LCD')"><span>▣</span>LCD Display</button>
-<button class="comp-btn" onclick="addComponent('LDR Sensor')"><span>☼</span>Light Sensor</button>
+  <button class="comp-btn" onclick="addComponent('DC Motor')"><span>⚙</span>DC Motor</button>
+  <button class="comp-btn" onclick="addComponent('Servo')"><span>🔧</span>Servo Motor</button>
+  <button class="comp-btn" onclick="addComponent('Ultrasonic')"><span>◉</span>Ultrasonic</button>
+  <button class="comp-btn" onclick="addComponent('Buzzer')"><span>♫</span>Buzzer</button>
+  <button class="comp-btn" onclick="addComponent('LCD')"><span>▣</span>LCD Display</button>
+  <button class="comp-btn" onclick="addComponent('LDR Sensor')"><span>☼</span>Light Sensor</button>
 </div>
 
 <div class="label">POWER SUPPLY</div>
 <div class="component-grid">
-<button class="comp-btn" onclick="addComponent('Battery')"><span>▣</span>Battery</button>
-<button class="comp-btn" onclick="addComponent('Regulator')"><span>▤</span>Regulator</button>
+  <button class="comp-btn" onclick="addComponent('Battery')"><span>🔋</span>Battery</button>
+  <button class="comp-btn" onclick="addComponent('Regulator')"><span>▤</span>Regulator</button>
 </div>
 
 <div class="label">PROJECT ACTIONS</div>
 <div class="actions">
-<button class="action primary" onclick="saveProject()">Save</button>
-<button class="action" onclick="loadProject()">Load</button>
-<button class="action" onclick="exportProject()">Download</button>
-<button class="action danger" onclick="clearAll()">Clear all</button>
+  <button class="action primary" onclick="saveProject()">Save</button>
+  <button class="action" onclick="loadProject()">Load</button>
+  <button class="action" onclick="exportProject()">Download</button>
+  <button class="action danger" onclick="clearAll()">Clear all</button>
 </div>
-<div id="message" class="empty">Robotics lab ready.</div>
+
+<div id="message" class="empty" style="margin-top:12px">
+  Robotics lab ready.
+</div>
 </aside>
 
+<!-- VISUALIZATION WORKBENCH -->
 <section class="panel stage-panel">
- <div class="toolbar">
-  <div class="tools">
-   <button id="selectTool" class="tool active" onclick="setTool('select')">Select / Move</button>
-   <button id="wireTool" class="tool" onclick="setTool('wire')">＋ Connect Wire</button>
+  <div class="toolbar">
+    <div class="tools">
+      <button id="selectTool" class="tool active" onclick="setTool('select')">
+        Select / Move
+      </button>
+      <button id="wireTool" class="tool" onclick="setTool('wire')">
+        + Connect Wire
+      </button>
+    </div>
+    <div class="tools">
+      <button class="tool" onclick="deleteSelected()">Delete Part</button>
+      <button class="tool" onclick="deleteWire()">Delete Wire</button>
+      <button class="tool" onclick="resetBoard()">Reset Layout</button>
+    </div>
   </div>
-  <div class="tools">
-   <button class="tool" onclick="deleteWire()">Delete Wire</button>
-   <button class="tool" onclick="resetBoard()">Reset View</button>
+
+  <div id="workbench">
+    <svg id="wireLayer"></svg>
+    <div id="componentLayer"></div>
   </div>
- </div>
- <div id="workbench">
-  <svg id="wireLayer"></svg>
-  <div id="componentLayer"></div>
- </div>
- <div class="status" id="instruction">Select / Move: drag components around the workbench. Choose Connect Wire and tap two components to connect them.</div>
+
+  <div class="status" id="instruction">
+    Select a component to move it. Choose Connect Wire and tap two components to connect them.
+  </div>
 </section>
 
+<!-- INSPECTOR -->
 <aside class="panel inspector">
 <h3>Component Inspector</h3>
-<div id="noSelection" class="empty">Select a component to edit its properties.</div>
-<div id="properties" hidden>
- <div class="field"><label>Component name</label><input id="compName"></div>
- <div class="field"><label>Component value / specification</label><input id="compValue" placeholder="e.g. 220 ohm"></div>
- <div class="field"><label>Component colour</label><input id="compColor" type="color" value="#e9b949"></div>
- <button class="action primary" style="width:100%" onclick="applyProperties()">Apply changes</button>
+
+<div id="noSelection" class="empty">
+  Select a component to edit its properties.
 </div>
+
+<div id="properties" hidden>
+  <div class="field">
+    <label>Component name</label>
+    <input id="compName">
+  </div>
+  <div class="field">
+    <label>Component value / specification</label>
+    <input id="compValue" placeholder="e.g. 220 ohm">
+  </div>
+  <div class="field">
+    <label>Component colour</label>
+    <input id="compColor" type="color" value="#e9b949">
+  </div>
+  <button class="action primary" style="width:100%" onclick="applyProperties()">
+    Apply changes
+  </button>
+</div>
+
 <div class="label">CIRCUIT COMPONENTS</div>
 <div id="objectList" class="object-list"></div>
 <p id="count" class="empty">0 components added.</p>
+
 <div class="label">CONNECTIONS</div>
 <p id="wireCount" class="empty">0 wire connections.</p>
 </aside>
@@ -225,325 +523,445 @@ footer{text-align:center;padding:25px;color:var(--muted);font-size:11px}
 
 <div class="label">ROBOTICS LEARNING CENTRE</div>
 <div class="help-grid">
- <article class="help-card">
-  <h3>01 · Electronic Components</h3>
-  <p>Learn the purpose of LEDs, resistors, capacitors, transistors, sensors and other electronic components.</p>
-  <button class="action" onclick="showLesson('components')">Learn more</button>
- </article>
- <article class="help-card">
-  <h3>02 · Circuit Connections</h3>
-  <p>Practise arranging components and drawing connections between them. Understand the importance of polarity and circuit paths.</p>
-  <button class="action" onclick="showLesson('circuits')">Learn more</button>
- </article>
- <article class="help-card">
-  <h3>03 · Robotics Challenge</h3>
-  <p>Create a simple obstacle-detection robot layout using an Arduino, ultrasonic sensor, motor and battery.</p>
-  <button class="action" onclick="startChallenge()">Start challenge</button>
- </article>
+  <article class="help-card">
+    <h3>01 · Electronic Components</h3>
+    <p>Learn the purpose of LEDs, resistors, capacitors, transistors, sensors and other electronic components.</p>
+    <button class="action" onclick="showLesson('components')">Learn more</button>
+  </article>
+
+  <article class="help-card">
+    <h3>02 · Circuit Connections</h3>
+    <p>Practise arranging components and drawing connections between them. Understand circuit paths.</p>
+    <button class="action" onclick="showLesson('circuits')">Learn more</button>
+  </article>
+
+  <article class="help-card">
+    <h3>03 · Robotics Challenge</h3>
+    <p>Create an obstacle-detection robot layout using an Arduino, ultrasonic sensor, motor and battery.</p>
+    <button class="action" onclick="startChallenge()">Start challenge</button>
+  </article>
 </div>
 </main>
 
-<footer>HAWASSA TECHSPACE · LEARN TODAY. BUILD TOMORROW.</footer>
+<footer>
+  HAWASSA TECHSPACE · LEARN TODAY. BUILD TOMORROW.
+</footer>
 
 <script>
-const definitions={
- 'Arduino':{icon:'▣',value:'Microcontroller board',className:'arduino'},
- 'Breadboard':{icon:'▤',value:'Solderless prototyping board',className:'breadboard'},
- 'LED':{icon:'💡',value:'Light emitting diode',className:''},
- 'Resistor':{icon:'〰',value:'220 ohm',className:''},
- 'Capacitor':{icon:'║',value:'100 µF',className:''},
- 'Diode':{icon:'▷',value:'Rectifier diode',className:''},
- 'Transistor':{icon:'♧',value:'NPN transistor',className:''},
- 'Relay':{icon:'◉',value:'5V relay',className:''},
- 'Switch':{icon:'⏻',value:'SPST switch',className:''},
- 'Potentiometer':{icon:'◌',value:'10 kΩ',className:''},
- 'DC Motor':{icon:'⚙',value:'DC motor',className:'motor'},
- 'Servo':{icon:'🔧',value:'Servo motor',className:'motor'},
- 'Ultrasonic':{icon:'◉',value:'HC-SR04 distance sensor',className:'sensor'},
- 'Buzzer':{icon:'♫',value:'5V buzzer',className:''},
- 'LCD':{icon:'▣',value:'16x2 LCD display',className:'sensor'},
- 'LDR Sensor':{icon:'☼',value:'Light dependent resistor',className:'sensor'},
- 'Battery':{icon:'▣',value:'9V battery',className:'power'},
- 'Regulator':{icon:'▤',value:'Voltage regulator',className:'power'}
+const definitions = {
+  Arduino:{icon:'▣',value:'Microcontroller board',className:'arduino'},
+  Breadboard:{icon:'▤',value:'Solderless prototyping board',className:'breadboard'},
+  LED:{icon:'💡',value:'Light emitting diode',className:''},
+  Resistor:{icon:'〰',value:'220 ohm',className:''},
+  Capacitor:{icon:'║',value:'100 µF',className:''},
+  Diode:{icon:'▷',value:'Rectifier diode',className:''},
+  Transistor:{icon:'♧',value:'NPN transistor',className:''},
+  Relay:{icon:'◉',value:'5V relay',className:''},
+  Switch:{icon:'⏻',value:'SPST switch',className:''},
+  Potentiometer:{icon:'◌',value:'10 kΩ',className:''},
+  'DC Motor':{icon:'⚙',value:'DC motor',className:'motor'},
+  Servo:{icon:'🔧',value:'Servo motor',className:'motor'},
+  Ultrasonic:{icon:'◉',value:'HC-SR04 distance sensor',className:'sensor'},
+  Buzzer:{icon:'♫',value:'5V buzzer',className:''},
+  LCD:{icon:'▣',value:'16x2 LCD display',className:'sensor'},
+  'LDR Sensor':{icon:'☼',value:'Light dependent resistor',className:'sensor'},
+  Battery:{icon:'🔋',value:'9V battery',className:'power'},
+  Regulator:{icon:'▤',value:'Voltage regulator',className:'power'}
 };
 
-let components=[];
-let wires=[];
-let selected=null;
-let tool='select';
-let pendingWire=null;
-let nextId=1;
-let dragInfo=null;
+let components = [];
+let wires = [];
+let selected = null;
+let tool = 'select';
+let pendingWire = null;
+let nextId = 1;
+let dragInfo = null;
 
-const stage=document.getElementById('workbench');
-const layer=document.getElementById('componentLayer');
-const svg=document.getElementById('wireLayer');
+const stage = document.getElementById('workbench');
+const layer = document.getElementById('componentLayer');
+const svg = document.getElementById('wireLayer');
 
-function say(text){document.getElementById('message').textContent=text}
-function addComponent(type){
- const def=definitions[type];
- if(!def)return;
- const item={
-  id:nextId++,type,name:type,value:def.value,
-  color:'#e9b949',
-  x:25+(components.length%4)*15,
-  y:25+(Math.floor(components.length/4)%4)*16
- };
- components.push(item);
- selected=item.id;
- draw();
- say(type+' added to workbench');
+function say(message) {
+  document.getElementById('message').textContent = message;
 }
 
-function getComponent(id){return components.find(c=>c.id===id)}
-function setTool(value){
- tool=value;
- pendingWire=null;
- document.getElementById('selectTool').classList.toggle('active',tool==='select');
- document.getElementById('wireTool').classList.toggle('active',tool==='wire');
- document.getElementById('instruction').textContent=
- tool==='wire'
- ?'Connect Wire: tap one component, then tap another component to connect them.'
- :'Select / Move: drag components around the workbench.';
- say(tool==='wire'?'Wire connection mode enabled':'Selection mode enabled');
+function getComponent(id) {
+  return components.find(c => c.id === id);
 }
 
-function draw(){
- layer.innerHTML='';
- components.forEach(item=>{
-  const el=document.createElement('div');
-  el.className='component '+(definitions[item.type].className||'')+(item.id===selected?' selected':'');
-  el.style.left=item.x+'%';
-  el.style.top=item.y+'%';
-  el.dataset.id=item.id;
+function addComponent(type) {
+  const def = definitions[type];
+  if (!def) return;
 
-  const icon=document.createElement('div');
-  icon.className='symbol';
-  icon.textContent=definitions[item.type].icon;
-  const name=document.createElement('div');
-  name.className='comp-name';
-  name.textContent=item.name;
-  const pins=document.createElement('div');
-  pins.className='pins';
-  pins.innerHTML='<span class="pin"></span><span class="pin"></span>';
+  const item = {
+    id:nextId++,
+    type,
+    name:type,
+    value:def.value,
+    color:'#e9b949',
+    x:25 + (components.length % 4) * 15,
+    y:25 + (Math.floor(components.length / 4) % 4) * 16
+  };
 
-  el.append(icon,name,pins);
-  el.addEventListener('pointerdown',e=>componentPointerDown(e,item.id));
-  el.addEventListener('click',e=>{
-   e.stopPropagation();
-   if(tool==='wire')wireClick(item.id);
-   else selectComponent(item.id);
-  });
-  layer.appendChild(el);
- });
- drawWires();
- drawList();
- drawInspector();
-}
-
-function drawWires(){
- svg.innerHTML='';
- const width=stage.clientWidth;
- const height=stage.clientHeight;
- svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
- wires.forEach((wire,index)=>{
-  const a=getComponent(wire.from);
-  const b=getComponent(wire.to);
-  if(!a||!b)return;
-  const x1=a.x/100*width,y1=a.y/100*height;
-  const x2=b.x/100*width,y2=b.y/100*height;
-  const mid=(x1+x2)/2;
-  const line=document.createElementNS('http://www.w3.org/2000/svg','path');
-  line.setAttribute('d',`M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`);
-  line.setAttribute('class','wire');
-  svg.appendChild(line);
-  [ [x1,y1],[x2,y2] ].forEach(point=>{
-   const dot=document.createElementNS('http://www.w3.org/2000/svg','circle');
-   dot.setAttribute('cx',point[0]);dot.setAttribute('cy',point[1]);
-   dot.setAttribute('r','4');dot.setAttribute('class','wire-dot');
-   svg.appendChild(dot);
-  });
- });
- document.getElementById('wireCount').textContent=wires.length+' wire connection(s).';
-}
-
-function drawList(){
- const list=document.getElementById('objectList');
- list.innerHTML='';
- components.forEach(item=>{
-  const el=document.createElement('div');
-  el.className='object-item'+(item.id===selected?' selected':'');
-  el.textContent=definitions[item.type].icon+'  '+item.name;
-  el.onclick=()=>selectComponent(item.id);
-  list.appendChild(el);
- });
- document.getElementById('count').textContent=components.length+' component(s) added.';
-}
-
-function drawInspector(){
- const item=getComponent(selected);
- document.getElementById('noSelection').hidden=!!item;
- document.getElementById('properties').hidden=!item;
- if(!item)return;
- document.getElementById('compName').value=item.name;
- document.getElementById('compValue').value=item.value;
- document.getElementById('compColor').value=item.color;
-}
-
-function selectComponent(id){
- selected=id;
- draw();
-}
-function applyProperties(){
- const item=getComponent(selected);
- if(!item)return;
- item.name=document.getElementById('compName').value.trim()||item.type;
- item.value=document.getElementById('compValue').value;
- item.color=document.getElementById('compColor').value;
- draw();
- say('Component properties updated');
-}
-
-function wireClick(id){
- if(pendingWire===null){
-  pendingWire=id;
-  selected=id;
+  components.push(item);
+  selected = item.id;
   draw();
-  say('First component selected. Now choose the second component.');
-  return;
- }
- if(pendingWire===id){
-  pendingWire=null;
-  say('Choose a different component.');
-  return;
- }
- const exists=wires.some(w=>
-  (w.from===pendingWire&&w.to===id)||(w.from===id&&w.to===pendingWire)
- );
- if(exists){
-  say('These components are already connected.');
- }else{
-  wires.push({from:pendingWire,to:id});
-  say('Wire connection created.');
- }
- pendingWire=null;
- selected=id;
- draw();
+  say(type + ' added to workbench.');
 }
 
-function componentPointerDown(e,id){
- if(tool==='wire')return;
- if(e.button!==0)return;
- const item=getComponent(id);
- if(!item)return;
- selected=id;
- const rect=stage.getBoundingClientRect();
- dragInfo={
-  id,
-  startX:e.clientX,
-  startY:e.clientY,
-  originalX:item.x,
-  originalY:item.y,
-  width:rect.width,
-  height:rect.height,
-  moved:false
- };
- e.currentTarget.setPointerCapture(e.pointerId);
- draw();
- e.preventDefault();
+function setTool(value) {
+  tool = value;
+  pendingWire = null;
+
+  document.getElementById('selectTool').classList.toggle('active',tool === 'select');
+  document.getElementById('wireTool').classList.toggle('active',tool === 'wire');
+
+  document.getElementById('instruction').textContent =
+    tool === 'wire'
+    ? 'Connect Wire: tap one component, then tap another component.'
+    : 'Select / Move: drag components around the workbench.';
+
+  say(tool === 'wire' ? 'Wire connection mode enabled.' : 'Selection mode enabled.');
 }
 
-stage.addEventListener('pointermove',e=>{
- if(!dragInfo)return;
- const item=getComponent(dragInfo.id);
- if(!item)return;
- const dx=(e.clientX-dragInfo.startX)/dragInfo.width*100;
- const dy=(e.clientY-dragInfo.startY)/dragInfo.height*100;
- if(Math.abs(dx)+Math.abs(dy)>0.3)dragInfo.moved=true;
- item.x=Math.max(5,Math.min(95,dragInfo.originalX+dx));
- item.y=Math.max(8,Math.min(92,dragInfo.originalY+dy));
- const el=layer.querySelector(`[data-id="${item.id}"]`);
- if(el){el.style.left=item.x+'%';el.style.top=item.y+'%'}
- drawWires();
+function draw() {
+  layer.innerHTML = '';
+
+  components.forEach(item => {
+    const def = definitions[item.type];
+    if (!def) return;
+
+    const el = document.createElement('div');
+    el.className = 'component ' + (def.className || '') +
+      (item.id === selected ? ' selected' : '');
+
+    el.style.left = item.x + '%';
+    el.style.top = item.y + '%';
+    el.style.borderColor = item.color;
+    el.dataset.id = item.id;
+
+    const icon = document.createElement('div');
+    icon.className = 'symbol';
+    icon.textContent = def.icon;
+
+    const name = document.createElement('div');
+    name.className = 'comp-name';
+    name.textContent = item.name;
+
+    const value = document.createElement('div');
+    value.className = 'comp-value';
+    value.textContent = item.value;
+
+    el.append(icon,name,value);
+    layer.appendChild(el);
+  });
+
+  drawWires();
+  drawList();
+  drawInspector();
+}
+
+function drawWires() {
+  svg.innerHTML = '';
+
+  const width = stage.clientWidth;
+  const height = stage.clientHeight;
+
+  svg.setAttribute('viewBox',`0 0 ${width} ${height}`);
+
+  wires.forEach(wire => {
+    const a = getComponent(wire.from);
+    const b = getComponent(wire.to);
+    if (!a || !b) return;
+
+    const x1 = a.x / 100 * width;
+    const y1 = a.y / 100 * height;
+    const x2 = b.x / 100 * width;
+    const y2 = b.y / 100 * height;
+    const mid = (x1 + x2) / 2;
+
+    const line = document.createElementNS('http://www.w3.org/2000/svg','path');
+    line.setAttribute('d',`M ${x1} ${y1} C ${mid} ${y1}, ${mid} ${y2}, ${x2} ${y2}`);
+    line.setAttribute('class','wire');
+    svg.appendChild(line);
+
+    [[x1,y1],[x2,y2]].forEach(point => {
+      const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.setAttribute('cx',point[0]);
+      dot.setAttribute('cy',point[1]);
+      dot.setAttribute('r','4');
+      dot.setAttribute('class','wire-dot');
+      svg.appendChild(dot);
+    });
+  });
+
+  document.getElementById('wireCount').textContent =
+    wires.length + ' wire connection(s).';
+}
+
+function drawList() {
+  const list = document.getElementById('objectList');
+  list.innerHTML = '';
+
+  components.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'object-item' +
+      (item.id === selected ? ' selected' : '');
+    el.textContent = definitions[item.type].icon + '  ' + item.name;
+    el.onclick = () => selectComponent(item.id);
+    list.appendChild(el);
+  });
+
+  document.getElementById('count').textContent =
+    components.length + ' component(s) added.';
+}
+
+function drawInspector() {
+  const item = getComponent(selected);
+
+  document.getElementById('noSelection').hidden = !!item;
+  document.getElementById('properties').hidden = !item;
+
+  if (!item) return;
+
+  document.getElementById('compName').value = item.name;
+  document.getElementById('compValue').value = item.value;
+  document.getElementById('compColor').value = item.color;
+}
+
+function selectComponent(id) {
+  selected = id;
+  draw();
+}
+
+function applyProperties() {
+  const item = getComponent(selected);
+  if (!item) return;
+
+  item.name = document.getElementById('compName').value.trim() || item.type;
+  item.value = document.getElementById('compValue').value;
+  item.color = document.getElementById('compColor').value;
+
+  draw();
+  say('Component properties updated.');
+}
+
+function wireClick(id) {
+  if (pendingWire === null) {
+    pendingWire = id;
+    selected = id;
+    draw();
+    say('First component selected. Choose the second component.');
+    return;
+  }
+
+  if (pendingWire === id) {
+    pendingWire = null;
+    say('Choose a different component.');
+    return;
+  }
+
+  const exists = wires.some(w =>
+    (w.from === pendingWire && w.to === id) ||
+    (w.from === id && w.to === pendingWire)
+  );
+
+  if (exists) {
+    say('These components are already connected.');
+  } else {
+    wires.push({from:pendingWire,to:id});
+    say('Wire connection created.');
+  }
+
+  pendingWire = null;
+  selected = id;
+  draw();
+}
+
+/* Pointer handling: components stay inside the workbench */
+layer.addEventListener('pointerdown', e => {
+  const el = e.target.closest('.component');
+  if (!el) return;
+
+  e.preventDefault();
+  const id = Number(el.dataset.id);
+
+  if (tool === 'wire') {
+    wireClick(id);
+    return;
+  }
+
+  const item = getComponent(id);
+  if (!item) return;
+
+  selected = id;
+
+  dragInfo = {
+    id,
+    startX:e.clientX,
+    startY:e.clientY,
+    originalX:item.x,
+    originalY:item.y,
+    width:stage.clientWidth,
+    height:stage.clientHeight,
+    moved:false
+  };
+
+  draw();
 });
-function endDrag(){dragInfo=null}
+
+stage.addEventListener('pointermove', e => {
+  if (!dragInfo) return;
+
+  const item = getComponent(dragInfo.id);
+  if (!item) return;
+
+  const dx = (e.clientX - dragInfo.startX) / dragInfo.width * 100;
+  const dy = (e.clientY - dragInfo.startY) / dragInfo.height * 100;
+
+  if (Math.abs(dx) + Math.abs(dy) > 0.3) {
+    dragInfo.moved = true;
+  }
+
+  item.x = Math.max(5,Math.min(95,dragInfo.originalX + dx));
+  item.y = Math.max(8,Math.min(92,dragInfo.originalY + dy));
+
+  const el = layer.querySelector(`[data-id="${item.id}"]`);
+  if (el) {
+    el.style.left = item.x + '%';
+    el.style.top = item.y + '%';
+  }
+
+  drawWires();
+});
+
+function endDrag() {
+  if (!dragInfo) return;
+  const moved = dragInfo.moved;
+  dragInfo = null;
+  if (moved) draw();
+}
+
 stage.addEventListener('pointerup',endDrag);
 stage.addEventListener('pointercancel',endDrag);
 
-function deleteSelected(){
- if(selected===null)return say('Select a component first');
- components=components.filter(c=>c.id!==selected);
- wires=wires.filter(w=>w.from!==selected&&w.to!==selected);
- selected=null;pendingWire=null;draw();say('Component deleted');
+function deleteSelected() {
+  if (selected === null) return say('Select a component first.');
+
+  components = components.filter(c => c.id !== selected);
+  wires = wires.filter(w => w.from !== selected && w.to !== selected);
+  selected = null;
+  pendingWire = null;
+  draw();
+  say('Component deleted.');
 }
-function deleteWire(){
- if(!wires.length)return say('There are no wires to delete');
- wires.pop();draw();say('Last wire connection deleted');
+
+function deleteWire() {
+  if (!wires.length) return say('There are no wires to delete.');
+
+  wires.pop();
+  draw();
+  say('Last wire connection deleted.');
 }
-function clearAll(){
- if(!confirm('Remove all components and connections?'))return;
- components=[];wires=[];selected=null;pendingWire=null;
- draw();say('Workbench cleared');
+
+function clearAll() {
+  if (!confirm('Remove all components and connections?')) return;
+
+  components = [];
+  wires = [];
+  selected = null;
+  pendingWire = null;
+  draw();
+  say('Workbench cleared.');
 }
-function resetBoard(){
- components.forEach((c,i)=>{c.x=25+(i%4)*15;c.y=25+(Math.floor(i/4)%4)*16});
- draw();say('Component layout reset');
+
+function resetBoard() {
+  components.forEach((c,i) => {
+    c.x = 25 + (i % 4) * 15;
+    c.y = 25 + (Math.floor(i / 4) % 4) * 16;
+  });
+
+  draw();
+  say('Component layout reset.');
 }
-function startChallenge(){
- addComponent('Arduino');
- addComponent('Ultrasonic');
- addComponent('DC Motor');
- addComponent('Battery');
- say('Challenge: arrange the components and connect them with wires.');
+
+function startChallenge() {
+  addComponent('Arduino');
+  addComponent('Ultrasonic');
+  addComponent('DC Motor');
+  addComponent('Battery');
+
+  say('Challenge: arrange the components and connect them with wires.');
 }
-function showLesson(topic){
- const lessons={
-  components:'LEDs produce light. Resistors limit current. Capacitors store electrical charge. Transistors can act as electronic switches. Sensors detect changes in the environment. Motors convert electrical energy into movement.',
-  circuits:'A circuit needs a suitable power source and a complete electrical path. Always check component polarity, voltage ratings, and current requirements. The drawn wires in this learning studio represent visual connections only; they do not simulate electrical behaviour.'
- };
- alert(lessons[topic]);
+
+function showLesson(topic) {
+  const lessons = {
+    components:
+      'LEDs produce light. Resistors limit current. Capacitors store electrical charge. Transistors can act as electronic switches. Sensors detect changes in the environment. Motors convert electrical energy into movement.',
+    circuits:
+      'A circuit needs a suitable power source and a complete electrical path. Always check component polarity, voltage ratings, and current requirements. The wires in this learning studio represent visual connections only; they do not simulate electrical behaviour.'
+  };
+
+  alert(lessons[topic]);
 }
-function saveProject(){
- try{
-  const data={components,wires,nextId};
-  localStorage.setItem('hawassaRoboticsProject',JSON.stringify(data));
-  say('Robotics project saved on this device.');
- }catch(e){say('Could not save project in this browser.')}
+
+function saveProject() {
+  try {
+    const data = {components,wires,nextId};
+    localStorage.setItem('hawassaRoboticsProject',JSON.stringify(data));
+    say('Robotics project saved on this device.');
+  } catch(e) {
+    say('Could not save project in this browser.');
+  }
 }
-function loadProject(){
- try{
-  const raw=localStorage.getItem('hawassaRoboticsProject');
-  if(!raw)return say('No saved robotics project found.');
-  const data=JSON.parse(raw);
-  components=Array.isArray(data.components)?data.components:[];
-  wires=Array.isArray(data.wires)?data.wires:[];
-  nextId=data.nextId||components.length+1;
-  selected=null;pendingWire=null;
-  draw();say('Robotics project loaded.');
- }catch(e){say('Could not load the saved project.')}
+
+function loadProject() {
+  try {
+    const raw = localStorage.getItem('hawassaRoboticsProject');
+    if (!raw) return say('No saved robotics project found.');
+
+    const data = JSON.parse(raw);
+
+    components = Array.isArray(data.components)
+      ? data.components.filter(c => definitions[c.type])
+      : [];
+
+    wires = Array.isArray(data.wires) ? data.wires : [];
+    nextId = data.nextId || components.length + 1;
+    selected = null;
+    pendingWire = null;
+
+    draw();
+    say('Robotics project loaded.');
+  } catch(e) {
+    say('Could not load the saved project.');
+  }
 }
-function exportProject(){
- const data={project:'Hawassa TechSpace Robotics Studio',components,wires};
- const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');
- a.href=url;a.download='hawassa-robotics-project.json';
- a.click();URL.revokeObjectURL(url);
- say('Project downloaded as JSON.');
+
+function exportProject() {
+  const data = {
+    project:'Hawassa TechSpace Robotics Studio',
+    components,
+    wires
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:'application/json'}
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'hawassa-robotics-project.json';
+  a.click();
+
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+  say('Project downloaded as JSON.');
 }
-window.addComponent=addComponent;
-window.setTool=setTool;
-window.saveProject=saveProject;
-window.loadProject=loadProject;
-window.exportProject=exportProject;
-window.deleteWire=deleteWire;
-window.clearAll=clearAll;
-window.resetBoard=resetBoard;
-window.showLesson=showLesson;
-window.startChallenge=startChallenge;
-window.applyProperties=applyProperties;
 
 window.addEventListener('resize',drawWires);
+
 draw();
 </script>
 </body>
