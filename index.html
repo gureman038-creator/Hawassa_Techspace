@@ -74,7 +74,18 @@ section{padding:65px 22px}
 .feature-list{display:grid;gap:13px;margin-top:20px}
 .feature-list div{color:var(--muted);font-size:14px}
 .feature-list span{color:var(--gold);margin-right:9px}
-.cta{max-width:1100px;margin:auto;border:1px solid var(--line);border-radius:20px;padding:40px;text-align:center;background:linear-gradient(135deg,#142c4b,#10213a)}
+
+/* CONTACT AND SUPPORT */
+.contact-section{background:#0b192d}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.contact-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:25px;text-align:center;transition:.2s}
+.contact-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.contact-icon{font-size:32px;margin-bottom:12px}
+.contact-card h3{font-size:17px;margin-bottom:8px}
+.contact-card p{font-size:13px;color:var(--muted);margin-bottom:15px;overflow-wrap:anywhere}
+.contact-link{display:inline-block;background:var(--blue);color:white;padding:9px 15px;border-radius:8px;font-size:13px;font-weight:700}
+.contact-link:hover{filter:brightness(1.15)}
+.cta{max-width:1100px;margin:35px auto 0;border:1px solid var(--line);border-radius:20px;padding:40px;text-align:center;background:linear-gradient(135deg,#142c4b,#10213a)}
 .cta h2{font-size:29px;margin-bottom:10px}
 .cta p{color:var(--muted);margin-bottom:20px}
 footer{border-top:1px solid var(--line);padding:30px 22px;color:var(--muted)}
@@ -101,6 +112,7 @@ footer{border-top:1px solid var(--line);padding:30px 22px;color:var(--muted)}
 .auth-divider{text-align:center;color:#8a96a6;font-size:12px;margin:14px 0}
 .auth-message{font-size:12px;margin-top:13px;min-height:18px;color:#1264cb}
 .auth-foot{font-size:12px;color:#69778a;margin-top:15px;text-align:center}
+
 @media(max-width:800px){
 nav{display:none;position:absolute;top:70px;left:0;right:0;background:#0b192d;padding:20px;flex-direction:column}
 nav.open{display:flex}
@@ -109,6 +121,7 @@ nav.open{display:flex}
 .hero-visual{min-height:260px}
 .stats{grid-template-columns:repeat(2,1fr)}
 .about-grid{grid-template-columns:1fr}
+.contact-grid{grid-template-columns:1fr}
 }
 @media(max-width:560px){
 .studio-grid{grid-template-columns:1fr}
@@ -235,12 +248,44 @@ nav.open{display:flex}
 </div>
 </section>
 
-<section id="contact">
+<!-- CONTACT AND SUPPORT SECTION -->
+<section class="contact-section" id="contact">
+<div class="section-inner">
+<div class="section-heading">
+<div class="eyebrow">WE ARE HERE TO HELP</div>
+<h2>Contact & Support</h2>
+<p>Connect with Hawassa American Space or contact the Hawassa TechSpace support team.</p>
+</div>
+
+<div class="contact-grid">
+<div class="contact-card">
+<div class="contact-icon">📢</div>
+<h3>Hawassa American Space</h3>
+<p>Follow the official Telegram channel for updates and information.</p>
+<a class="contact-link" href="https://t.me/HawassaAmericanSpace" target="_blank" rel="noopener noreferrer">Visit Telegram</a>
+</div>
+
+<div class="contact-card">
+<div class="contact-icon">✉️</div>
+<h3>Email Support</h3>
+<p>Send questions, feedback or suggestions by email.</p>
+<a class="contact-link" href="mailto:girume97@gmail.com">Send an Email</a>
+</div>
+
+<div class="contact-card">
+<div class="contact-icon">💬</div>
+<h3>Personal Support</h3>
+<p>Contact the Hawassa TechSpace creator directly on Telegram.</p>
+<a class="contact-link" href="https://t.me/Girume_22" target="_blank" rel="noopener noreferrer">Message on Telegram</a>
+</div>
+</div>
+
 <div class="cta">
 <div class="eyebrow">YOUR LEARNING JOURNEY STARTS HERE</div>
 <h2>Ready to explore something new?</h2>
 <p>Create an account and become part of the Hawassa TechSpace learning community.</p>
 <button class="btn btn-gold" onclick="openAuth('signup')">Join Hawassa TechSpace</button>
+</div>
 </div>
 </section>
 </main>
@@ -252,6 +297,7 @@ nav.open{display:flex}
 <a href="#home">Home</a>
 <a href="#studios">Studios</a>
 <a href="#about">About</a>
+<a href="#contact">Contact</a>
 </div>
 </div>
 </footer>
@@ -310,7 +356,6 @@ document.getElementById("year").textContent = new Date().getFullYear();
 function toggleMenu(){
   document.getElementById("mainNav").classList.toggle("open");
 }
-
 document.querySelectorAll("#mainNav a").forEach(link=>{
   link.addEventListener("click",()=>{
     document.getElementById("mainNav").classList.remove("open");
@@ -324,26 +369,21 @@ function openAuth(mode="login"){
   document.getElementById("authModal").classList.add("show");
   showMode(mode);
 }
-
 function closeAuth(){
   document.getElementById("authModal").classList.remove("show");
   showMessage("");
 }
-
 function modalBackgroundClick(event){
   if(event.target.id==="authModal") closeAuth();
 }
-
 function showMessage(message,isError=false){
   const box=document.getElementById("authMessage");
   box.textContent=message;
   box.style.color=isError?"#c62828":"#1264cb";
 }
-
 function showMode(mode){
   authMode=mode;
   const signup=mode==="signup";
-
   document.getElementById("authTitle").textContent=signup?"Create your account":"Welcome back";
   document.getElementById("authSubtitle").textContent=signup?"Join the Hawassa TechSpace learning community.":"Sign in to your learning account.";
   document.getElementById("submitButton").textContent=signup?"Create account":"Sign in";
@@ -368,7 +408,6 @@ async function submitAuth(event){
 
   try{
     if(authMode==="signup"){
-
       const {data,error}=await supabaseClient.auth.signUp({
         email,
         password,
@@ -381,40 +420,29 @@ async function submitAuth(event){
       if(error) throw error;
 
       if(data.session){
+        showMessage("Account created successfully!");
         updateAccount(data.user);
-        showMessage("Account created successfully! Welcome!");
       }else{
-        showMessage("Account created! Please check your email to confirm. Returning home...");
+        showMessage("Account created. Check your email to confirm your account.");
       }
 
-      // Close the registration window and return to homepage.
       setTimeout(()=>{
         closeAuth();
-        window.location.hash="";
         window.scrollTo({top:0,behavior:"smooth"});
       },2200);
 
     }else{
-
       const {data,error}=await supabaseClient.auth.signInWithPassword({
         email,password
       });
-
       if(error) throw error;
-
       showMessage("Login successful!");
       updateAccount(data.user);
-
-      setTimeout(()=>{
-        closeAuth();
-        window.location.hash="";
-        window.scrollTo({top:0,behavior:"smooth"});
-      },700);
+      setTimeout(closeAuth,700);
     }
 
   }catch(error){
     showMessage(error.message||"Authentication failed.",true);
-
   }finally{
     button.disabled=false;
     button.textContent=authMode==="signup"?"Create account":"Sign in";
@@ -425,16 +453,13 @@ async function submitAuth(event){
 async function socialLogin(provider){
   try{
     showMessage("Connecting to "+provider+"...");
-
     const {error}=await supabaseClient.auth.signInWithOAuth({
       provider:provider,
       options:{
         redirectTo:window.location.origin+window.location.pathname
       }
     });
-
     if(error) throw error;
-
   }catch(error){
     showMessage(error.message||"Social login failed.",true);
   }
@@ -453,10 +478,8 @@ async function resetPassword(){
     const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{
       redirectTo:window.location.origin+window.location.pathname
     });
-
     if(error) throw error;
     showMessage("Password reset link sent. Check your email.");
-
   }catch(error){
     showMessage(error.message||"Could not send reset email.",true);
   }
@@ -465,12 +488,10 @@ async function resetPassword(){
 /* LOGOUT */
 async function logout(){
   const {error}=await supabaseClient.auth.signOut();
-
   if(error){
     alert(error.message);
     return;
   }
-
   updateAccount(null);
 }
 
@@ -483,14 +504,12 @@ function updateAccount(user){
   if(user){
     const displayName=user.user_metadata?.full_name||
       user.user_metadata?.name||user.email;
-
     status.textContent=displayName;
     accountButton.textContent="My account";
     accountButton.onclick=()=>{
       alert("Signed in as: "+displayName+"\nEmail: "+user.email);
     };
     logoutButton.hidden=false;
-
   }else{
     status.textContent="";
     accountButton.textContent="Sign in";
@@ -502,7 +521,6 @@ function updateAccount(user){
 /* RESTORE LOGIN SESSION */
 async function initializeAuthentication(){
   const {data,error}=await supabaseClient.auth.getSession();
-
   if(!error){
     updateAccount(data.session?.user||null);
   }
