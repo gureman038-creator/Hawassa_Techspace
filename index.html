@@ -297,7 +297,6 @@ nav.open{display:flex}
 <script>
 /* SUPABASE CONFIGURATION */
 const SUPABASE_URL = "https://xgpqbxgpitlzyudmvoqx.supabase.co";
-
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_2mfKYXmjpEZMzuvQa0SSyg_3OaeRdCZ";
 
 const supabaseClient = window.supabase.createClient(
@@ -369,6 +368,7 @@ async function submitAuth(event){
 
   try{
     if(authMode==="signup"){
+
       const {data,error}=await supabaseClient.auth.signUp({
         email,
         password,
@@ -381,24 +381,40 @@ async function submitAuth(event){
       if(error) throw error;
 
       if(data.session){
-        showMessage("Account created successfully!");
         updateAccount(data.user);
-        setTimeout(closeAuth,900);
+        showMessage("Account created successfully! Welcome!");
       }else{
-        showMessage("Account created. Check your email to confirm your account.");
+        showMessage("Account created! Please check your email to confirm. Returning home...");
       }
+
+      // Close the registration window and return to homepage.
+      setTimeout(()=>{
+        closeAuth();
+        window.location.hash="";
+        window.scrollTo({top:0,behavior:"smooth"});
+      },2200);
+
     }else{
+
       const {data,error}=await supabaseClient.auth.signInWithPassword({
         email,password
       });
 
       if(error) throw error;
+
       showMessage("Login successful!");
       updateAccount(data.user);
-      setTimeout(closeAuth,700);
+
+      setTimeout(()=>{
+        closeAuth();
+        window.location.hash="";
+        window.scrollTo({top:0,behavior:"smooth"});
+      },700);
     }
+
   }catch(error){
     showMessage(error.message||"Authentication failed.",true);
+
   }finally{
     button.disabled=false;
     button.textContent=authMode==="signup"?"Create account":"Sign in";
@@ -418,6 +434,7 @@ async function socialLogin(provider){
     });
 
     if(error) throw error;
+
   }catch(error){
     showMessage(error.message||"Social login failed.",true);
   }
@@ -439,6 +456,7 @@ async function resetPassword(){
 
     if(error) throw error;
     showMessage("Password reset link sent. Check your email.");
+
   }catch(error){
     showMessage(error.message||"Could not send reset email.",true);
   }
@@ -472,6 +490,7 @@ function updateAccount(user){
       alert("Signed in as: "+displayName+"\nEmail: "+user.email);
     };
     logoutButton.hidden=false;
+
   }else{
     status.textContent="";
     accountButton.textContent="Sign in";
